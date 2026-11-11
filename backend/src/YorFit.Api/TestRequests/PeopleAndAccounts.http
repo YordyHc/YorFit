@@ -1,0 +1,95 @@
+@YorFit.Api_HostAddress = http://localhost:5215
+@personId = 01936f7a-4f2b-7000-8000-000000000001
+@userId = 01936f7a-4f2b-7000-8000-000000000002
+@employeeId = 01936f7a-4f2b-7000-8000-000000000003
+@memberId = 01936f7a-4f2b-7000-8000-000000000004
+@trainerId = 01936f7a-4f2b-7000-8000-000000000005
+@branchId = 01936f7a-4f2b-7000-8000-000000000006
+@roleId = 01936f7a-4f2b-7000-8000-000000000007
+
+### Consultar persona
+GET {{YorFit.Api_HostAddress}}/api/personas/{{personId}}
+Accept: application/json
+
+### Filtrar personas
+GET {{YorFit.Api_HostAddress}}/api/personas/filtrado?nombres=Ana&activo=true
+Accept: application/json
+
+### Crear persona
+POST {{YorFit.Api_HostAddress}}/api/personas
+Content-Type: application/json
+
+{
+  "nombres": "Ana",
+  "apellidos": "García",
+  "tipoDocumento": "Dni",
+  "numeroDocumento": "12345678",
+  "codigoPais": "+51",
+  "numeroNacional": "987654321",
+  "lineaDireccion1": "Av. Principal 123",
+  "lineaDireccion2": null,
+  "distrito": "Miraflores",
+  "provincia": "Lima",
+  "referencia": null,
+  "pais": "Perú",
+  "fechaNacimiento": "1990-01-15"
+}
+
+### Actualizar persona
+PUT {{YorFit.Api_HostAddress}}/api/personas/{{personId}}
+Content-Type: application/json
+
+{
+  "nombres": "Ana María",
+  "apellidos": "García",
+  "tipoDocumento": "Dni",
+  "numeroDocumento": "12345678",
+  "codigoPais": "+51",
+  "numeroNacional": "987654321",
+  "lineaDireccion1": "Av. Principal 123",
+  "lineaDireccion2": null,
+  "distrito": "Miraflores",
+  "provincia": "Lima",
+  "referencia": null,
+  "pais": "Perú",
+  "fechaNacimiento": "1990-01-15"
+}
+
+### Eliminar persona
+DELETE {{YorFit.Api_HostAddress}}/api/personas/{{personId}}
+
+### Consultar usuario (la respuesta nunca incluye PasswordHash)
+GET {{YorFit.Api_HostAddress}}/api/usuarios/{{userId}}
+Accept: application/json
+
+### Filtrar usuarios
+GET {{YorFit.Api_HostAddress}}/api/usuarios/filtrado?nombreUsuario=ana&estado=true
+Accept: application/json
+
+### Crear usuario (sustituir PasswordHash por un hash generado en el servidor confiable)
+POST {{YorFit.Api_HostAddress}}/api/usuarios
+Content-Type: application/json
+
+{
+  "idPersona": "{{personId}}",
+  "idSede": "{{branchId}}",
+  "idRol": "{{roleId}}",
+  "nombreUsuario": "ana.garcia",
+  "email": "ana@example.com",
+  "passwordHash": "replace-with-server-generated-hash",
+  "requiereCambioPassword": true
+}
+
+### Actualizar usuario
+PUT {{YorFit.Api_HostAddress}}/api/usuarios/{{userId}}
+Content-Type: application/json
+
+{
+  "idSede": "{{branchId}}",
+  "idRol": "{{roleId}}",
+  "nombreUsuario": "ana.garcia",
+  "email": "ana@example.com"
+}
+
+### Eliminar usuario
+DELETE {{YorFit.Api_HostAddress}}/api/usuarios/{{userId}}
