@@ -16,6 +16,6 @@ public record PersonDetailDTO(
     string Provincia,
     string? Referencia,
     string Pais,
-    DateTime FechaNacimiento,
+    DateOnly FechaNacimiento,
     bool Activo
 );

@@ -11,7 +11,7 @@ public sealed record CreateMemberDTO
     public required string CodigoSocio { get; init; }
 
     [Required]
-    public DateTime FechaIngreso { get; init; }
+    public DateOnly FechaIngreso { get; init; }
 }
 
 public sealed record UpdateMemberDTO
@@ -20,5 +20,5 @@ public sealed record UpdateMemberDTO
     public required string CodigoSocio { get; init; }
 
     [Required]
-    public DateTime FechaIngreso { get; init; }
+    public DateOnly FechaIngreso { get; init; }
 }

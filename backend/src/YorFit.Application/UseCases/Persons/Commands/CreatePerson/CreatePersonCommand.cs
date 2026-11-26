@@ -16,5 +16,5 @@ public record CreatePersonCommand(
     string Provincia,
     string? Referencia,
     string Pais,
-    DateTime FechaNacimiento
+    DateOnly FechaNacimiento
 ) : IRequest<Guid>;

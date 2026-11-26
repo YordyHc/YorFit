@@ -9,10 +9,10 @@ public class Employee
     public Guid IdPersona { get; private set; }
     public string Cargo { get; private set; } = default!;
     public Money Sueldo { get; private set; } = default!;
-    public DateTime FechaIngreso { get; private set; }
+    public DateOnly FechaIngreso { get; private set; }
     public bool Estado { get; private set; } = true;
 
-    public static Employee Crear(Guid idPersona, string cargo, Money sueldo, DateTime fechaIngreso)
+    public static Employee Crear(Guid idPersona, string cargo, Money sueldo, DateOnly fechaIngreso)
     {
         ValidarIdPersona(idPersona);
         ValidarCargo(cargo);
@@ -24,11 +24,11 @@ public class Employee
             IdPersona = idPersona,
             Cargo = cargo.Trim(),
             Sueldo = sueldo,
-            FechaIngreso = fechaIngreso.Date
+            FechaIngreso = fechaIngreso
         };
     }
 
-    public void Actualizar(string cargo, Money sueldo, DateTime fechaIngreso)
+    public void Actualizar(string cargo, Money sueldo, DateOnly fechaIngreso)
     {
         ValidarCargo(cargo);
         ValidarSueldo(sueldo);
@@ -36,7 +36,7 @@ public class Employee
 
         Cargo = cargo.Trim();
         Sueldo = sueldo;
-        FechaIngreso = fechaIngreso.Date;
+        FechaIngreso = fechaIngreso;
     }
 
     public void Activar() => Estado = true;
@@ -63,7 +63,7 @@ public class Employee
             throw new BusinessRuleException("El sueldo es obligatorio.");
     }
 
-    private static void ValidarFechaIngreso(DateTime fechaIngreso)
+    private static void ValidarFechaIngreso(DateOnly fechaIngreso)
     {
         if (fechaIngreso == default)
             throw new BusinessRuleException("La fecha de ingreso es obligatoria.");

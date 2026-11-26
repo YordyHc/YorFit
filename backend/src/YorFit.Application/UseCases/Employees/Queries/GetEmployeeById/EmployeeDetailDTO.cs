@@ -6,6 +6,6 @@ public record EmployeeDetailDTO(
     string Cargo,
     decimal Sueldo,
     string Moneda,
-    DateTime FechaIngreso,
+    DateOnly FechaIngreso,
     bool Estado
 );

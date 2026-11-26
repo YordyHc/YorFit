@@ -26,6 +26,7 @@ public class EmployeeConfig : IEntityTypeConfiguration<Employee>
         });
 
         builder.Property(empleado => empleado.FechaIngreso)
+            .HasColumnType("date")
             .IsRequired();
 
         builder.HasOne<Person>()

@@ -17,5 +17,5 @@ public record UpdatePersonCommand(
     string Provincia,
     string? Referencia,
     string Pais,
-    DateTime FechaNacimiento
+    DateOnly FechaNacimiento
 ) : IRequest;

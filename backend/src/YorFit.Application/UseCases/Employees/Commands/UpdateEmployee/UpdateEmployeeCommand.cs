@@ -7,5 +7,5 @@ public record UpdateEmployeeCommand(
     string Cargo,
     decimal Sueldo,
     string Moneda,
-    DateTime FechaIngreso
+    DateOnly FechaIngreso
 ) : IRequest;

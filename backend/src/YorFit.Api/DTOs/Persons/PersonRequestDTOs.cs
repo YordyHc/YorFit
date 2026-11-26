@@ -40,7 +40,7 @@ public sealed record CreatePersonDTO
     public required string Pais { get; init; }
 
     [Required]
-    public DateTime FechaNacimiento { get; init; }
+    public DateOnly FechaNacimiento { get; init; }
 }
 
 public sealed record UpdatePersonDTO
@@ -80,5 +80,5 @@ public sealed record UpdatePersonDTO
     public required string Pais { get; init; }
 
     [Required]
-    public DateTime FechaNacimiento { get; init; }
+    public DateOnly FechaNacimiento { get; init; }
 }

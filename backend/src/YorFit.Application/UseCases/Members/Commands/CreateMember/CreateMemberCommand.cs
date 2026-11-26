@@ -5,5 +5,5 @@ namespace YorFit.Application.UseCases.Members.Commands.CreateMember;
 public record CreateMemberCommand(
     Guid IdPersona,
     string CodigoSocio,
-    DateTime FechaIngreso
+    DateOnly FechaIngreso
 ) : IRequest<Guid>;

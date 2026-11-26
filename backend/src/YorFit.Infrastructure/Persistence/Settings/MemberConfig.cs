@@ -16,6 +16,7 @@ public class MemberConfig : IEntityTypeConfiguration<Member>
             .IsUnique();
 
         builder.Property(socio => socio.FechaIngreso)
+            .HasColumnType("date")
             .IsRequired();
 
         builder.HasOne<Person>()

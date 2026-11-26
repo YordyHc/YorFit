@@ -11,7 +11,7 @@ public class Person
     public string Apellidos { get; private set; } = default!;
     public Phone Telefono { get; private set; } = default!;
     public Address Direccion { get; private set; } = default!;
-    public DateTime FechaNacimiento { get; private set; }
+    public DateOnly FechaNacimiento { get; private set; }
     public bool Activo { get; private set; } = true;
 
     public static Person Crear(
@@ -20,7 +20,7 @@ public class Person
         IdentityDocument documentoIdentidad,
         Phone telefono,
         Address direccion,
-        DateTime fechaNacimiento)
+        DateOnly fechaNacimiento)
     {
         ValidarNombre(nombres, "Los nombres");
         ValidarNombre(apellidos, "Los apellidos");
@@ -36,7 +36,7 @@ public class Person
             DocumentoIdentidad = documentoIdentidad,
             Telefono = telefono,
             Direccion = direccion,
-            FechaNacimiento = fechaNacimiento.Date
+            FechaNacimiento = fechaNacimiento
         };
     }
 
@@ -46,7 +46,7 @@ public class Person
         IdentityDocument documentoIdentidad,
         Phone telefono,
         Address direccion,
-        DateTime fechaNacimiento)
+        DateOnly fechaNacimiento)
     {
         ValidarNombre(nombres, "Los nombres");
         ValidarNombre(apellidos, "Los apellidos");
@@ -60,7 +60,7 @@ public class Person
         DocumentoIdentidad = documentoIdentidad;
         Telefono = telefono;
         Direccion = direccion;
-        FechaNacimiento = fechaNacimiento.Date;
+        FechaNacimiento = fechaNacimiento;
     }
 
     public void Activar() => Activo = true;
@@ -93,12 +93,12 @@ public class Person
             throw new BusinessRuleException("La dirección es requerida.");
     }
 
-    private static void ValidarFechaNacimiento(DateTime fechaNacimiento)
+    private static void ValidarFechaNacimiento(DateOnly fechaNacimiento)
     {
         if (fechaNacimiento == default)
             throw new BusinessRuleException("La fecha de nacimiento es requerida.");
 
-        if (fechaNacimiento.Date > DateTime.Today)
+        if (fechaNacimiento > DateOnly.FromDateTime(DateTime.Today))
             throw new BusinessRuleException("La fecha de nacimiento no puede ser futura.");
     }
 }

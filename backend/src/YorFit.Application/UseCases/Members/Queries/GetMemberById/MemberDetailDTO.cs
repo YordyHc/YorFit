@@ -4,6 +4,6 @@ public record MemberDetailDTO(
     Guid Id,
     Guid IdPersona,
     string CodigoSocio,
-    DateTime FechaIngreso,
+    DateOnly FechaIngreso,
     bool Estado
 );

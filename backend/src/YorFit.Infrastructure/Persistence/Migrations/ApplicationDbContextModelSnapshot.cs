@@ -115,8 +115,8 @@ namespace YorFit.Infrastructure.Persistence.Migrations
                     b.Property<bool>("Estado")
                         .HasColumnType("boolean");
 
-                    b.Property<DateTime>("FechaIngreso")
-                        .HasColumnType("timestamp with time zone");
+                    b.Property<DateOnly>("FechaIngreso")
+                        .HasColumnType("date");
 
                     b.Property<Guid>("IdPersona")
                         .HasColumnType("uuid");
@@ -158,8 +158,8 @@ namespace YorFit.Infrastructure.Persistence.Migrations
                     b.Property<bool>("Estado")
                         .HasColumnType("boolean");
 
-                    b.Property<DateTime>("FechaIngreso")
-                        .HasColumnType("timestamp with time zone");
+                    b.Property<DateOnly>("FechaIngreso")
+                        .HasColumnType("date");
 
                     b.Property<Guid>("IdPersona")
                         .HasColumnType("uuid");
@@ -188,8 +188,8 @@ namespace YorFit.Infrastructure.Persistence.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
-                    b.Property<DateTime>("FechaNacimiento")
-                        .HasColumnType("timestamp with time zone");
+                    b.Property<DateOnly>("FechaNacimiento")
+                        .HasColumnType("date");
 
                     b.Property<string>("Nombres")
                         .IsRequired()

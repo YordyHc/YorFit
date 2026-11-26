@@ -5,5 +5,5 @@ namespace YorFit.Application.UseCases.Members.Commands.UpdateMember;
 public record UpdateMemberCommand(
     Guid Id,
     string CodigoSocio,
-    DateTime FechaIngreso
+    DateOnly FechaIngreso
 ) : IRequest;

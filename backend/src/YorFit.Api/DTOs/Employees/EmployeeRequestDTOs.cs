@@ -17,7 +17,7 @@ public sealed record CreateEmployeeDTO
     public required string Moneda { get; init; }
 
     [Required]
-    public DateTime FechaIngreso { get; init; }
+    public DateOnly FechaIngreso { get; init; }
 }
 
 public sealed record UpdateEmployeeDTO
@@ -32,5 +32,5 @@ public sealed record UpdateEmployeeDTO
     public required string Moneda { get; init; }
 
     [Required]
-    public DateTime FechaIngreso { get; init; }
+    public DateOnly FechaIngreso { get; init; }
 }

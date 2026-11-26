@@ -17,6 +17,7 @@ public class PersonConfig : IEntityTypeConfiguration<Person>
             .IsRequired();
 
         builder.Property(person => person.FechaNacimiento)
+            .HasColumnType("date")
             .IsRequired();
 
         builder.ComplexProperty(person => person.DocumentoIdentidad, documento =>
