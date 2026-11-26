@@ -23,6 +23,8 @@ public static class DependencyInjection
         services.AddScoped<IEmployeeRepository, EmployeeRepository>();
         services.AddScoped<IMemberRepository, MemberRepository>();
         services.AddScoped<ITrainerRepository, TrainerRepository>();
+        services.AddScoped<IAuditoriaRepository, AuditoriaRepository>();
+        services.AddScoped<IEnvioCredencialRepository, EnvioCredencialRepository>();
 
         return services;
     }

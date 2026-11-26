@@ -43,6 +43,12 @@ using YorFit.Application.UseCases.Members.Queries.FilterMembers;
 using YorFit.Application.UseCases.Members.Queries.GetMemberById;
 using YorFit.Application.UseCases.Trainers.Queries.FilterTrainers;
 using YorFit.Application.UseCases.Trainers.Queries.GetTrainerById;
+using YorFit.Application.UseCases.Auditorias.Commands.RegistrarAuditoria;
+using YorFit.Application.UseCases.Auditorias.Queries.FiltrarAuditorias;
+using YorFit.Application.UseCases.EnviosCredenciales.Commands.IniciarEnvioCredencial;
+using YorFit.Application.UseCases.EnviosCredenciales.Commands.RegistrarResultadoEnvio;
+using YorFit.Application.UseCases.EnviosCredenciales.Commands.ReintentarEnvioCredencial;
+using YorFit.Application.UseCases.EnviosCredenciales.Queries.FiltrarEnviosCredenciales;
 
 namespace YorFit.Application;
 
@@ -119,6 +125,14 @@ public static class DependencyInjection
 
         services.AddScoped<IRequestHandler<FilterTrainersQuery, List<FilteredTrainerDTO>>, FilterTrainersUseCase>();
         services.AddScoped<IRequestHandler<QueryGetTrainerById, TrainerDetailDTO>, UseCaseGetTrainerById>();
+
+        // Auditoría y seguimiento de envíos de credenciales
+        services.AddScoped<IRequestHandler<RegistrarAuditoriaCommand, Guid>, RegistrarAuditoriaUseCase>();
+        services.AddScoped<IRequestHandler<FiltrarAuditoriasQuery, List<AuditoriaDTO>>, FiltrarAuditoriasUseCase>();
+        services.AddScoped<IRequestHandler<IniciarEnvioCredencialCommand, Guid>, IniciarEnvioCredencialUseCase>();
+        services.AddScoped<IRequestHandler<RegistrarResultadoEnvioCommand>, RegistrarResultadoEnvioUseCase>();
+        services.AddScoped<IRequestHandler<ReintentarEnvioCredencialCommand>, ReintentarEnvioCredencialUseCase>();
+        services.AddScoped<IRequestHandler<FiltrarEnviosCredencialesQuery, List<EnvioCredencialDTO>>, FiltrarEnviosCredencialesUseCase>();
 
         return services;
     }

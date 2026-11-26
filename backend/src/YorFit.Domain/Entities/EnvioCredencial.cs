@@ -40,6 +40,7 @@ public class EnvioCredencial
 
     public void RegistrarEnvio()
     {
+        ValidarIntentoPendiente();
         Estado = EstadoEnviado;
         FechaEnvio = DateTimeOffset.UtcNow;
         CodigoError = null;
@@ -47,16 +48,34 @@ public class EnvioCredencial
 
     public void RegistrarIntentoFallido(string codigoError)
     {
+        ValidarIntentoPendiente();
+
         if (string.IsNullOrWhiteSpace(codigoError))
             throw new BusinessRuleException("El código de error es requerido.");
 
         if (codigoError.Trim().Length > 100)
             throw new BusinessRuleException("El código de error no puede exceder los 100 caracteres.");
 
-        Intentos++;
         Estado = EstadoFallido;
-        FechaIntento = DateTimeOffset.UtcNow;
         CodigoError = codigoError.Trim();
+    }
+
+    public void IniciarReintento()
+    {
+        if (Estado != EstadoFallido)
+            throw new BusinessRuleException("Solo se pueden reintentar envíos fallidos.");
+
+        Intentos++;
+        Estado = EstadoPendiente;
+        FechaIntento = DateTimeOffset.UtcNow;
+        FechaEnvio = null;
+        CodigoError = null;
+    }
+
+    private void ValidarIntentoPendiente()
+    {
+        if (Estado != EstadoPendiente)
+            throw new BusinessRuleException("El envío no tiene un intento pendiente de resultado.");
     }
 
     private static void ValidarCanal(string canal)
