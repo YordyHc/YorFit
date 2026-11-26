@@ -23,10 +23,10 @@ NuGet.Config.user
 node_modules/
 dist/
 build/
-.next/
-.nuxt/
-.output/
 coverage/
+.angular/cache/
+out-tsc/
+bazel-out/
 
 # Local environment and secrets
 .env
