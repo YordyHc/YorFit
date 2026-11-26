@@ -1,11 +1,11 @@
 @YorFit.Api_HostAddress = http://localhost:5215
-@personId = 01936f7a-4f2b-7000-8000-000000000001
-@userId = 01936f7a-4f2b-7000-8000-000000000002
+@personId = 01a21720-2d69-7123-98e3-7520918532bb
+@userId = 01a21722-7e0a-7d0e-b10c-9eb73f1f35a3
 @employeeId = 01936f7a-4f2b-7000-8000-000000000003
 @memberId = 01936f7a-4f2b-7000-8000-000000000004
 @trainerId = 01936f7a-4f2b-7000-8000-000000000005
-@branchId = 01936f7a-4f2b-7000-8000-000000000006
-@roleId = 01936f7a-4f2b-7000-8000-000000000007
+@branchId = 01a180e1-81eb-7f29-928a-b4cccf6dab92
+@roleId = 01a1b6a2-d6ec-7361-9bef-8f7a8a2c0f49
 
 ### Consultar persona
 GET {{YorFit.Api_HostAddress}}/api/personas/{{personId}}
@@ -87,7 +87,7 @@ Content-Type: application/json
 {
   "idSede": "{{branchId}}",
   "idRol": "{{roleId}}",
-  "nombreUsuario": "ana.garcia",
+  "nombreUsuario": "ana.garciaAdmin",
   "email": "ana@example.com"
 }
 
