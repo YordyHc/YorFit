@@ -43,12 +43,12 @@ using YorFit.Application.UseCases.Members.Queries.FilterMembers;
 using YorFit.Application.UseCases.Members.Queries.GetMemberById;
 using YorFit.Application.UseCases.Trainers.Queries.FilterTrainers;
 using YorFit.Application.UseCases.Trainers.Queries.GetTrainerById;
-using YorFit.Application.UseCases.Auditorias.Commands.RegistrarAuditoria;
-using YorFit.Application.UseCases.Auditorias.Queries.FiltrarAuditorias;
-using YorFit.Application.UseCases.EnviosCredenciales.Commands.IniciarEnvioCredencial;
-using YorFit.Application.UseCases.EnviosCredenciales.Commands.RegistrarResultadoEnvio;
-using YorFit.Application.UseCases.EnviosCredenciales.Commands.ReintentarEnvioCredencial;
-using YorFit.Application.UseCases.EnviosCredenciales.Queries.FiltrarEnviosCredenciales;
+using YorFit.Application.UseCases.Audits.Commands.RecordAudit;
+using YorFit.Application.UseCases.Audits.Queries.FilterAudits;
+using YorFit.Application.UseCases.CredentialDeliveries.Commands.RecordDeliveryResult;
+using YorFit.Application.UseCases.CredentialDeliveries.Commands.RetryCredentialDelivery;
+using YorFit.Application.UseCases.CredentialDeliveries.Commands.StartCredentialDelivery;
+using YorFit.Application.UseCases.CredentialDeliveries.Queries.FilterCredentialDeliveries;
 
 namespace YorFit.Application;
 
@@ -127,12 +127,12 @@ public static class DependencyInjection
         services.AddScoped<IRequestHandler<QueryGetTrainerById, TrainerDetailDTO>, UseCaseGetTrainerById>();
 
         // Auditoría y seguimiento de envíos de credenciales
-        services.AddScoped<IRequestHandler<RegistrarAuditoriaCommand, Guid>, RegistrarAuditoriaUseCase>();
-        services.AddScoped<IRequestHandler<FiltrarAuditoriasQuery, List<AuditoriaDTO>>, FiltrarAuditoriasUseCase>();
-        services.AddScoped<IRequestHandler<IniciarEnvioCredencialCommand, Guid>, IniciarEnvioCredencialUseCase>();
-        services.AddScoped<IRequestHandler<RegistrarResultadoEnvioCommand>, RegistrarResultadoEnvioUseCase>();
-        services.AddScoped<IRequestHandler<ReintentarEnvioCredencialCommand>, ReintentarEnvioCredencialUseCase>();
-        services.AddScoped<IRequestHandler<FiltrarEnviosCredencialesQuery, List<EnvioCredencialDTO>>, FiltrarEnviosCredencialesUseCase>();
+        services.AddScoped<IRequestHandler<RecordAuditCommand, Guid>, RecordAuditUseCase>();
+        services.AddScoped<IRequestHandler<FilterAuditsQuery, List<AuditDto>>, FilterAuditsUseCase>();
+        services.AddScoped<IRequestHandler<StartCredentialDeliveryCommand, Guid>, StartCredentialDeliveryUseCase>();
+        services.AddScoped<IRequestHandler<RecordDeliveryResultCommand>, RecordDeliveryResultUseCase>();
+        services.AddScoped<IRequestHandler<RetryCredentialDeliveryCommand>, RetryCredentialDeliveryUseCase>();
+        services.AddScoped<IRequestHandler<FilterCredentialDeliveriesQuery, List<CredentialDeliveryDto>>, FilterCredentialDeliveriesUseCase>();
 
         return services;
     }

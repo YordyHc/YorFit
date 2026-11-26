@@ -37,7 +37,7 @@ internal class ApplicationDbContext : DbContext
 
     public DbSet<Trainer> Trainers { get; set; }
 
-    public DbSet<Auditoria> Auditorias { get; set; }
+    public DbSet<Audit> Audits { get; set; }
 
-    public DbSet<EnvioCredencial> EnviosCredenciales { get; set; }
+    public DbSet<CredentialDelivery> CredentialDeliveries { get; set; }
 }
