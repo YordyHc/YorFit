@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import {
   LucideActivity,
   LucideArrowRight,
@@ -9,6 +10,7 @@ import {
 
 @Component({
   imports: [
+    RouterLink,
     LucideActivity,
     LucideArrowRight,
     LucideCheck,

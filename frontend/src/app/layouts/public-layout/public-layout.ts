@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import {
   LucideArrowUpRight,
   LucideDumbbell,
@@ -9,6 +9,7 @@ import {
 
 @Component({
   imports: [
+    RouterLink,
     RouterOutlet,
     LucideArrowUpRight,
     LucideDumbbell,
