@@ -1,7 +1,8 @@
 # YorFit
 
 YorFit es un proyecto orientado a facilitar la gestión de centros de entrenamiento y mejorar la experiencia de las personas que forman parte de ellos. Busca reunir en un mismo lugar la información y las tareas habituales de una comunidad fitness.
-![LOGO YORFIT](frontend/public/img/Logos/logo1.png)
+
+![LOGO YORFIT](frontend/public/img/Logos/logogit.png)
 
 ## Propósito
 
