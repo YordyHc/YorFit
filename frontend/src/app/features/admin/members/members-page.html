@@ -1,0 +1,113 @@
+<section class="members-page">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">GESTIÓN DEL GIMNASIO</p>
+      <h1>Miembros</h1>
+      <p class="page-description">Consulta los socios registrados y su estado.</p>
+    </div>
+    <div class="member-total">
+      <svg aria-hidden="true" lucideUsers></svg>
+      <span>{{ members()?.length ?? 0 }} registros</span>
+    </div>
+  </div>
+
+  <div class="mock-notice">
+    <span class="notice-dot"></span>
+    Datos de demostración · respuesta simulada
+  </div>
+
+  <div class="summary-grid">
+    <article class="summary-card">
+      <span class="summary-label">Total de miembros</span>
+      <strong>{{ members()?.length ?? 0 }}</strong>
+    </article>
+    <article class="summary-card">
+      <span class="summary-label">Activos</span>
+      <strong>{{ activeCount() }}</strong>
+    </article>
+    <article class="summary-card">
+      <span class="summary-label">Inactivos</span>
+      <strong>{{ inactiveCount() }}</strong>
+    </article>
+  </div>
+
+  <section aria-label="Listado de miembros" class="members-panel">
+    <div class="list-toolbar">
+      <div>
+        <h2>Todos los miembros</h2>
+        <p>Busca por nombre, correo o código de socio.</p>
+      </div>
+      <div class="filters">
+        <label class="search-field">
+          <svg aria-hidden="true" lucideSearch></svg>
+          <input
+            aria-label="Buscar miembros"
+            placeholder="Buscar miembro..."
+            type="search"
+            [value]="search()"
+            (input)="updateSearch($event)"
+          >
+        </label>
+        <select
+          aria-label="Filtrar por estado"
+          [value]="statusFilter()"
+          (change)="updateStatusFilter($event)"
+        >
+          <option value="all">Todos los estados</option>
+          <option value="active">Activos</option>
+          <option value="inactive">Inactivos</option>
+        </select>
+      </div>
+    </div>
+
+    @if (loading()) {
+      <div aria-label="Cargando miembros" class="list-state" role="status">
+        Cargando miembros...
+      </div>
+    } @else if (error()) {
+      <div class="list-state error-state" role="alert">
+        No se pudo cargar la lista de miembros. Intenta actualizar la página.
+      </div>
+    } @else if (filteredMembers(); as rows) {
+      @if (rows.length === 0) {
+        <div class="list-state">No se encontraron miembros con esos criterios.</div>
+      } @else {
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Miembro</th>
+                <th scope="col">Código de socio</th>
+                <th scope="col">Fecha de ingreso</th>
+                <th scope="col">Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (member of rows; track member.id) {
+                <tr>
+                  <td>
+                    <div class="member-cell">
+                      <span class="member-avatar">{{ member.initials }}</span>
+                      <span class="member-details">
+                        <strong>{{ member.name }}</strong>
+                        <small>{{ member.email }}</small>
+                      </span>
+                    </div>
+                  </td>
+                  <td class="code-cell">{{ member.memberCode }}</td>
+                  <td>{{ member.joinedAt }}</td>
+                  <td>
+                    <span class="status-badge" [class.status-inactive]="!member.active">
+                      <span class="status-dot"></span>
+                      {{ member.active ? 'Activo' : 'Inactivo' }}
+                    </span>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    }
+  </section>
+</section>

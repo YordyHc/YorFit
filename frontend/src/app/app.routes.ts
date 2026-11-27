@@ -15,6 +15,13 @@ export const routes: Routes = [
             (component) => component.DashboardPage,
           ),
       },
+      {
+        path: 'members',
+        loadComponent: () =>
+          import('./features/admin/members/members-page').then(
+            (component) => component.MembersPage,
+          ),
+      },
     ],
   },
   {

@@ -27,10 +27,15 @@
           <svg aria-hidden="true" lucideLayoutDashboard></svg>
           <span>Dashboard</span>
         </a>
-        <span aria-disabled="true" class="nav-link nav-link-disabled" title="Próximamente">
+        <a
+          class="nav-link"
+          routerLink="/admin/members"
+          routerLinkActive="nav-link-active"
+          (click)="closeSidebar()"
+        >
           <svg aria-hidden="true" lucideUsers></svg>
           <span>Miembros</span>
-        </span>
+        </a>
         <span aria-disabled="true" class="nav-link nav-link-disabled" title="Próximamente">
           <svg aria-hidden="true" lucideCreditCard></svg>
           <span>Membresías</span>
