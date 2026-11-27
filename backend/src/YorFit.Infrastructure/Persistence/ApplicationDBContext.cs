@@ -40,4 +40,14 @@ internal class ApplicationDbContext : DbContext
     public DbSet<Audit> Audits { get; set; }
 
     public DbSet<CredentialDelivery> CredentialDeliveries { get; set; }
+
+    public DbSet<MembershipPlan> MembershipPlans { get; set; }
+
+    public DbSet<Promotion> Promotions { get; set; }
+
+    public DbSet<Membership> Memberships { get; set; }
+
+    public DbSet<PromotionPlan> PromotionPlans { get; set; }
+
+    public DbSet<MembershipPromotion> MembershipPromotions { get; set; }
 }
