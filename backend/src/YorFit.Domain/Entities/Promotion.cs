@@ -116,6 +116,28 @@ public class Promotion
     public bool EstaVigente(DateOnly fecha) =>
         Estado == EstadoActivo && fecha >= FechaInicio && fecha <= FechaFin;
 
+    public Money CalcularDescuento(Money precioBase)
+    {
+        if (precioBase is null)
+            throw new BusinessRuleException("El precio base es requerido para calcular el descuento.");
+
+        if (TipoDescuento == TipoMontoFijo)
+        {
+            var monto = MontoFijo!;
+            if (!string.Equals(monto.Currency, precioBase.Currency, StringComparison.Ordinal))
+                throw new BusinessRuleException("La moneda de la promoción debe coincidir con la moneda del plan.");
+
+            return Money.Crear(monto.Amount, monto.Currency);
+        }
+
+        var importe = decimal.Round(
+            precioBase.Amount * ValorDescuento / 100m,
+            2,
+            MidpointRounding.AwayFromZero);
+
+        return Money.Crear(importe, precioBase.Currency);
+    }
+
     public void Activar() => Estado = EstadoActivo;
     public void Desactivar() => Estado = EstadoInactivo;
 
