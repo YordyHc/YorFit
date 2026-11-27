@@ -4,13 +4,18 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 
 ## Development server
 
-To start a local development server, run:
+Create a local `.env` file from `.env.example` and set `NG_APP_API_URL` to the backend API base URL. This value is used to generate `public/runtime-config.js` before starting or building; the `.env` file itself is not shipped to the browser.
 
 ```bash
-ng serve
+cp .env.example .env
+npm start
 ```
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+
+## API requests
+
+Inject `ApiClientService` into a page or feature service and pass paths relative to `NG_APP_API_URL` (for example, `socios/filtrado`). It exposes typed `get`, `post`, `put`, `patch`, and `delete` methods; GET/DELETE options accept `HttpParams` and `HttpHeaders`.
 
 ## Code scaffolding
 
@@ -28,10 +33,10 @@ ng generate --help
 
 ## Building
 
-To build the project run:
+To build the project, ensure `.env` contains the API URL and run:
 
 ```bash
-ng build
+npm run build
 ```
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
@@ -41,7 +46,7 @@ This will compile your project and store the build artifacts in the `dist/` dire
 To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
 
 ```bash
-ng test
+npm test
 ```
 
 ## Running end-to-end tests
