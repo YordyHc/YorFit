@@ -1,0 +1,104 @@
+<section class="dashboard">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">VISTA GENERAL</p>
+      <h1>Dashboard</h1>
+      <p class="page-description">Resumen de lo que sucede en tu gimnasio.</p>
+    </div>
+    <span class="date-pill"><svg aria-hidden="true" lucideCalendarDays></svg> Hoy</span>
+  </div>
+
+  <div class="mock-notice">
+    <span class="notice-dot"></span>
+    Datos de demostración · respuesta simulada
+  </div>
+
+  @if (loading()) {
+    <div aria-label="Cargando resumen" class="loading-state" role="status">
+      Cargando resumen...
+    </div>
+  } @else if (error()) {
+    <div class="error-state" role="alert">
+      No se pudo cargar el resumen. Intenta actualizar la página.
+    </div>
+  } @else if (dashboard(); as data) {
+    <div class="metrics-grid">
+      <article class="metric-card">
+        <div class="metric-top">
+          <span class="metric-label">Miembros activos</span>
+          <span class="metric-icon"><svg aria-hidden="true" lucideUsers></svg></span>
+        </div>
+        <strong class="metric-value">{{ data.activeMembers }}</strong>
+        <span class="metric-change positive"><svg aria-hidden="true" lucideArrowUpRight></svg>{{ data.memberGrowth }}% este mes</span>
+      </article>
+      <article class="metric-card">
+        <div class="metric-top">
+          <span class="metric-label">Ingresos del mes</span>
+          <span class="metric-icon"><svg aria-hidden="true" lucideCircleDollarSign></svg></span>
+        </div>
+        <strong class="metric-value">{{ data.monthlyRevenue | currency:'USD':'symbol':'1.0-0' }}</strong>
+        <span class="metric-change positive"><svg aria-hidden="true" lucideArrowUpRight></svg>{{ data.revenueGrowth }}% este mes</span>
+      </article>
+      <article class="metric-card">
+        <div class="metric-top">
+          <span class="metric-label">Membresías por vencer</span>
+          <span class="metric-icon"><svg aria-hidden="true" lucideClock3></svg></span>
+        </div>
+        <strong class="metric-value">{{ data.expiringMemberships }}</strong>
+        <span class="metric-caption">En los próximos 7 días</span>
+      </article>
+      <article class="metric-card">
+        <div class="metric-top">
+          <span class="metric-label">Asistencias de hoy</span>
+          <span class="metric-icon"><svg aria-hidden="true" lucideActivity></svg></span>
+        </div>
+        <strong class="metric-value">{{ data.todayAttendance }}</strong>
+        <span class="metric-change negative"><svg aria-hidden="true" lucideArrowDownRight></svg>{{ data.attendanceChange }}% vs. ayer</span>
+      </article>
+    </div>
+
+    <div class="content-grid">
+      <section aria-labelledby="attendance-title" class="panel attendance-panel">
+        <div class="panel-heading">
+          <div>
+            <h2 id="attendance-title">Asistencia semanal</h2>
+            <p>Visitas registradas por día</p>
+          </div>
+          <span class="period-label">Últimos 7 días</span>
+        </div>
+        <div aria-label="Gráfico de asistencia semanal" class="chart">
+          @for (day of data.weeklyAttendance; track day.label) {
+            <div class="chart-column">
+              <span class="chart-value">{{ day.value }}</span>
+              <div class="chart-track">
+                <span class="chart-bar" [style.height.%]="day.value / data.attendanceScale * 100"></span>
+              </div>
+              <span class="chart-label">{{ day.label }}</span>
+            </div>
+          }
+        </div>
+      </section>
+
+      <section aria-labelledby="activity-title" class="panel activity-panel">
+        <div class="panel-heading">
+          <div>
+            <h2 id="activity-title">Actividad reciente</h2>
+            <p>Últimos movimientos</p>
+          </div>
+        </div>
+        <ul class="activity-list">
+          @for (activity of data.recentActivity; track activity.id) {
+            <li class="activity-item">
+              <span class="activity-avatar">{{ activity.initials }}</span>
+              <span class="activity-details">
+                <strong>{{ activity.member }}</strong>
+                <small>{{ activity.description }}</small>
+              </span>
+              <time>{{ activity.time }}</time>
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+  }
+</section>

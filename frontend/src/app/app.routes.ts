@@ -2,6 +2,22 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
+    path: 'admin',
+    loadComponent: () =>
+      import('./layouts/admin-layout/admin-layout').then(
+        (component) => component.AdminLayout,
+      ),
+    children: [
+      {
+        path: '',
+        loadComponent: () =>
+          import('./features/admin/dashboard/dashboard-page').then(
+            (component) => component.DashboardPage,
+          ),
+      },
+    ],
+  },
+  {
     path: 'login',
     loadComponent: () =>
       import('./features/auth/login/login-page').then(
