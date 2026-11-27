@@ -1,0 +1,92 @@
+@YorFit.Api_HostAddress = http://localhost:5215
+@branchId = 01a180e1-81eb-7f29-928a-b4cccf6dab92
+@userId = 01a21722-7e0a-7d0e-b10c-9eb73f1f35a3
+# Replace with an existing plan ID after creating one.
+@planId = 01a21db0-e768-7613-bae8-7b0c7b73e338
+# Replace with an existing promotion ID after creating one.
+@promotionId = 01a21db6-0511-7c23-b24d-14f1fb2f1d7b
+
+### Listar promociones
+GET {{YorFit.Api_HostAddress}}/api/promociones/filtrado
+Accept: application/json
+
+### Filtrar promociones activas y vigentes hoy
+GET {{YorFit.Api_HostAddress}}/api/promociones/filtrado?idSede={{branchId}}&estado=ACTIVO&vigenteEn=2026-11-27
+Accept: application/json
+
+### Consultar promoción y planes asociados
+GET {{YorFit.Api_HostAddress}}/api/promociones/{{promotionId}}
+Accept: application/json
+
+### Crear promoción porcentual (fecha de vigencia inclusiva)
+POST {{YorFit.Api_HostAddress}}/api/promociones
+Content-Type: application/json
+Accept: application/json
+
+{
+  "idSede": "{{branchId}}",
+  "nombre": "Descuento de bienvenida",
+  "tipoDescuento": "PORCENTAJE",
+  "valorDescuento": 15.00,
+  "monedaDescuento": null,
+  "fechaInicio": "2026-01-01",
+  "fechaFin": "2027-12-31",
+  "creadoPor": "{{userId}}",
+  "idPlanes": [
+    "{{planId}}"
+  ]
+}
+
+### Crear promoción de monto fijo
+POST {{YorFit.Api_HostAddress}}/api/promociones
+Content-Type: application/json
+Accept: application/json
+
+{
+  "idSede": "{{branchId}}",
+  "nombre": "Descuento fijo",
+  "tipoDescuento": "MONTO_FIJO",
+  "valorDescuento": 20.00,
+  "monedaDescuento": "PEN",
+  "fechaInicio": "2026-01-01",
+  "fechaFin": "2027-12-31",
+  "creadoPor": "{{userId}}",
+  "idPlanes": [
+    "{{planId}}"
+  ]
+}
+
+### Actualizar promoción y sus planes elegibles
+PUT {{YorFit.Api_HostAddress}}/api/promociones/{{promotionId}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "nombre": "Descuento actualizado",
+  "tipoDescuento": "PORCENTAJE",
+  "valorDescuento": 10.00,
+  "monedaDescuento": null,
+  "fechaInicio": "2026-01-01",
+  "fechaFin": "2027-12-31",
+  "idPlanes": [
+    "{{planId}}"
+  ]
+}
+
+### Desactivar promoción
+PATCH {{YorFit.Api_HostAddress}}/api/promociones/{{promotionId}}/estado
+Content-Type: application/json
+Accept: application/json
+
+{
+  "activo": false
+}
+
+### Activar promoción
+PATCH {{YorFit.Api_HostAddress}}/api/promociones/{{promotionId}}/estado
+Content-Type: application/json
+Accept: application/json
+
+{
+  "activo": true
+}

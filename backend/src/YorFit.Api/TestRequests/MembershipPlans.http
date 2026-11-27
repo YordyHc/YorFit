@@ -1,0 +1,77 @@
+@YorFit.Api_HostAddress = http://localhost:5215
+@branchId = 01a180e1-81eb-7f29-928a-b4cccf6dab92
+# Replace with an existing plan ID after creating one.
+@planId = 01a21db0-e768-7613-bae8-7b0c7b73e338
+
+@planIdSemanal = 01a21db2-6f1b-7e95-9636-c5455a3d9edb
+
+### Listar planes de todas las sedes
+GET {{YorFit.Api_HostAddress}}/api/planes-membresia/filtrado
+Accept: application/json
+
+### Filtrar planes activos por sede y nombre
+GET {{YorFit.Api_HostAddress}}/api/planes-membresia/filtrado?idSede={{branchId}}&nombre=Plan&estado=ACTIVO
+Accept: application/json
+
+### Consultar un plan
+GET {{YorFit.Api_HostAddress}}/api/planes-membresia/{{planId}}
+Accept: application/json
+
+### Crear plan mensual
+POST {{YorFit.Api_HostAddress}}/api/planes-membresia
+Content-Type: application/json
+Accept: application/json
+
+{
+  "idSede": "{{branchId}}",
+  "nombre": "Plan mensual",
+  "duracionValor": 1,
+  "unidadDuracion": "MESES",
+  "precio": 90.00,
+  "moneda": "PEN"
+}
+
+### Crear plan de dos semanas
+POST {{YorFit.Api_HostAddress}}/api/planes-membresia
+Content-Type: application/json
+Accept: application/json
+
+{
+  "idSede": "{{branchId}}",
+  "nombre": "Plan quincenal",
+  "duracionValor": 2,
+  "unidadDuracion": "SEMANAS",
+  "precio": 50.00,
+  "moneda": "PEN"
+}
+
+### Actualizar plan
+PUT {{YorFit.Api_HostAddress}}/api/planes-membresia/{{planId}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "nombre": "Plan mensual actualizado",
+  "duracionValor": 1,
+  "unidadDuracion": "MESES",
+  "precio": 125.00,
+  "moneda": "PEN"
+}
+
+### Desactivar plan
+PATCH {{YorFit.Api_HostAddress}}/api/planes-membresia/{{planId}}/estado
+Content-Type: application/json
+Accept: application/json
+
+{
+  "activo": false
+}
+
+### Activar plan
+PATCH {{YorFit.Api_HostAddress}}/api/planes-membresia/{{planId}}/estado
+Content-Type: application/json
+Accept: application/json
+
+{
+  "activo": true
+}
