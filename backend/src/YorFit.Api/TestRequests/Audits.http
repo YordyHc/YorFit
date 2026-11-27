@@ -1,15 +1,15 @@
-@YorFit.Api_HostAddress = http://localhost:5215
+@Api_HostAddress = http://localhost:5215
 @userId = 01a21722-7e0a-7d0e-b10c-9eb73f1f35a3
 @recordId = 01a21720-2d69-7123-98e3-7520918532bb
 
 ### Consultar auditoría reciente
-GET {{YorFit.Api_HostAddress}}/api/auditorias/filtrado?pagina=1&tamanoPagina=50
+GET {{Api_HostAddress}}/api/auditorias/filtrado?pagina=1&tamanoPagina=50
 Accept: application/json
 
 ### Filtrar auditoría por usuario y entidad
-GET {{YorFit.Api_HostAddress}}/api/auditorias/filtrado?idUsuario={{userId}}&entidad=Usuario&pagina=1&tamanoPagina=25
+GET {{Api_HostAddress}}/api/auditorias/filtrado?idUsuario={{userId}}&entidad=Usuario&pagina=1&tamanoPagina=25
 Accept: application/json
 
 ### Consultar auditoría de un registro en un intervalo
-GET {{YorFit.Api_HostAddress}}/api/auditorias/filtrado?idRegistro={{recordId}}&desde=2026-01-01T00:00:00Z&hasta=2026-12-31T23:59:59Z
+GET {{Api_HostAddress}}/api/auditorias/filtrado?idRegistro={{recordId}}&desde=2026-01-01T00:00:00Z&hasta=2026-12-31T23:59:59Z
 Accept: application/json

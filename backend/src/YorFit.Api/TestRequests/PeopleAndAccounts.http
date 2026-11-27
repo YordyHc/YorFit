@@ -1,4 +1,4 @@
-@YorFit.Api_HostAddress = http://localhost:5215
+@Api_HostAddress = http://localhost:5215
 @personId = 01a21720-2d69-7123-98e3-7520918532bb
 @userId = 01a21722-7e0a-7d0e-b10c-9eb73f1f35a3
 @employeeId = 01936f7a-4f2b-7000-8000-000000000003
@@ -8,15 +8,15 @@
 @roleId = 01a1b6a2-d6ec-7361-9bef-8f7a8a2c0f49
 
 ### Consultar persona
-GET {{YorFit.Api_HostAddress}}/api/personas/{{personId}}
+GET {{Api_HostAddress}}/api/personas/{{personId}}
 Accept: application/json
 
 ### Filtrar personas
-GET {{YorFit.Api_HostAddress}}/api/personas/filtrado?nombres=Ana&activo=true
+GET {{Api_HostAddress}}/api/personas/filtrado?nombres=Ana&activo=true
 Accept: application/json
 
 ### Crear persona
-POST {{YorFit.Api_HostAddress}}/api/personas
+POST {{Api_HostAddress}}/api/personas
 Content-Type: application/json
 
 {
@@ -36,7 +36,7 @@ Content-Type: application/json
 }
 
 ### Actualizar persona
-PUT {{YorFit.Api_HostAddress}}/api/personas/{{personId}}
+PUT {{Api_HostAddress}}/api/personas/{{personId}}
 Content-Type: application/json
 
 {
@@ -56,18 +56,18 @@ Content-Type: application/json
 }
 
 ### Eliminar persona
-DELETE {{YorFit.Api_HostAddress}}/api/personas/{{personId}}
+DELETE {{Api_HostAddress}}/api/personas/{{personId}}
 
 ### Consultar usuario (la respuesta nunca incluye PasswordHash)
-GET {{YorFit.Api_HostAddress}}/api/usuarios/{{userId}}
+GET {{Api_HostAddress}}/api/usuarios/{{userId}}
 Accept: application/json
 
 ### Filtrar usuarios
-GET {{YorFit.Api_HostAddress}}/api/usuarios/filtrado?nombreUsuario=ana&estado=true
+GET {{Api_HostAddress}}/api/usuarios/filtrado?nombreUsuario=ana&estado=true
 Accept: application/json
 
 ### Crear usuario (sustituir PasswordHash por un hash generado en el servidor confiable)
-POST {{YorFit.Api_HostAddress}}/api/usuarios
+POST {{Api_HostAddress}}/api/usuarios
 Content-Type: application/json
 
 {
@@ -81,7 +81,7 @@ Content-Type: application/json
 }
 
 ### Actualizar usuario
-PUT {{YorFit.Api_HostAddress}}/api/usuarios/{{userId}}
+PUT {{Api_HostAddress}}/api/usuarios/{{userId}}
 Content-Type: application/json
 
 {
@@ -92,4 +92,4 @@ Content-Type: application/json
 }
 
 ### Eliminar usuario
-DELETE {{YorFit.Api_HostAddress}}/api/usuarios/{{userId}}
+DELETE {{Api_HostAddress}}/api/usuarios/{{userId}}

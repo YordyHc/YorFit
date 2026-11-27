@@ -1,40 +1,40 @@
-@YorFit.Api_HostAddress = http://localhost:5215
+@Api_HostAddress = http://localhost:5215
 @branchId = 01a180e1-81eb-7f29-928a-b4cccf6dab92
 
 ### Consultar una sede por ID
-GET {{YorFit.Api_HostAddress}}/api/sedes/{{branchId}}
+GET {{Api_HostAddress}}/api/sedes/{{branchId}}
 Accept: application/json
 
 ### Listar todas las sedes
-GET {{YorFit.Api_HostAddress}}/api/sedes/filtrado
+GET {{Api_HostAddress}}/api/sedes/filtrado
 Accept: application/json
 
 ### Buscar por nombre parcial
-GET {{YorFit.Api_HostAddress}}/api/sedes/filtrado?nombre=Centro
+GET {{Api_HostAddress}}/api/sedes/filtrado?nombre=Centro
 Accept: application/json
 
 ### Buscar por código parcial
-GET {{YorFit.Api_HostAddress}}/api/sedes/filtrado?codigo=CEN
+GET {{Api_HostAddress}}/api/sedes/filtrado?codigo=CEN
 Accept: application/json
 
 ### Buscar sedes activas
-GET {{YorFit.Api_HostAddress}}/api/sedes/filtrado?activo=true
+GET {{Api_HostAddress}}/api/sedes/filtrado?activo=true
 Accept: application/json
 
 ### Buscar sedes inactivas
-GET {{YorFit.Api_HostAddress}}/api/sedes/filtrado?activo=false
+GET {{Api_HostAddress}}/api/sedes/filtrado?activo=false
 Accept: application/json
 
 ### Combinar nombre, código y estado
-GET {{YorFit.Api_HostAddress}}/api/sedes/filtrado?nombre=Centro&codigo=CEN&activo=true
+GET {{Api_HostAddress}}/api/sedes/filtrado?nombre=Centro&codigo=CEN&activo=true
 Accept: application/json
 
 ### Búsqueda sin coincidencias: debe devolver una lista vacía
-GET {{YorFit.Api_HostAddress}}/api/sedes/filtrado?nombre=NoExiste
+GET {{Api_HostAddress}}/api/sedes/filtrado?nombre=NoExiste
 Accept: application/json
 
 ### Crear sede
-POST {{YorFit.Api_HostAddress}}/api/sedes
+POST {{Api_HostAddress}}/api/sedes
 Content-Type: application/json
 Accept: application/json
 
@@ -52,7 +52,7 @@ Accept: application/json
 }
 
 ### Actualizar datos de la sede
-PUT {{YorFit.Api_HostAddress}}/api/sedes/{{branchId}}
+PUT {{Api_HostAddress}}/api/sedes/{{branchId}}
 Content-Type: application/json
 Accept: application/json
 
@@ -70,7 +70,7 @@ Accept: application/json
 }
 
 ### Activar la sede
-PATCH {{YorFit.Api_HostAddress}}/api/sedes/{{branchId}}/estado
+PATCH {{Api_HostAddress}}/api/sedes/{{branchId}}/estado
 Content-Type: application/json
 Accept: application/json
 
@@ -79,7 +79,7 @@ Accept: application/json
 }
 
 ### Desactivar la sede
-PATCH {{YorFit.Api_HostAddress}}/api/sedes/{{branchId}}/estado
+PATCH {{Api_HostAddress}}/api/sedes/{{branchId}}/estado
 Content-Type: application/json
 Accept: application/json
 
@@ -88,5 +88,5 @@ Accept: application/json
 }
 
 ### Eliminar sede (borrado físico)
-DELETE {{YorFit.Api_HostAddress}}/api/sedes/{{branchId}}
+DELETE {{Api_HostAddress}}/api/sedes/{{branchId}}
 Accept: application/json

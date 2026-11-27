@@ -1,4 +1,4 @@
-@YorFit.Api_HostAddress = http://localhost:5215
+@Api_HostAddress = http://localhost:5215
 @branchId = 01a180e1-81eb-7f29-928a-b4cccf6dab92
 # Replace with an existing plan ID after creating one.
 @planId = 01a21db0-e768-7613-bae8-7b0c7b73e338
@@ -6,19 +6,19 @@
 @planIdSemanal = 01a21db2-6f1b-7e95-9636-c5455a3d9edb
 
 ### Listar planes de todas las sedes
-GET {{YorFit.Api_HostAddress}}/api/planes-membresia/filtrado
+GET {{Api_HostAddress}}/api/planes-membresia/filtrado
 Accept: application/json
 
 ### Filtrar planes activos por sede y nombre
-GET {{YorFit.Api_HostAddress}}/api/planes-membresia/filtrado?idSede={{branchId}}&nombre=Plan&estado=ACTIVO
+GET {{Api_HostAddress}}/api/planes-membresia/filtrado?idSede={{branchId}}&nombre=Plan&estado=ACTIVO
 Accept: application/json
 
 ### Consultar un plan
-GET {{YorFit.Api_HostAddress}}/api/planes-membresia/{{planId}}
+GET {{Api_HostAddress}}/api/planes-membresia/{{planId}}
 Accept: application/json
 
 ### Crear plan mensual
-POST {{YorFit.Api_HostAddress}}/api/planes-membresia
+POST {{Api_HostAddress}}/api/planes-membresia
 Content-Type: application/json
 Accept: application/json
 
@@ -32,7 +32,7 @@ Accept: application/json
 }
 
 ### Crear plan de dos semanas
-POST {{YorFit.Api_HostAddress}}/api/planes-membresia
+POST {{Api_HostAddress}}/api/planes-membresia
 Content-Type: application/json
 Accept: application/json
 
@@ -46,7 +46,7 @@ Accept: application/json
 }
 
 ### Actualizar plan
-PUT {{YorFit.Api_HostAddress}}/api/planes-membresia/{{planId}}
+PUT {{Api_HostAddress}}/api/planes-membresia/{{planId}}
 Content-Type: application/json
 Accept: application/json
 
@@ -59,7 +59,7 @@ Accept: application/json
 }
 
 ### Desactivar plan
-PATCH {{YorFit.Api_HostAddress}}/api/planes-membresia/{{planId}}/estado
+PATCH {{Api_HostAddress}}/api/planes-membresia/{{planId}}/estado
 Content-Type: application/json
 Accept: application/json
 
@@ -68,7 +68,7 @@ Accept: application/json
 }
 
 ### Activar plan
-PATCH {{YorFit.Api_HostAddress}}/api/planes-membresia/{{planId}}/estado
+PATCH {{Api_HostAddress}}/api/planes-membresia/{{planId}}/estado
 Content-Type: application/json
 Accept: application/json
 

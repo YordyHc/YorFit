@@ -1,19 +1,19 @@
-@YorFit.Api_HostAddress = http://localhost:5215
+@Api_HostAddress = http://localhost:5215
 @personId = 01a21720-2d69-7123-98e3-7520918532bb
 @employeeId = 01a21727-29df-75db-99b4-b2e0859c769b
 @memberId = 01a21728-f0ab-7fab-a186-ccd7f5bd6f7a
 @trainerId = 01a2172a-2238-7acf-8751-f71ffb5b9221
 
 ### Consultar empleado
-GET {{YorFit.Api_HostAddress}}/api/empleados/{{employeeId}}
+GET {{Api_HostAddress}}/api/empleados/{{employeeId}}
 Accept: application/json
 
 ### Filtrar empleados
-GET {{YorFit.Api_HostAddress}}/api/empleados/filtrado?cargo=Entrenador&estado=true
+GET {{Api_HostAddress}}/api/empleados/filtrado?cargo=Entrenador&estado=true
 Accept: application/json
 
 ### Crear empleado
-POST {{YorFit.Api_HostAddress}}/api/empleados
+POST {{Api_HostAddress}}/api/empleados
 Content-Type: application/json
 
 {
@@ -25,7 +25,7 @@ Content-Type: application/json
 }
 
 ### Actualizar empleado
-PUT {{YorFit.Api_HostAddress}}/api/empleados/{{employeeId}}
+PUT {{Api_HostAddress}}/api/empleados/{{employeeId}}
 Content-Type: application/json
 
 {
@@ -36,18 +36,18 @@ Content-Type: application/json
 }
 
 ### Eliminar empleado
-DELETE {{YorFit.Api_HostAddress}}/api/empleados/{{employeeId}}
+DELETE {{Api_HostAddress}}/api/empleados/{{employeeId}}
 
 ### Consultar socio
-GET {{YorFit.Api_HostAddress}}/api/socios/{{memberId}}
+GET {{Api_HostAddress}}/api/socios/{{memberId}}
 Accept: application/json
 
 ### Filtrar socios
-GET {{YorFit.Api_HostAddress}}/api/socios/filtrado?codigoSocio=SOC&estado=true
+GET {{Api_HostAddress}}/api/socios/filtrado?codigoSocio=SOC&estado=true
 Accept: application/json
 
 ### Crear socio
-POST {{YorFit.Api_HostAddress}}/api/socios
+POST {{Api_HostAddress}}/api/socios
 Content-Type: application/json
 
 {
@@ -57,7 +57,7 @@ Content-Type: application/json
 }
 
 ### Actualizar socio
-PUT {{YorFit.Api_HostAddress}}/api/socios/{{memberId}}
+PUT {{Api_HostAddress}}/api/socios/{{memberId}}
 Content-Type: application/json
 
 {
@@ -66,18 +66,18 @@ Content-Type: application/json
 }
 
 ### Eliminar socio
-DELETE {{YorFit.Api_HostAddress}}/api/socios/{{memberId}}
+DELETE {{Api_HostAddress}}/api/socios/{{memberId}}
 
 ### Consultar entrenador
-GET {{YorFit.Api_HostAddress}}/api/entrenadores/{{trainerId}}
+GET {{Api_HostAddress}}/api/entrenadores/{{trainerId}}
 Accept: application/json
 
 ### Filtrar entrenadores
-GET {{YorFit.Api_HostAddress}}/api/entrenadores/filtrado?especialidad=Fuerza&estado=true
+GET {{Api_HostAddress}}/api/entrenadores/filtrado?especialidad=Fuerza&estado=true
 Accept: application/json
 
 ### Crear entrenador (el empleado debe existir previamente)
-POST {{YorFit.Api_HostAddress}}/api/entrenadores
+POST {{Api_HostAddress}}/api/entrenadores
 Content-Type: application/json
 
 {
@@ -86,7 +86,7 @@ Content-Type: application/json
 }
 
 ### Actualizar entrenador
-PUT {{YorFit.Api_HostAddress}}/api/entrenadores/{{trainerId}}
+PUT {{Api_HostAddress}}/api/entrenadores/{{trainerId}}
 Content-Type: application/json
 
 {
@@ -94,4 +94,4 @@ Content-Type: application/json
 }
 
 ### Eliminar entrenador
-DELETE {{YorFit.Api_HostAddress}}/api/entrenadores/{{trainerId}}
+DELETE {{Api_HostAddress}}/api/entrenadores/{{trainerId}}

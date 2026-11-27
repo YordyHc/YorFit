@@ -1,4 +1,4 @@
-@YorFit.Api_HostAddress = http://localhost:5215
+@Api_HostAddress = http://localhost:5215
 @memberId = 01a21728-f0ab-7fab-a186-ccd7f5bd6f7a
 # Replace with an existing plan ID after creating one.
 @planId = 01a21db0-e768-7613-bae8-7b0c7b73e338
@@ -9,19 +9,19 @@
 
 @membershipIdRenovada = 01a21dbe-61af-7876-ab56-586c0ea71e5d
 ### Consultar historial de membresías de un socio
-GET {{YorFit.Api_HostAddress}}/api/membresias/socio/{{memberId}}
+GET {{Api_HostAddress}}/api/membresias/socio/{{memberId}}
 Accept: application/json
 
 ### Filtrar historial por estado
-GET {{YorFit.Api_HostAddress}}/api/membresias/socio/{{memberId}}?estado=ACTIVA
+GET {{Api_HostAddress}}/api/membresias/socio/{{memberId}}?estado=ACTIVA
 Accept: application/json
 
 ### Consultar detalle de una membresía
-GET {{YorFit.Api_HostAddress}}/api/membresias/{{membershipId}}
+GET {{Api_HostAddress}}/api/membresias/{{membershipId}}
 Accept: application/json
 
 ### Comprar membresía aplicando promociones combinables
-POST {{YorFit.Api_HostAddress}}/api/membresias
+POST {{Api_HostAddress}}/api/membresias
 Content-Type: application/json
 Accept: application/json
 
@@ -36,7 +36,7 @@ Accept: application/json
 }
 
 ### Renovar una membresía (el inicio debe ser posterior al fin de la anterior)
-POST {{YorFit.Api_HostAddress}}/api/membresias
+POST {{Api_HostAddress}}/api/membresias
 Content-Type: application/json
 Accept: application/json
 
@@ -49,13 +49,13 @@ Accept: application/json
 }
 
 ### Activar membresía pendiente
-PATCH {{YorFit.Api_HostAddress}}/api/membresias/{{membershipId}}/activar
+PATCH {{Api_HostAddress}}/api/membresias/{{membershipId}}/activar
 Accept: application/json
 
 ### Cancelar membresía
-PATCH {{YorFit.Api_HostAddress}}/api/membresias/{{membershipId}}/cancelar
+PATCH {{Api_HostAddress}}/api/membresias/{{membershipId}}/cancelar
 Accept: application/json
 
 ### Marcar vencida (solo después de fechaFin)
-PATCH {{YorFit.Api_HostAddress}}/api/membresias/{{membershipId}}/vencer
+PATCH {{Api_HostAddress}}/api/membresias/{{membershipId}}/vencer
 Accept: application/json
