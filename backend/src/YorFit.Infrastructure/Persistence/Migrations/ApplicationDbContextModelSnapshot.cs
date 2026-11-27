@@ -278,6 +278,214 @@ namespace YorFit.Infrastructure.Persistence.Migrations
                     b.ToTable("Members");
                 });
 
+            modelBuilder.Entity("YorFit.Domain.Entities.Membership", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id_membresia");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("estado");
+
+                    b.Property<DateOnly>("FechaCompra")
+                        .HasColumnType("date")
+                        .HasColumnName("fecha_compra");
+
+                    b.Property<DateOnly>("FechaFin")
+                        .HasColumnType("date")
+                        .HasColumnName("fecha_fin");
+
+                    b.Property<DateOnly>("FechaInicio")
+                        .HasColumnType("date")
+                        .HasColumnName("fecha_inicio");
+
+                    b.Property<Guid?>("IdMembresiaAnterior")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id_membresia_anterior");
+
+                    b.Property<Guid>("IdPlan")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id_plan");
+
+                    b.Property<Guid>("IdSocio")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id_socio");
+
+                    b.ComplexProperty(typeof(Dictionary<string, object>), "DescuentoTotal", "YorFit.Domain.Entities.Membership.DescuentoTotal#Money", b1 =>
+                        {
+                            b1.IsRequired();
+
+                            b1.Property<decimal>("Amount")
+                                .HasPrecision(12, 2)
+                                .HasColumnType("numeric(12,2)")
+                                .HasColumnName("descuento_total");
+
+                            b1.Property<string>("Currency")
+                                .IsRequired()
+                                .HasMaxLength(3)
+                                .HasColumnType("character varying(3)")
+                                .HasColumnName("moneda_descuento_total");
+                        });
+
+                    b.ComplexProperty(typeof(Dictionary<string, object>), "PrecioBase", "YorFit.Domain.Entities.Membership.PrecioBase#Money", b1 =>
+                        {
+                            b1.IsRequired();
+
+                            b1.Property<decimal>("Amount")
+                                .HasPrecision(12, 2)
+                                .HasColumnType("numeric(12,2)")
+                                .HasColumnName("precio_base");
+
+                            b1.Property<string>("Currency")
+                                .IsRequired()
+                                .HasMaxLength(3)
+                                .HasColumnType("character varying(3)")
+                                .HasColumnName("moneda_precio_base");
+                        });
+
+                    b.ComplexProperty(typeof(Dictionary<string, object>), "PrecioFinal", "YorFit.Domain.Entities.Membership.PrecioFinal#Money", b1 =>
+                        {
+                            b1.IsRequired();
+
+                            b1.Property<decimal>("Amount")
+                                .HasPrecision(12, 2)
+                                .HasColumnType("numeric(12,2)")
+                                .HasColumnName("precio_final");
+
+                            b1.Property<string>("Currency")
+                                .IsRequired()
+                                .HasMaxLength(3)
+                                .HasColumnType("character varying(3)")
+                                .HasColumnName("moneda_precio_final");
+                        });
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Estado");
+
+                    b.HasIndex("IdMembresiaAnterior");
+
+                    b.HasIndex("IdPlan");
+
+                    b.HasIndex("IdSocio", "FechaInicio");
+
+                    b.ToTable("membresia", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_membresia_estado", "estado IN ('PENDIENTE', 'ACTIVA', 'VENCIDA', 'CANCELADA')");
+
+                            t.HasCheckConstraint("ck_membresia_importes", "precio_base >= 0 AND descuento_total >= 0 AND descuento_total <= precio_base AND precio_final = precio_base - descuento_total AND moneda_precio_base = moneda_descuento_total AND moneda_precio_base = moneda_precio_final AND char_length(moneda_precio_base) = 3");
+
+                            t.HasCheckConstraint("ck_membresia_vigencia", "fecha_fin >= fecha_inicio");
+                        });
+                });
+
+            modelBuilder.Entity("YorFit.Domain.Entities.MembershipPlan", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id_plan");
+
+                    b.Property<int>("DuracionValor")
+                        .HasColumnType("integer")
+                        .HasColumnName("duracion_valor");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)")
+                        .HasColumnName("estado");
+
+                    b.Property<Guid>("IdSede")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id_sede");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("nombre");
+
+                    b.Property<string>("UnidadDuracion")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("unidad_duracion");
+
+                    b.ComplexProperty(typeof(Dictionary<string, object>), "Precio", "YorFit.Domain.Entities.MembershipPlan.Precio#Money", b1 =>
+                        {
+                            b1.IsRequired();
+
+                            b1.Property<decimal>("Amount")
+                                .HasPrecision(12, 2)
+                                .HasColumnType("numeric(12,2)")
+                                .HasColumnName("precio");
+
+                            b1.Property<string>("Currency")
+                                .IsRequired()
+                                .HasMaxLength(3)
+                                .HasColumnType("character varying(3)")
+                                .HasColumnName("moneda_precio");
+                        });
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Estado");
+
+                    b.HasIndex("IdSede");
+
+                    b.ToTable("plan", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_plan_duracion_valor", "duracion_valor > 0");
+
+                            t.HasCheckConstraint("ck_plan_estado", "estado IN ('ACTIVO', 'INACTIVO')");
+
+                            t.HasCheckConstraint("ck_plan_precio", "precio >= 0 AND char_length(moneda_precio) = 3");
+
+                            t.HasCheckConstraint("ck_plan_unidad_duracion", "unidad_duracion IN ('DIAS', 'SEMANAS', 'MESES')");
+                        });
+                });
+
+            modelBuilder.Entity("YorFit.Domain.Entities.MembershipPromotion", b =>
+                {
+                    b.Property<Guid>("IdMembresia")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id_membresia");
+
+                    b.Property<Guid>("IdPromocion")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id_promocion");
+
+                    b.ComplexProperty(typeof(Dictionary<string, object>), "DescuentoAplicado", "YorFit.Domain.Entities.MembershipPromotion.DescuentoAplicado#Money", b1 =>
+                        {
+                            b1.IsRequired();
+
+                            b1.Property<decimal>("Amount")
+                                .HasPrecision(12, 2)
+                                .HasColumnType("numeric(12,2)")
+                                .HasColumnName("descuento_aplicado");
+
+                            b1.Property<string>("Currency")
+                                .IsRequired()
+                                .HasMaxLength(3)
+                                .HasColumnType("character varying(3)")
+                                .HasColumnName("moneda_descuento_aplicado");
+                        });
+
+                    b.HasKey("IdMembresia", "IdPromocion");
+
+                    b.HasIndex("IdPromocion");
+
+                    b.ToTable("membresia_promocion", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_membresia_promocion_descuento", "descuento_aplicado > 0 AND char_length(moneda_descuento_aplicado) = 3");
+                        });
+                });
+
             modelBuilder.Entity("YorFit.Domain.Entities.Person", b =>
                 {
                     b.Property<Guid>("Id")
@@ -366,6 +574,92 @@ namespace YorFit.Infrastructure.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Persons");
+                });
+
+            modelBuilder.Entity("YorFit.Domain.Entities.Promotion", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id_promocion");
+
+                    b.Property<Guid>("CreadoPor")
+                        .HasColumnType("uuid")
+                        .HasColumnName("creado_por");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)")
+                        .HasColumnName("estado");
+
+                    b.Property<DateOnly>("FechaFin")
+                        .HasColumnType("date")
+                        .HasColumnName("fecha_fin");
+
+                    b.Property<DateOnly>("FechaInicio")
+                        .HasColumnType("date")
+                        .HasColumnName("fecha_inicio");
+
+                    b.Property<Guid>("IdSede")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id_sede");
+
+                    b.Property<string>("MonedaDescuento")
+                        .HasMaxLength(3)
+                        .HasColumnType("character varying(3)")
+                        .HasColumnName("moneda_descuento");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("nombre");
+
+                    b.Property<string>("TipoDescuento")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)")
+                        .HasColumnName("tipo_descuento");
+
+                    b.Property<decimal>("ValorDescuento")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("valor_descuento");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreadoPor");
+
+                    b.HasIndex("IdSede");
+
+                    b.HasIndex("Estado", "FechaInicio", "FechaFin");
+
+                    b.ToTable("promocion", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_promocion_estado", "estado IN ('ACTIVO', 'INACTIVO')");
+
+                            t.HasCheckConstraint("ck_promocion_tipo_valor", "(tipo_descuento = 'PORCENTAJE' AND valor_descuento > 0 AND valor_descuento <= 100 AND moneda_descuento IS NULL) OR (tipo_descuento = 'MONTO_FIJO' AND valor_descuento > 0 AND char_length(moneda_descuento) = 3)");
+
+                            t.HasCheckConstraint("ck_promocion_vigencia", "fecha_fin >= fecha_inicio");
+                        });
+                });
+
+            modelBuilder.Entity("YorFit.Domain.Entities.PromotionPlan", b =>
+                {
+                    b.Property<Guid>("IdPromocion")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id_promocion");
+
+                    b.Property<Guid>("IdPlan")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id_plan");
+
+                    b.HasKey("IdPromocion", "IdPlan");
+
+                    b.HasIndex("IdPlan");
+
+                    b.ToTable("promocion_plan", (string)null);
                 });
 
             modelBuilder.Entity("YorFit.Domain.Entities.Role", b =>
@@ -502,6 +796,80 @@ namespace YorFit.Infrastructure.Persistence.Migrations
                     b.HasOne("YorFit.Domain.Entities.Person", null)
                         .WithMany()
                         .HasForeignKey("IdPersona")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("YorFit.Domain.Entities.Membership", b =>
+                {
+                    b.HasOne("YorFit.Domain.Entities.Membership", null)
+                        .WithMany()
+                        .HasForeignKey("IdMembresiaAnterior")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("YorFit.Domain.Entities.MembershipPlan", null)
+                        .WithMany()
+                        .HasForeignKey("IdPlan")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("YorFit.Domain.Entities.Member", null)
+                        .WithMany()
+                        .HasForeignKey("IdSocio")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("YorFit.Domain.Entities.MembershipPlan", b =>
+                {
+                    b.HasOne("YorFit.Domain.Entities.Branch", null)
+                        .WithMany()
+                        .HasForeignKey("IdSede")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("YorFit.Domain.Entities.MembershipPromotion", b =>
+                {
+                    b.HasOne("YorFit.Domain.Entities.Membership", null)
+                        .WithMany()
+                        .HasForeignKey("IdMembresia")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("YorFit.Domain.Entities.Promotion", null)
+                        .WithMany()
+                        .HasForeignKey("IdPromocion")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("YorFit.Domain.Entities.Promotion", b =>
+                {
+                    b.HasOne("YorFit.Domain.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("CreadoPor")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("YorFit.Domain.Entities.Branch", null)
+                        .WithMany()
+                        .HasForeignKey("IdSede")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("YorFit.Domain.Entities.PromotionPlan", b =>
+                {
+                    b.HasOne("YorFit.Domain.Entities.MembershipPlan", null)
+                        .WithMany()
+                        .HasForeignKey("IdPlan")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("YorFit.Domain.Entities.Promotion", null)
+                        .WithMany()
+                        .HasForeignKey("IdPromocion")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
