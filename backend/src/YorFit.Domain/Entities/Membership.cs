@@ -14,6 +14,7 @@ public class Membership
     public Guid IdSocio { get; private set; }
     public Guid IdPlan { get; private set; }
     public Guid? IdMembresiaAnterior { get; private set; }
+    public DateOnly FechaCompra { get; private set; }
     public DateOnly FechaInicio { get; private set; }
     public DateOnly FechaFin { get; private set; }
     public Money PrecioBase { get; private set; } = default!;
@@ -25,6 +26,7 @@ public class Membership
         Guid idSocio,
         MembershipPlan plan,
         Guid? idMembresiaAnterior,
+        DateOnly fechaCompra,
         DateOnly fechaInicio)
     {
         if (idSocio == Guid.Empty)
@@ -42,14 +44,18 @@ public class Membership
         if (fechaInicio == default)
             throw new BusinessRuleException("La fecha de inicio de la membresía es requerida.");
 
+        if (fechaCompra == default)
+            throw new BusinessRuleException("La fecha de compra de la membresía es requerida.");
+
         return new Membership
         {
             IdSocio = idSocio,
             IdPlan = plan.Id,
             IdMembresiaAnterior = idMembresiaAnterior,
+            FechaCompra = fechaCompra,
             FechaInicio = fechaInicio,
             FechaFin = plan.CalcularFechaFin(fechaInicio),
-            PrecioBase = plan.Precio,
+            PrecioBase = Money.Crear(plan.Precio.Amount, plan.Precio.Currency),
             DescuentoTotal = Money.Crear(0, plan.Precio.Currency),
             PrecioFinal = Money.Crear(plan.Precio.Amount, plan.Precio.Currency)
         };

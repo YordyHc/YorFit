@@ -20,11 +20,13 @@ public class MembershipTests
             Guid.NewGuid(),
             plan,
             null,
+            new DateOnly(2027, 1, 1),
             new DateOnly(2027, 1, 30));
 
         plan.Actualizar("Trimestral", 3, MembershipPlan.UnidadMeses, Money.Crear(150m, "PEN"));
 
         Assert.Equal(new DateOnly(2027, 4, 30), membresia.FechaFin);
+        Assert.Equal(new DateOnly(2027, 1, 1), membresia.FechaCompra);
         Assert.Equal(120m, membresia.PrecioBase.Amount);
         Assert.Equal(Membership.EstadoPendiente, membresia.Estado);
     }
@@ -42,6 +44,7 @@ public class MembershipTests
             Guid.NewGuid(),
             plan,
             null,
+            new DateOnly(2027, 1, 1),
             new DateOnly(2027, 1, 1));
 
         membresia.AplicarDescuento(Money.Crear(30m, "PEN"));
@@ -65,6 +68,7 @@ public class MembershipTests
             Guid.NewGuid(),
             plan,
             null,
+            new DateOnly(2027, 1, 1),
             new DateOnly(2027, 1, 1));
 
         Assert.Throws<BusinessRuleException>(() =>

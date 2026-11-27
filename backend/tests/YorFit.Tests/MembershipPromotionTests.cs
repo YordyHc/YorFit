@@ -19,6 +19,7 @@ public class MembershipPromotionTests
             Guid.NewGuid(),
             plan,
             null,
+            new DateOnly(2027, 1, 1),
             new DateOnly(2027, 1, 1));
 
         Assert.Throws<BusinessRuleException>(() =>
@@ -38,6 +39,7 @@ public class MembershipPromotionTests
             Guid.NewGuid(),
             plan,
             null,
+            new DateOnly(2027, 1, 1),
             new DateOnly(2027, 1, 1));
 
         var aplicacion = MembershipPromotion.Crear(

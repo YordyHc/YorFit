@@ -1,0 +1,67 @@
+using Microsoft.EntityFrameworkCore;
+using YorFit.Application.Contracts;
+using YorFit.Domain.Entities;
+
+namespace YorFit.Infrastructure.Persistence.Repositories;
+
+internal class MembershipRepository(ApplicationDbContext context) : IMembershipRepository
+{
+    public async Task Agregar(
+        Membership membership,
+        IReadOnlyCollection<MembershipPromotion> promociones)
+    {
+        context.Memberships.Add(membership);
+        context.MembershipPromotions.AddRange(promociones);
+        await context.SaveChangesAsync();
+    }
+
+    public async Task<MembershipWithPromotions?> ObtenerPorId(Guid id)
+    {
+        var membership = await context.Memberships.FirstOrDefaultAsync(item => item.Id == id);
+        if (membership is null)
+            return null;
+
+        var promotions = await context.MembershipPromotions
+            .AsNoTracking()
+            .Where(item => item.IdMembresia == id)
+            .ToListAsync();
+
+        return new MembershipWithPromotions(membership, promotions);
+    }
+
+    public async Task<List<MembershipWithPromotions>> ObtenerHistorial(Guid idSocio, string? estado)
+    {
+        var query = context.Memberships
+            .AsNoTracking()
+            .Where(item => item.IdSocio == idSocio);
+
+        if (!string.IsNullOrWhiteSpace(estado))
+            query = query.Where(item => item.Estado == estado.Trim().ToUpperInvariant());
+
+        var memberships = await query
+            .OrderByDescending(item => item.FechaCompra)
+            .ThenByDescending(item => item.FechaInicio)
+            .ToListAsync();
+
+        if (memberships.Count == 0)
+            return [];
+
+        var membershipIds = memberships.Select(item => item.Id).ToArray();
+        var promotions = await context.MembershipPromotions
+            .AsNoTracking()
+            .Where(item => membershipIds.Contains(item.IdMembresia))
+            .ToListAsync();
+
+        return memberships
+            .Select(item => new MembershipWithPromotions(
+                item,
+                promotions.Where(promotion => promotion.IdMembresia == item.Id).ToList()))
+            .ToList();
+    }
+
+    public async Task Actualizar(Membership membership)
+    {
+        context.Memberships.Update(membership);
+        await context.SaveChangesAsync();
+    }
+}

@@ -49,6 +49,25 @@ using YorFit.Application.UseCases.CredentialDeliveries.Commands.RecordDeliveryRe
 using YorFit.Application.UseCases.CredentialDeliveries.Commands.RetryCredentialDelivery;
 using YorFit.Application.UseCases.CredentialDeliveries.Commands.StartCredentialDelivery;
 using YorFit.Application.UseCases.CredentialDeliveries.Queries.FilterCredentialDeliveries;
+using YorFit.Application.UseCases.MembershipPlans.Commands.ChangeMembershipPlanStatus;
+using YorFit.Application.UseCases.MembershipPlans.Commands.CreateMembershipPlan;
+using YorFit.Application.UseCases.MembershipPlans.Commands.UpdateMembershipPlan;
+using YorFit.Application.UseCases.MembershipPlans.Queries.FilterMembershipPlans;
+using YorFit.Application.UseCases.MembershipPlans.Queries.GetMembershipPlanById;
+using YorFit.Application.UseCases.Promotions.Commands.ChangePromotionStatus;
+using YorFit.Application.UseCases.Promotions.Commands.CreatePromotion;
+using YorFit.Application.UseCases.Promotions.Commands.UpdatePromotion;
+using YorFit.Application.UseCases.Promotions.Queries.FilterPromotions;
+using YorFit.Application.UseCases.Promotions.Queries.GetPromotionById;
+using YorFit.Application.UseCases.Memberships.Commands.ActivateMembership;
+using YorFit.Application.UseCases.Memberships.Commands.CancelMembership;
+using YorFit.Application.UseCases.Memberships.Commands.CreateMembership;
+using YorFit.Application.UseCases.Memberships.Commands.ExpireMembership;
+using YorFit.Application.UseCases.Memberships.Queries.GetMemberMembershipHistory;
+using YorFit.Application.UseCases.Memberships.Queries.GetMembershipById;
+using YorFit.Application.UseCases.MembershipPlans;
+using YorFit.Application.UseCases.Promotions;
+using YorFit.Application.UseCases.Memberships;
 
 namespace YorFit.Application;
 
@@ -133,6 +152,28 @@ public static class DependencyInjection
         services.AddScoped<IRequestHandler<RecordDeliveryResultCommand>, RecordDeliveryResultUseCase>();
         services.AddScoped<IRequestHandler<RetryCredentialDeliveryCommand>, RetryCredentialDeliveryUseCase>();
         services.AddScoped<IRequestHandler<FilterCredentialDeliveriesQuery, List<CredentialDeliveryDto>>, FilterCredentialDeliveriesUseCase>();
+
+        // Planes de membresía
+        services.AddScoped<IRequestHandler<CreateMembershipPlanCommand, Guid>, CreateMembershipPlanUseCase>();
+        services.AddScoped<IRequestHandler<UpdateMembershipPlanCommand>, UpdateMembershipPlanUseCase>();
+        services.AddScoped<IRequestHandler<ChangeMembershipPlanStatusCommand>, ChangeMembershipPlanStatusUseCase>();
+        services.AddScoped<IRequestHandler<FilterMembershipPlansQuery, List<MembershipPlanDto>>, FilterMembershipPlansUseCase>();
+        services.AddScoped<IRequestHandler<GetMembershipPlanByIdQuery, MembershipPlanDto>, GetMembershipPlanByIdUseCase>();
+
+        // Promociones
+        services.AddScoped<IRequestHandler<CreatePromotionCommand, Guid>, CreatePromotionUseCase>();
+        services.AddScoped<IRequestHandler<UpdatePromotionCommand>, UpdatePromotionUseCase>();
+        services.AddScoped<IRequestHandler<ChangePromotionStatusCommand>, ChangePromotionStatusUseCase>();
+        services.AddScoped<IRequestHandler<FilterPromotionsQuery, List<PromotionDto>>, FilterPromotionsUseCase>();
+        services.AddScoped<IRequestHandler<GetPromotionByIdQuery, PromotionDto>, GetPromotionByIdUseCase>();
+
+        // Membresías
+        services.AddScoped<IRequestHandler<CreateMembershipCommand, Guid>, CreateMembershipUseCase>();
+        services.AddScoped<IRequestHandler<ActivateMembershipCommand>, ActivateMembershipUseCase>();
+        services.AddScoped<IRequestHandler<CancelMembershipCommand>, CancelMembershipUseCase>();
+        services.AddScoped<IRequestHandler<ExpireMembershipCommand>, ExpireMembershipUseCase>();
+        services.AddScoped<IRequestHandler<GetMembershipByIdQuery, MembershipDto>, GetMembershipByIdUseCase>();
+        services.AddScoped<IRequestHandler<GetMemberMembershipHistoryQuery, List<MembershipDto>>, GetMemberMembershipHistoryUseCase>();
 
         return services;
     }

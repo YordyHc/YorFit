@@ -19,6 +19,7 @@ public class MembershipConfig : IEntityTypeConfiguration<Membership>
         builder.Property(membresia => membresia.IdSocio).HasColumnName("id_socio").IsRequired();
         builder.Property(membresia => membresia.IdPlan).HasColumnName("id_plan").IsRequired();
         builder.Property(membresia => membresia.IdMembresiaAnterior).HasColumnName("id_membresia_anterior");
+        builder.Property(membresia => membresia.FechaCompra).HasColumnName("fecha_compra").HasColumnType("date").IsRequired();
         builder.Property(membresia => membresia.FechaInicio).HasColumnName("fecha_inicio").HasColumnType("date").IsRequired();
         builder.Property(membresia => membresia.FechaFin).HasColumnName("fecha_fin").HasColumnType("date").IsRequired();
         builder.ComplexProperty(membresia => membresia.PrecioBase, precio =>
