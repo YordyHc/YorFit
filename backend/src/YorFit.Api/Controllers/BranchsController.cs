@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using YorFit.Api.DTOs;
 using YorFit.Application.UseCases.Branchs.Commands.UpdateBranch;
@@ -10,9 +11,11 @@ using YorFit.Application.UseCases.Branchs.Queries.GetBranchById;
 using YorFit.Application.UseCases.Branchs.Queries.FilterBranchs;
 using YorFit.Application.UseCases.Branchs.Commands.DeleteBranch;
 using YorFit.Application.Utilities.Mediator;
+using YorFit.Domain.Entities;
 
 namespace YorFit.Api.Controllers;
 
+[Authorize(Roles = RoleNames.Administrador)]
 [Route("api/sedes")]
 public class BranchsController(IMediator mediador): ControllerBase
 {

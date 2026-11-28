@@ -1,4 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+using YorFit.Domain.Entities;
 using YorFit.Api.DTOs.Memberships;
 using YorFit.Application.UseCases.Memberships;
 using YorFit.Application.UseCases.Memberships.Commands.ActivateMembership;
@@ -16,16 +18,19 @@ namespace YorFit.Api.Controllers;
 public sealed class MembershipsController(IMediator mediator) : ControllerBase
 {
     [HttpGet("{id:guid}")]
+    [Authorize(Roles = RoleNames.Administrador + "," + RoleNames.Recepcionista + "," + RoleNames.Entrenador)]
     public async Task<ActionResult<MembershipDto>> Get(Guid id) =>
         await mediator.Send(new GetMembershipByIdQuery(id));
 
     [HttpGet("socio/{idSocio:guid}")]
+    [Authorize(Roles = RoleNames.Administrador + "," + RoleNames.Recepcionista + "," + RoleNames.Entrenador)]
     public async Task<ActionResult<List<MembershipDto>>> GetMemberHistory(
         Guid idSocio,
         string? estado) =>
         await mediator.Send(new GetMemberMembershipHistoryQuery(idSocio, estado));
 
     [HttpPost]
+    [Authorize(Roles = RoleNames.Administrador + "," + RoleNames.Recepcionista)]
     public async Task<ActionResult<Guid>> Create([FromBody] CreateMembershipDTO model)
     {
         var id = await mediator.Send(new CreateMembershipCommand(
@@ -39,6 +44,7 @@ public sealed class MembershipsController(IMediator mediator) : ControllerBase
     }
 
     [HttpPatch("{id:guid}/activar")]
+    [Authorize(Roles = RoleNames.Administrador + "," + RoleNames.Recepcionista)]
     public async Task<IActionResult> Activate(Guid id)
     {
         await mediator.Send(new ActivateMembershipCommand(id));
@@ -46,6 +52,7 @@ public sealed class MembershipsController(IMediator mediator) : ControllerBase
     }
 
     [HttpPatch("{id:guid}/cancelar")]
+    [Authorize(Roles = RoleNames.Administrador + "," + RoleNames.Recepcionista)]
     public async Task<IActionResult> Cancel(Guid id)
     {
         await mediator.Send(new CancelMembershipCommand(id));
@@ -53,6 +60,7 @@ public sealed class MembershipsController(IMediator mediator) : ControllerBase
     }
 
     [HttpPatch("{id:guid}/vencer")]
+    [Authorize(Roles = RoleNames.Administrador + "," + RoleNames.Recepcionista)]
     public async Task<IActionResult> Expire(Guid id)
     {
         await mediator.Send(new ExpireMembershipCommand(id));

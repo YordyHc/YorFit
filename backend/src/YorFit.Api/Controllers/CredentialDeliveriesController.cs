@@ -1,10 +1,13 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using YorFit.Application.UseCases.CredentialDeliveries.Queries.FilterCredentialDeliveries;
 using YorFit.Application.Utilities.Mediator;
+using YorFit.Domain.Entities;
 
 namespace YorFit.Api.Controllers;
 
 [ApiController]
+[Authorize(Roles = RoleNames.Administrador)]
 [Route("api/envios-credenciales")]
 public class CredentialDeliveriesController(IMediator mediator) : ControllerBase
 {

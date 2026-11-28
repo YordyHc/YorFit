@@ -26,6 +26,11 @@ internal class RoleRepository(ApplicationDbContext context) : IRoleRepository
         return await context.Roles.AnyAsync(x => x.Nombre == nombre);
     }
 
+    public async Task<Role?> ObtenerPorNombre(string nombre)
+    {
+        return await context.Roles.FirstOrDefaultAsync(role => role.Nombre == nombre);
+    }
+
     public async Task<List<Role>> ObtenerFiltrado(string? nombre, bool? estado)
     {
         var query = context.Roles.AsNoTracking();

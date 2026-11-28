@@ -1,5 +1,6 @@
 
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using YorFit.Api.DTOs.Roles;
 using YorFit.Application.UseCases.Roles.Commands.UpdateRole;
 using YorFit.Application.UseCases.Roles.Commands.ChangeRoleStatus;
@@ -8,9 +9,11 @@ using YorFit.Application.UseCases.Roles.Queries.GetRoleById;
 using YorFit.Application.UseCases.Roles.Queries.FilterRoles;
 using YorFit.Application.UseCases.Roles.Commands.DeleteRole;
 using YorFit.Application.Utilities.Mediator;
+using YorFit.Domain.Entities;
 
 namespace YorFit.Api.Controllers;
 
+[Authorize(Roles = RoleNames.Administrador)]
 [Route("api/roles")]
 public class RolesController(IMediator mediador): ControllerBase
 {

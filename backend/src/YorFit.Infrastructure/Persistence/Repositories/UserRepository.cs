@@ -33,6 +33,17 @@ internal class UserRepository(ApplicationDbContext context) : IUserRepository
         return await context.Users.FirstOrDefaultAsync(user => user.Id == id);
     }
 
+    public async Task<User?> ObtenerPorEmail(string email)
+    {
+        var emailValue = Email.Crear(email);
+        return await context.Users.FirstOrDefaultAsync(user => user.Email == emailValue);
+    }
+
+    public async Task<bool> ExistePorRol(Guid idRol)
+    {
+        return await context.Users.AnyAsync(user => user.IdRol == idRol);
+    }
+
     public async Task<List<User>> ObtenerFiltrado(
         string? nombreUsuario,
         string? email,

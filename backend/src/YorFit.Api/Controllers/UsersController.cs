@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using YorFit.Api.DTOs.Users;
 using YorFit.Application.UseCases.Users.Commands.CreateUser;
@@ -6,12 +8,14 @@ using YorFit.Application.UseCases.Users.Commands.UpdateUser;
 using YorFit.Application.UseCases.Users.Queries.FilterUsers;
 using YorFit.Application.UseCases.Users.Queries.GetUserById;
 using YorFit.Application.Utilities.Mediator;
+using YorFit.Domain.Entities;
 
 namespace YorFit.Api.Controllers;
 
 [ApiController]
+[Authorize(Roles = RoleNames.Administrador)]
 [Route("api/usuarios")]
-public class UsersController(IMediator mediator) : ControllerBase
+public class UsersController(IMediator mediator, IPasswordHasher<string> passwordHasher) : ControllerBase
 {
     [HttpGet("{id:guid}")]
     public async Task<ActionResult<UserDetailDTO>> Get(Guid id)
@@ -40,7 +44,7 @@ public class UsersController(IMediator mediator) : ControllerBase
             model.IdRol,
             model.NombreUsuario,
             model.Email,
-            model.PasswordHash,
+            passwordHasher.HashPassword(model.Email, model.Password),
             model.RequiereCambioPassword));
 
         return CreatedAtAction(nameof(Get), new { id }, id);

@@ -1,0 +1,113 @@
+using System.Net;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.DependencyInjection;
+using YorFit.Api.DTOs.Authentication;
+using YorFit.Api.Security;
+using YorFit.Domain.Entities;
+using YorFit.Domain.ValuableObjects;
+
+namespace YorFit.Tests;
+
+public class AuthenticationApiTests
+{
+    [Fact]
+    public async Task Login_ConCredencialesValidas_EmiteTokenQueAutorizaAccionesDeAdministrador()
+    {
+        await using var factory = new YorFitApiFactory();
+        using var cliente = factory.CreateClient();
+        const string email = "admin@yorfit.test";
+        const string password = "ClaveSegura-2026!";
+        var role = Role.Crear(RoleNames.Administrador, "Acceso completo");
+        var hasher = factory.Services.GetRequiredService<IPasswordHasher<string>>();
+        var user = User.Crear(
+            Guid.NewGuid(),
+            Guid.NewGuid(),
+            role.Id,
+            "admin",
+            Email.Crear(email),
+            hasher.HashPassword(email, password),
+            false);
+
+        factory.RepositorioUsuarios
+            .Setup(repository => repository.ObtenerPorEmail(email))
+            .ReturnsAsync(user);
+        factory.RepositorioRoles
+            .Setup(repository => repository.ObtenerPorId(role.Id))
+            .ReturnsAsync(role);
+
+        var login = await cliente.PostAsJsonAsync("/api/auth/login", new { Email = email, Password = password });
+        Assert.Equal(HttpStatusCode.OK, login.StatusCode);
+
+        var token = await login.Content.ReadFromJsonAsync<LoginResponseDTO>();
+        Assert.NotNull(token);
+        Assert.Equal("Bearer", token.TokenType);
+        Assert.Equal(RoleNames.Administrador, token.Role);
+
+        cliente.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue(token.TokenType, token.AccessToken);
+        var createRole = await cliente.PostAsJsonAsync("/api/roles", new
+        {
+            Nombre = "Auditor",
+            Descripcion = "Consulta de auditorías"
+        });
+
+        Assert.Equal(HttpStatusCode.Created, createRole.StatusCode);
+    }
+
+    [Fact]
+    public async Task Login_ConPasswordIncorrecta_RespondeUnauthorized()
+    {
+        await using var factory = new YorFitApiFactory();
+        using var cliente = factory.CreateClient();
+        const string email = "admin@yorfit.test";
+        var role = Role.Crear(RoleNames.Administrador, "Acceso completo");
+        var hasher = factory.Services.GetRequiredService<IPasswordHasher<string>>();
+        var user = User.Crear(
+            Guid.NewGuid(),
+            Guid.NewGuid(),
+            role.Id,
+            "admin",
+            Email.Crear(email),
+            hasher.HashPassword(email, "ClaveSegura-2026!"),
+            false);
+
+        factory.RepositorioUsuarios
+            .Setup(repository => repository.ObtenerPorEmail(email))
+            .ReturnsAsync(user);
+
+        var response = await cliente.PostAsJsonAsync("/api/auth/login", new
+        {
+            Email = email,
+            Password = "incorrecta"
+        });
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task EndpointsPrivados_RechazanSolicitudesAnonimasYRolesSinPermiso()
+    {
+        await using var factory = new YorFitApiFactory();
+        using var cliente = factory.CreateClient();
+        var request = new
+        {
+            Nombre = "Auditor",
+            Descripcion = "Consulta de auditorías"
+        };
+
+        var anonymousResponse = await cliente.PostAsJsonAsync("/api/roles", request);
+        Assert.Equal(HttpStatusCode.Unauthorized, anonymousResponse.StatusCode);
+
+        cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
+            "Bearer",
+            factory.CrearToken(RoleNames.Entrenador));
+
+        var trainerResponse = await cliente.PostAsJsonAsync("/api/roles", request);
+        Assert.Equal(HttpStatusCode.Forbidden, trainerResponse.StatusCode);
+
+        var publicCatalogResponse = await cliente.GetAsync("/api/planes-membresia/filtrado");
+        Assert.Equal(HttpStatusCode.Forbidden, publicCatalogResponse.StatusCode);
+    }
+}

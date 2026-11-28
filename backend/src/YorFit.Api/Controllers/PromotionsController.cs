@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using YorFit.Api.DTOs.Promotions;
 using YorFit.Application.UseCases.Promotions;
 using YorFit.Application.UseCases.Promotions.Commands.ChangePromotionStatus;
@@ -7,10 +8,12 @@ using YorFit.Application.UseCases.Promotions.Commands.UpdatePromotion;
 using YorFit.Application.UseCases.Promotions.Queries.FilterPromotions;
 using YorFit.Application.UseCases.Promotions.Queries.GetPromotionById;
 using YorFit.Application.Utilities.Mediator;
+using YorFit.Domain.Entities;
 
 namespace YorFit.Api.Controllers;
 
 [ApiController]
+[Authorize(Roles = RoleNames.Administrador)]
 [Route("api/promociones")]
 public sealed class PromotionsController(IMediator mediator) : ControllerBase
 {

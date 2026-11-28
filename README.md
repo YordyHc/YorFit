@@ -21,4 +21,4 @@ YorFit está pensado para centros de entrenamiento y gimnasios, sus equipos de a
 
 ## Estado del proyecto
 
-YorFit está en desarrollo. La página pública y la experiencia de acceso se están preparando como parte de una primera etapa; el inicio de sesión es actualmente una demostración visual y todavía no autentica usuarios.
+YorFit está en desarrollo. La página pública y la experiencia de acceso se están preparando como parte de una primera etapa; el inicio de sesión del frontend sigue siendo una demostración visual y aún no está conectado a la API.

@@ -1,33 +1,97 @@
 using System.Text.Json.Serialization;
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.IdentityModel.Tokens;
+using YorFit.Api.Security;
+using YorFit.Application.Contracts;
 using YorFit.Infrastructure;
 using YorFit.Application;
 using YorFit.Api.Middlewares;
 
-var builder = WebApplication.CreateBuilder(args);
+var seedDataRequested = args.Any(argument =>
+    string.Equals(argument, "--seed-data", StringComparison.OrdinalIgnoreCase));
+var builderArguments = args
+    .Where(argument => !string.Equals(argument, "--seed-data", StringComparison.OrdinalIgnoreCase))
+    .ToArray();
+var builder = WebApplication.CreateBuilder(builderArguments);
 
-// Add services to the container.
+builder.Services.AddSingleton<IPasswordHasher<string>, PasswordHasher<string>>();
 
-builder.Services.AddControllers()
-    .AddJsonOptions(options =>
-        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+if (!seedDataRequested)
+{
+    builder.Services.AddControllers()
+        .AddJsonOptions(options =>
+            options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+    builder.Services.AddOpenApi();
 
+    var jwtSigningKey = builder.Configuration["Authentication:Jwt:SigningKey"];
+    if (string.IsNullOrWhiteSpace(jwtSigningKey) || Encoding.UTF8.GetByteCount(jwtSigningKey) < 32)
+    {
+        throw new InvalidOperationException(
+            "Configure Authentication:Jwt:SigningKey with at least 32 bytes before starting the API.");
+    }
+
+    var jwtIssuer = builder.Configuration["Authentication:Jwt:Issuer"] ?? "YorFit";
+    var jwtAudience = builder.Configuration["Authentication:Jwt:Audience"] ?? "YorFit.Client";
+    var jwtKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSigningKey));
+
+    builder.Services
+        .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+        .AddJwtBearer(options =>
+        {
+            options.TokenValidationParameters = new TokenValidationParameters
+            {
+                ValidateIssuer = true,
+                ValidIssuer = jwtIssuer,
+                ValidateAudience = true,
+                ValidAudience = jwtAudience,
+                ValidateIssuerSigningKey = true,
+                IssuerSigningKey = jwtKey,
+                ValidateLifetime = true,
+                RequireExpirationTime = true,
+                ClockSkew = TimeSpan.Zero
+            };
+        });
+
+    builder.Services.AddAuthorization(options =>
+    {
+        options.FallbackPolicy = new AuthorizationPolicyBuilder()
+            .RequireAuthenticatedUser()
+            .Build();
+    });
+    builder.Services.AddSingleton(new JwtTokenService(jwtIssuer, jwtAudience, jwtKey));
+}
 
 builder.Services.AgregaInfraestructura(builder.Configuration).AgregarAplicacion();
 
 var app = builder.Build();
+
+if (seedDataRequested)
+{
+    await using (var scope = app.Services.CreateAsyncScope())
+    {
+        await RoleSeeder.SeedRolesAsync(
+            scope.ServiceProvider.GetRequiredService<IRoleRepository>());
+    }
+
+    await app.SeedBootstrapAdminAsync();
+    return;
+}
 
 app.UseManejadorExcepciones();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.MapOpenApi().AllowAnonymous();
 }
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

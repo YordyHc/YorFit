@@ -1,4 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+using YorFit.Domain.Entities;
 using YorFit.Api.DTOs.Trainers;
 using YorFit.Application.UseCases.Trainers.Commands.CreateTrainer;
 using YorFit.Application.UseCases.Trainers.Commands.DeleteTrainer;
@@ -14,12 +16,14 @@ namespace YorFit.Api.Controllers;
 public class TrainersController(IMediator mediator) : ControllerBase
 {
     [HttpGet("{id:guid}")]
+    [Authorize(Roles = RoleNames.Administrador + "," + RoleNames.Recepcionista)]
     public async Task<ActionResult<TrainerDetailDTO>> Get(Guid id)
     {
         return await mediator.Send(new QueryGetTrainerById(id));
     }
 
     [HttpGet("filtrado")]
+    [Authorize(Roles = RoleNames.Administrador + "," + RoleNames.Recepcionista)]
     public async Task<ActionResult<List<FilteredTrainerDTO>>> GetFiltered(
         string? especialidad,
         Guid? idEmpleado,
@@ -29,6 +33,7 @@ public class TrainersController(IMediator mediator) : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = RoleNames.Administrador)]
     public async Task<ActionResult<Guid>> Create([FromBody] CreateTrainerDTO model)
     {
         var id = await mediator.Send(new CreateTrainerCommand(model.IdEmpleado, model.Especialidad));
@@ -36,6 +41,7 @@ public class TrainersController(IMediator mediator) : ControllerBase
     }
 
     [HttpPut("{id:guid}")]
+    [Authorize(Roles = RoleNames.Administrador)]
     public async Task<IActionResult> Update(Guid id, [FromBody] UpdateTrainerDTO model)
     {
         await mediator.Send(new UpdateTrainerCommand(id, model.Especialidad));
@@ -43,6 +49,7 @@ public class TrainersController(IMediator mediator) : ControllerBase
     }
 
     [HttpDelete("{id:guid}")]
+    [Authorize(Roles = RoleNames.Administrador)]
     public async Task<IActionResult> Delete(Guid id)
     {
         await mediator.Send(new DeleteTrainerCommand(id));

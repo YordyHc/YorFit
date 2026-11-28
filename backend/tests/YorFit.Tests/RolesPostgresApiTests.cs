@@ -1,7 +1,9 @@
 using System.Net;
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using Testcontainers.PostgreSql;
 using YorFit.Application.UseCases.Roles.Queries.GetRoleById;
+using YorFit.Domain.Entities;
 
 namespace YorFit.Tests;
 
@@ -21,6 +23,8 @@ public class RolesPostgresApiTests
 
         await using var factory = new PostgresApiFactory(postgres.GetConnectionString());
         using var cliente = factory.CreateClient();
+        cliente.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", factory.CrearToken(RoleNames.Administrador));
 
         await factory.ApplyMigrationsAsync();
 

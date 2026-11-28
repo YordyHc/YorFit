@@ -1,10 +1,13 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using YorFit.Application.UseCases.Audits.Queries.FilterAudits;
 using YorFit.Application.Utilities.Mediator;
+using YorFit.Domain.Entities;
 
 namespace YorFit.Api.Controllers;
 
 [ApiController]
+[Authorize(Roles = RoleNames.Administrador)]
 [Route("api/auditorias")]
 public class AuditsController(IMediator mediator) : ControllerBase
 {

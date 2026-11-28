@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using YorFit.Api.DTOs.MembershipPlans;
 using YorFit.Application.UseCases.MembershipPlans;
 using YorFit.Application.UseCases.MembershipPlans.Commands.ChangeMembershipPlanStatus;
@@ -7,10 +8,12 @@ using YorFit.Application.UseCases.MembershipPlans.Commands.UpdateMembershipPlan;
 using YorFit.Application.UseCases.MembershipPlans.Queries.FilterMembershipPlans;
 using YorFit.Application.UseCases.MembershipPlans.Queries.GetMembershipPlanById;
 using YorFit.Application.Utilities.Mediator;
+using YorFit.Domain.Entities;
 
 namespace YorFit.Api.Controllers;
 
 [ApiController]
+[Authorize(Roles = RoleNames.Administrador)]
 [Route("api/planes-membresia")]
 public sealed class MembershipPlansController(IMediator mediator) : ControllerBase
 {

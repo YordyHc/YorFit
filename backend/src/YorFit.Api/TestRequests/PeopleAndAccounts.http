@@ -6,18 +6,31 @@
 @trainerId = 01936f7a-4f2b-7000-8000-000000000005
 @branchId = 01a180e1-81eb-7f29-928a-b4cccf6dab92
 @roleId = 01a1b6a2-d6ec-7361-9bef-8f7a8a2c0f49
+@accessToken = replace-with-token-from-login
+
+### Iniciar sesión
+POST {{Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "ana@example.com",
+  "password": "replace-with-user-password"
+}
 
 ### Consultar persona
 GET {{Api_HostAddress}}/api/personas/{{personId}}
 Accept: application/json
+Authorization: Bearer {{accessToken}}
 
 ### Filtrar personas
 GET {{Api_HostAddress}}/api/personas/filtrado?nombres=Ana&activo=true
 Accept: application/json
+Authorization: Bearer {{accessToken}}
 
 ### Crear persona
 POST {{Api_HostAddress}}/api/personas
 Content-Type: application/json
+Authorization: Bearer {{accessToken}}
 
 {
   "nombres": "Ana",
@@ -38,6 +51,7 @@ Content-Type: application/json
 ### Actualizar persona
 PUT {{Api_HostAddress}}/api/personas/{{personId}}
 Content-Type: application/json
+Authorization: Bearer {{accessToken}}
 
 {
   "nombres": "Ana María",
@@ -57,18 +71,22 @@ Content-Type: application/json
 
 ### Eliminar persona
 DELETE {{Api_HostAddress}}/api/personas/{{personId}}
+Authorization: Bearer {{accessToken}}
 
 ### Consultar usuario (la respuesta nunca incluye PasswordHash)
 GET {{Api_HostAddress}}/api/usuarios/{{userId}}
 Accept: application/json
+Authorization: Bearer {{accessToken}}
 
 ### Filtrar usuarios
 GET {{Api_HostAddress}}/api/usuarios/filtrado?nombreUsuario=ana&estado=true
 Accept: application/json
+Authorization: Bearer {{accessToken}}
 
-### Crear usuario (sustituir PasswordHash por un hash generado en el servidor confiable)
+### Crear usuario (la API almacena una contraseña hasheada)
 POST {{Api_HostAddress}}/api/usuarios
 Content-Type: application/json
+Authorization: Bearer {{accessToken}}
 
 {
   "idPersona": "{{personId}}",
@@ -76,13 +94,14 @@ Content-Type: application/json
   "idRol": "{{roleId}}",
   "nombreUsuario": "ana.garcia",
   "email": "ana@example.com",
-  "passwordHash": "replace-with-server-generated-hash",
+  "password": "replace-with-a-12-character-password",
   "requiereCambioPassword": true
 }
 
 ### Actualizar usuario
 PUT {{Api_HostAddress}}/api/usuarios/{{userId}}
 Content-Type: application/json
+Authorization: Bearer {{accessToken}}
 
 {
   "idSede": "{{branchId}}",
@@ -93,3 +112,4 @@ Content-Type: application/json
 
 ### Eliminar usuario
 DELETE {{Api_HostAddress}}/api/usuarios/{{userId}}
+Authorization: Bearer {{accessToken}}

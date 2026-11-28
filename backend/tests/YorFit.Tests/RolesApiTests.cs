@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using Moq;
 using YorFit.Domain.Entities;
@@ -13,6 +14,8 @@ public class RolesApiTests
     {
         await using var factory = new YorFitApiFactory();
         using var cliente = factory.CreateClient();
+        cliente.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", factory.CrearToken(RoleNames.Administrador));
 
         var respuesta = await cliente.PostAsJsonAsync("/api/roles", new
         {
@@ -37,6 +40,8 @@ public class RolesApiTests
     {
         await using var factory = new YorFitApiFactory();
         using var cliente = factory.CreateClient();
+        cliente.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", factory.CrearToken(RoleNames.Administrador));
 
         factory.RepositorioRoles
             .Setup(r => r.Existe("Entrenador"))

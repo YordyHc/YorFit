@@ -19,8 +19,8 @@ public sealed record CreateUserDTO
     [Required, EmailAddress, MaxLength(254)]
     public required string Email { get; init; }
 
-    [Required]
-    public required string PasswordHash { get; init; }
+    [Required, MinLength(12), MaxLength(128)]
+    public required string Password { get; init; }
 
     public bool RequiereCambioPassword { get; init; }
 }

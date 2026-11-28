@@ -9,6 +9,7 @@ public interface IRoleRepository
 {
     Task Agregar(Role rol);
     Task<bool> Existe(string nombre);
+    Task<Role?> ObtenerPorNombre(string nombre);
     Task<Role?> ObtenerPorId(Guid id);
     Task Actualizar(Role rol);
     Task Eliminar(Role rol);
