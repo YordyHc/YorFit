@@ -87,6 +87,34 @@ public class AuthenticationApiTests
     }
 
     [Fact]
+    public async Task Logout_RevocaElTokenYRechazaPeticionesPosteriores()
+    {
+        await using var factory = new YorFitApiFactory();
+        using var cliente = factory.CreateClient();
+        var tokensRevocados = new HashSet<string>();
+
+        factory.RepositorioRevocacionTokens
+            .Setup(repository => repository.IsRevokedAsync(It.IsAny<string>()))
+            .ReturnsAsync((string tokenId) => tokensRevocados.Contains(tokenId));
+        factory.RepositorioRevocacionTokens
+            .Setup(repository => repository.RevokeAsync(
+                It.IsAny<string>(),
+                It.IsAny<DateTimeOffset>()))
+            .Callback<string, DateTimeOffset>((tokenId, _) => tokensRevocados.Add(tokenId))
+            .Returns(Task.CompletedTask);
+
+        cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
+            "Bearer",
+            factory.CrearToken(RoleNames.Administrador));
+
+        var logout = await cliente.PostAsync("/api/auth/logout", content: null);
+        Assert.Equal(HttpStatusCode.NoContent, logout.StatusCode);
+
+        var protectedRequest = await cliente.GetAsync("/api/roles/filtrado");
+        Assert.Equal(HttpStatusCode.Unauthorized, protectedRequest.StatusCode);
+    }
+
+    [Fact]
     public async Task EndpointsPrivados_RechazanSolicitudesAnonimasYRolesSinPermiso()
     {
         await using var factory = new YorFitApiFactory();

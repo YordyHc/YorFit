@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -47,6 +48,30 @@ public sealed class AuthenticationController(
 
         var (token, expiresAt) = tokenService.CreateToken(user, role);
         return Ok(new LoginResponseDTO(token, "Bearer", expiresAt, role.Nombre));
+    }
+
+    [Authorize]
+    [HttpPost("logout")]
+    public async Task<IActionResult> Logout(
+        [FromServices] ITokenRevocationRepository tokenRevocations)
+    {
+        var tokenId = User.FindFirst(JwtTokenService.TokenIdClaimType)?.Value;
+        var expiresAtClaim = User.FindFirst(JwtTokenService.TokenExpiresAtClaimType)?.Value;
+
+        if (string.IsNullOrWhiteSpace(tokenId) ||
+            !long.TryParse(
+                expiresAtClaim,
+                NumberStyles.None,
+                CultureInfo.InvariantCulture,
+                out var expiresAtUnix))
+        {
+            return Unauthorized();
+        }
+
+        await tokenRevocations.RevokeAsync(
+            tokenId,
+            DateTimeOffset.FromUnixTimeSeconds(expiresAtUnix));
+        return NoContent();
     }
 
     private PasswordVerificationResult VerificarPassword(string email, string password, string hash)

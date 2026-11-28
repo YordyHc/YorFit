@@ -28,6 +28,7 @@ public static class DependencyInjection
         services.AddScoped<IMembershipPlanRepository, MembershipPlanRepository>();
         services.AddScoped<IPromotionRepository, PromotionRepository>();
         services.AddScoped<IMembershipRepository, MembershipRepository>();
+        services.AddScoped<ITokenRevocationRepository, TokenRevocationRepository>();
 
         return services;
     }

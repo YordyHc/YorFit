@@ -54,6 +54,24 @@ if (!seedDataRequested)
                 RequireExpirationTime = true,
                 ClockSkew = TimeSpan.Zero
             };
+            options.Events = new JwtBearerEvents
+            {
+                OnTokenValidated = async context =>
+                {
+                    var tokenId = context.Principal?
+                        .FindFirst(JwtTokenService.TokenIdClaimType)?.Value;
+                    if (string.IsNullOrWhiteSpace(tokenId))
+                    {
+                        context.Fail("El token no contiene un identificador válido.");
+                        return;
+                    }
+
+                    var revocations = context.HttpContext.RequestServices
+                        .GetRequiredService<ITokenRevocationRepository>();
+                    if (await revocations.IsRevokedAsync(tokenId))
+                        context.Fail("El token ya fue revocado.");
+                }
+            };
         });
 
     builder.Services.AddAuthorization(options =>

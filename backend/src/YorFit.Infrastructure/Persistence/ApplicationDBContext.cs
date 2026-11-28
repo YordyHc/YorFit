@@ -50,4 +50,6 @@ internal class ApplicationDbContext : DbContext
     public DbSet<PromotionPlan> PromotionPlans { get; set; }
 
     public DbSet<MembershipPromotion> MembershipPromotions { get; set; }
+
+    public DbSet<RevokedJwtToken> RevokedJwtTokens { get; set; }
 }

@@ -765,6 +765,24 @@ namespace YorFit.Infrastructure.Persistence.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("YorFit.Infrastructure.Persistence.RevokedJwtToken", b =>
+                {
+                    b.Property<string>("TokenId")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("id_token");
+
+                    b.Property<DateTimeOffset>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("fecha_expiracion");
+
+                    b.HasKey("TokenId");
+
+                    b.HasIndex("ExpiresAt");
+
+                    b.ToTable("token_revocado", (string)null);
+                });
+
             modelBuilder.Entity("YorFit.Domain.Entities.Audit", b =>
                 {
                     b.HasOne("YorFit.Domain.Entities.User", null)

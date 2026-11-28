@@ -1,0 +1,17 @@
+@Api_HostAddress = http://localhost:5215
+@accessToken = PASTE_ACCESS_TOKEN_HERE
+
+### Iniciar sesión
+POST {{Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "email": "YOUR_ADMIN_EMAIL",
+  "password": "YOUR_ADMIN_PASSWORD"
+}
+
+### Cerrar sesión y revocar el token
+POST {{Api_HostAddress}}/api/auth/logout
+Authorization: Bearer {{accessToken}}
+Accept: application/json
