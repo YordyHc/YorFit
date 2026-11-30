@@ -10,6 +10,7 @@ namespace YorFit.Application.UseCases.Memberships.Commands.CreateMembership;
 public sealed class CreateMembershipUseCase(
     IMemberRepository memberRepository,
     IMembershipPlanRepository planRepository,
+    IBranchRepository branchRepository,
     IPromotionRepository promotionRepository,
     IMembershipRepository membershipRepository) : IRequestHandler<CreateMembershipCommand, Guid>
 {
@@ -35,7 +36,9 @@ public sealed class CreateMembershipUseCase(
                 throw new BusinessRuleException("La renovación debe iniciar después del último día de la membresía anterior.");
         }
 
-        var fechaCompra = DateOnly.FromDateTime(DateTime.Today);
+        var branch = await branchRepository.ObtenerPorId(plan.IdSede)
+            ?? throw new NotFoundException();
+        var fechaCompra = branch.ObtenerFechaLocal(DateTimeOffset.UtcNow);
         var membership = Membership.Crear(
             command.IdSocio,
             plan,

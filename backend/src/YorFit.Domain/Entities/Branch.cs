@@ -60,9 +60,14 @@ public class Branch
     public void Activar() => Activo = true;
     public void Desactivar() => Activo = false;
 
-    public DateOnly ObtenerFechaLocal(Instant instante)
+    public DateOnly ObtenerFechaLocal(DateTimeOffset instanteUtc) =>
+        ObtenerFechaLocal(instanteUtc, ZonaHoraria);
+
+    public static DateOnly ObtenerFechaLocal(DateTimeOffset instanteUtc, string zonaHoraria)
     {
-        var fecha = instante.InZone(DateTimeZoneProviders.Tzdb[ZonaHoraria]).Date;
+        var zona = DateTimeZoneProviders.Tzdb[ValidarZonaHoraria(zonaHoraria)];
+        var instante = Instant.FromDateTimeOffset(instanteUtc.ToUniversalTime());
+        var fecha = instante.InZone(zona).Date;
         return new DateOnly(fecha.Year, fecha.Month, fecha.Day);
     }
 

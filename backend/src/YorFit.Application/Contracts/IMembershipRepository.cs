@@ -12,4 +12,5 @@ public interface IMembershipRepository
     Task<MembershipWithPromotions?> ObtenerPorId(Guid id);
     Task<List<MembershipWithPromotions>> ObtenerHistorial(Guid idSocio, string? estado);
     Task Actualizar(Membership membership);
+    Task<int> VencerMembresiasVencidas(DateTimeOffset instanteUtc, CancellationToken cancellationToken);
 }

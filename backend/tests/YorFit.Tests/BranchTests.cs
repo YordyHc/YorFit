@@ -1,7 +1,6 @@
 using YorFit.Domain.Entities;
 using YorFit.Domain.Exceptions;
 using YorFit.Domain.ValuableObjects;
-using NodaTime;
 
 namespace YorFit.Tests;
 
@@ -69,7 +68,7 @@ public class BranchTests
             Address.Crear("Street 1", null, "District", "California", null, "United States"),
             Phone.Crear("5551234567", "+1"));
 
-        var instant = Instant.FromUtc(2026, 3, 8, 7, 30);
+        var instant = new DateTimeOffset(2026, 3, 8, 7, 30, 0, TimeSpan.Zero);
 
         Assert.Equal(new DateOnly(2026, 3, 7), branch.ObtenerFechaLocal(instant));
     }

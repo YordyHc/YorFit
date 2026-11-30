@@ -11,8 +11,14 @@ public class CreateMembershipUseCaseTests
     [Fact]
     public async Task Handle_AplicaPromocionesEnOrden_RedondeaYLimitaAlPrecioBase()
     {
-        var today = DateOnly.FromDateTime(DateTime.Today);
-        var branchId = Guid.NewGuid();
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var branch = Branch.Crear(
+            "Sede UTC",
+            "UTC",
+            "Etc/UTC",
+            Address.Crear("Street 1", null, "District", "Province", null, "Country"),
+            Phone.Crear("5551234567", "+1"));
+        var branchId = branch.Id;
         var member = Member.Crear(Guid.NewGuid(), "SOC-100", today);
         var plan = MembershipPlan.Crear(
             branchId,
@@ -45,6 +51,11 @@ public class CreateMembershipUseCaseTests
             .Setup(repository => repository.ObtenerPorId(plan.Id))
             .ReturnsAsync(plan);
 
+        var branchRepository = new Mock<IBranchRepository>();
+        branchRepository
+            .Setup(repository => repository.ObtenerPorId(branch.Id))
+            .ReturnsAsync(branch);
+
         var promotionRepository = new Mock<IPromotionRepository>();
         promotionRepository
             .Setup(repository => repository.ObtenerPorId(percentage.Id))
@@ -71,6 +82,7 @@ public class CreateMembershipUseCaseTests
         var useCase = new CreateMembershipUseCase(
             memberRepository.Object,
             planRepository.Object,
+            branchRepository.Object,
             promotionRepository.Object,
             membershipRepository.Object);
 

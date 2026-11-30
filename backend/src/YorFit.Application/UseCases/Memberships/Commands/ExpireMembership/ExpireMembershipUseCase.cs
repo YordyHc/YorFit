@@ -5,7 +5,10 @@ using YorFit.Domain.Exceptions;
 
 namespace YorFit.Application.UseCases.Memberships.Commands.ExpireMembership;
 
-public sealed class ExpireMembershipUseCase(IMembershipRepository repository)
+public sealed class ExpireMembershipUseCase(
+    IMembershipRepository repository,
+    IMembershipPlanRepository planRepository,
+    IBranchRepository branchRepository)
     : IRequestHandler<ExpireMembershipCommand>
 {
     public async Task Handle(ExpireMembershipCommand command)
@@ -13,7 +16,11 @@ public sealed class ExpireMembershipUseCase(IMembershipRepository repository)
         var membership = await repository.ObtenerPorId(command.Id)
             ?? throw new NotFoundException();
 
-        var fechaActual = DateOnly.FromDateTime(DateTime.Today);
+        var plan = await planRepository.ObtenerPorId(membership.Membership.IdPlan)
+            ?? throw new NotFoundException();
+        var branch = await branchRepository.ObtenerPorId(plan.IdSede)
+            ?? throw new NotFoundException();
+        var fechaActual = branch.ObtenerFechaLocal(DateTimeOffset.UtcNow);
         if (fechaActual <= membership.Membership.FechaFin)
             throw new BusinessRuleException("La membresía solo puede vencer después de su último día de acceso.");
 

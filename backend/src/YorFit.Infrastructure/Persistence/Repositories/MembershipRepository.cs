@@ -64,4 +64,44 @@ internal class MembershipRepository(ApplicationDbContext context) : IMembershipR
         context.Memberships.Update(membership);
         await context.SaveChangesAsync();
     }
+
+    public async Task<int> VencerMembresiasVencidas(
+        DateTimeOffset instanteUtc,
+        CancellationToken cancellationToken)
+    {
+        var sedesConMembresiasActivas = await (
+            from membership in context.Memberships.AsNoTracking()
+            join plan in context.MembershipPlans.AsNoTracking()
+                on membership.IdPlan equals plan.Id
+            join branch in context.Branchs.AsNoTracking()
+                on plan.IdSede equals branch.Id
+            where membership.Estado == Membership.EstadoActiva
+            select new { branch.Id, branch.ZonaHoraria })
+            .Distinct()
+            .ToListAsync(cancellationToken);
+
+        var cantidadVencida = 0;
+
+        foreach (var grupoSedes in sedesConMembresiasActivas
+                     .GroupBy(sede => sede.ZonaHoraria))
+        {
+            var fechaLocal = Branch.ObtenerFechaLocal(instanteUtc, grupoSedes.Key);
+            var idsSedes = grupoSedes.Select(sede => sede.Id).ToArray();
+
+            cantidadVencida += await context.Memberships
+                .Where(membership =>
+                    membership.Estado == Membership.EstadoActiva &&
+                    membership.FechaFin < fechaLocal)
+                .Where(membership => context.MembershipPlans.Any(plan =>
+                    plan.Id == membership.IdPlan &&
+                    idsSedes.Contains(plan.IdSede)))
+                .ExecuteUpdateAsync(
+                    setters => setters.SetProperty(
+                        membership => membership.Estado,
+                        Membership.EstadoVencida),
+                    cancellationToken);
+        }
+
+        return cantidadVencida;
+    }
 }

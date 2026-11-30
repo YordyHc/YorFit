@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
+using YorFit.Api.BackgroundServices;
 using YorFit.Api.Security;
 using YorFit.Application.Contracts;
 using YorFit.Infrastructure;
@@ -22,6 +23,7 @@ builder.Services.AddSingleton<IPasswordHasher<string>, PasswordHasher<string>>()
 
 if (!seedDataRequested)
 {
+    builder.Services.AddHostedService<MembershipExpirationBackgroundService>();
     builder.Services.AddControllers()
         .AddJsonOptions(options =>
             options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));

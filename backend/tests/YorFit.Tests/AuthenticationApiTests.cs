@@ -3,6 +3,7 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
+using Moq;
 using YorFit.Api.DTOs.Authentication;
 using YorFit.Api.Security;
 using YorFit.Domain.Entities;
