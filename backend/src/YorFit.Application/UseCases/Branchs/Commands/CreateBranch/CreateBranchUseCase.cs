@@ -39,6 +39,7 @@ public class CreateBranchUseCase(IBranchRepository repositorioSedes): IRequestHa
         var sede = Domain.Entities.Branch.Crear(
             nombre: nombre!, 
             codigo: codigo!, 
+            zonaHoraria: comando.ZonaHoraria,
             direccion: direccion, 
             telefono: telefono
         );

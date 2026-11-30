@@ -70,6 +70,7 @@ public static class BootstrapAdminSeeder
         var branch = Branch.Crear(
             Required(configuration, "BootstrapAdmin:Sede:Nombre"),
             Required(configuration, "BootstrapAdmin:Sede:Codigo"),
+            Required(configuration, "BootstrapAdmin:Sede:ZonaHoraria"),
             ReadAddress(configuration, "BootstrapAdmin:Sede:Direccion"),
             ReadPhone(configuration, "BootstrapAdmin:Sede:Telefono"));
         var branchMatch = (await branches.ObtenerFiltrado(null, branch.Codigo, null))

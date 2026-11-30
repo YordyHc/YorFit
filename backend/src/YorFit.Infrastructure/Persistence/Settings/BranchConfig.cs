@@ -24,6 +24,11 @@ public class BranchConfig : IEntityTypeConfiguration<Branch>
             .HasMaxLength(10)
             .IsRequired();
 
+        builder.Property(branch => branch.ZonaHoraria)
+            .HasColumnName("zona_horaria")
+            .HasMaxLength(100)
+            .IsRequired();
+
         builder.HasIndex(branch => branch.Codigo)
             .IsUnique();
 

@@ -16,6 +16,10 @@ public class CreateBranchDTO
     public required string Codigo { get; set; }
 
     [Required]
+    [MaxLength(100)]
+    public required string ZonaHoraria { get; set; }
+
+    [Required]
     public required string LineaDireccion1 { get; set; }
 
     public string? LineaDireccion2 { get; set; }

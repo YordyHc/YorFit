@@ -13,6 +13,7 @@ internal static class ExtensionsMapper
             Id: sede.Id, 
             Nombre: sede.Nombre, 
             Codigo: sede.Codigo,
+            ZonaHoraria: sede.ZonaHoraria,
             Distrito: sede.Direccion.Distrito,
             Provincia: sede.Direccion.Provincia);
     }

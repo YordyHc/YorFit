@@ -95,6 +95,12 @@ namespace YorFit.Infrastructure.Persistence.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<string>("ZonaHoraria")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("zona_horaria");
+
                     b.ComplexProperty(typeof(Dictionary<string, object>), "Direccion", "YorFit.Domain.Entities.Branch.Direccion#Address", b1 =>
                         {
                             b1.IsRequired();

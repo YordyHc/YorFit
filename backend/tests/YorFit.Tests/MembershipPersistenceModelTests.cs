@@ -22,6 +22,11 @@ public class MembershipPersistenceModelTests
         Assert.Equal("promocion_plan", model.FindEntityType(typeof(PromotionPlan))!.GetTableName());
         Assert.Equal("membresia_promocion", model.FindEntityType(typeof(MembershipPromotion))!.GetTableName());
 
+        var branchTimeZone = model.FindEntityType(typeof(Branch))!
+            .FindProperty(nameof(Branch.ZonaHoraria))!;
+        Assert.Equal("zona_horaria", branchTimeZone.GetColumnName());
+        Assert.False(branchTimeZone.IsNullable);
+
         var promotionPlanKey = model.FindEntityType(typeof(PromotionPlan))!.FindPrimaryKey()!;
         Assert.Equal(
             new[] { nameof(PromotionPlan.IdPromocion), nameof(PromotionPlan.IdPlan) },

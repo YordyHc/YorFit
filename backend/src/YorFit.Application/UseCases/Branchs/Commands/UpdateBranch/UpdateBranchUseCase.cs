@@ -22,7 +22,12 @@ public class UpdateBranchUseCase(IBranchRepository repositorio) : IRequestHandle
         var direccion = Address.Crear(comando.LineaDireccion1, comando.LineaDireccion2, comando.Distrito, comando.Provincia, comando.Referencia, comando.Pais);
         var telefono = Phone.Crear(comando.CodigoPais, comando.NumeroNacional);
 
-        sede.Actualizar(comando.Nombre, comando.Codigo, direccion, telefono);
+        sede.Actualizar(
+            comando.Nombre,
+            comando.Codigo,
+            comando.ZonaHoraria,
+            direccion,
+            telefono);
 
         await repositorio.Actualizar(sede);
     }

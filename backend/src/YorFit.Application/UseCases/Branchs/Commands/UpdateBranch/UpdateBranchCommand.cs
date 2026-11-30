@@ -9,6 +9,7 @@ public record UpdateBranchCommand(
     Guid Id,
     string Nombre,
     string Codigo,
+    string ZonaHoraria,
     string LineaDireccion1,
     string? LineaDireccion2,
     string Distrito,

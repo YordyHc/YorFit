@@ -13,6 +13,7 @@ internal static class ExtensionsMapper
             Id: sede.Id,
             Nombre: sede.Nombre,
             Codigo: sede.Codigo,
+            ZonaHoraria: sede.ZonaHoraria,
             LineaDireccion1: sede.Direccion.LineaDireccion1,
             LineaDireccion2: sede.Direccion.LineaDireccion2,
             Distrito: sede.Direccion.Distrito,

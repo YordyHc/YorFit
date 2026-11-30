@@ -113,6 +113,7 @@ public class BootstrapAdminSeederTests
                 ["BootstrapAdmin:Persona:Direccion:Pais"] = "Perú",
                 ["BootstrapAdmin:Sede:Nombre"] = "Sede principal",
                 ["BootstrapAdmin:Sede:Codigo"] = "PRINCIPAL",
+                ["BootstrapAdmin:Sede:ZonaHoraria"] = "America/Lima",
                 ["BootstrapAdmin:Sede:Telefono:CodigoPais"] = "+51",
                 ["BootstrapAdmin:Sede:Telefono:NumeroNacional"] = "987654322",
                 ["BootstrapAdmin:Sede:Direccion:Linea1"] = "Av. Central 456",

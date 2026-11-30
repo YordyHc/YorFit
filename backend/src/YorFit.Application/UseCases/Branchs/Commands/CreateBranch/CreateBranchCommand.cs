@@ -9,6 +9,7 @@ public record CreateBranchCommand
 (
     string Nombre,
     string Codigo,
+    string ZonaHoraria,
     string LineaDireccion1,
     string? LineaDireccion2,
     string Distrito,

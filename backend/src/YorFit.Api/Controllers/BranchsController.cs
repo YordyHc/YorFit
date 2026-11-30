@@ -39,6 +39,7 @@ public class BranchsController(IMediator mediador): ControllerBase
         var comando = new CreateBranchCommand(
             Nombre: modelo.Nombre,
             Codigo: modelo.Codigo,
+            ZonaHoraria: modelo.ZonaHoraria,
             LineaDireccion1: modelo.LineaDireccion1,
             LineaDireccion2: modelo.LineaDireccion2,
             Distrito: modelo.Distrito,
@@ -61,6 +62,7 @@ public class BranchsController(IMediator mediador): ControllerBase
             Id: id,
             Nombre: modelo.Nombre,
             Codigo: modelo.Codigo,
+            ZonaHoraria: modelo.ZonaHoraria,
             LineaDireccion1: modelo.LineaDireccion1,
             LineaDireccion2: modelo.LineaDireccion2,
             Distrito: modelo.Distrito,
