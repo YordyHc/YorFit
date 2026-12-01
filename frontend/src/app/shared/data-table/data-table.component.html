@@ -1,0 +1,52 @@
+<div class="table-scroll">
+  <table>
+    <thead>
+      <tr>
+        @for (column of columns(); track column.key) {
+          <th scope="col">{{ column.label }}</th>
+        }
+        <th scope="col">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.id) {
+        <tr>
+          @for (column of columns(); track column.key) {
+            <td>{{ row.values[column.key] }}</td>
+          }
+          <td>
+            <div class="row-actions">
+              <button
+                [attr.aria-label]="'Ver ' + row.label"
+                class="action-button"
+                type="button"
+                (click)="selectAction('view', row)"
+              >
+                <svg aria-hidden="true" lucideEye></svg>
+                <span>Ver</span>
+              </button>
+              <button
+                [attr.aria-label]="'Editar ' + row.label"
+                class="action-button"
+                type="button"
+                (click)="selectAction('edit', row)"
+              >
+                <svg aria-hidden="true" lucidePencil></svg>
+                <span>Editar</span>
+              </button>
+              <button
+                [attr.aria-label]="'Eliminar ' + row.label"
+                class="action-button delete-action"
+                type="button"
+                (click)="selectAction('delete', row)"
+              >
+                <svg aria-hidden="true" lucideTrash2></svg>
+                <span>Eliminar</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import { delay, map } from 'rxjs/operators';
 
 export interface AdminMember {
@@ -123,5 +123,39 @@ export class AdminMembersMockService {
 
     this.members = [member, ...this.members];
     return of({ ...member }).pipe(delay(350));
+  }
+
+  updateMember(id: string, input: NewAdminMember): Observable<AdminMember> {
+    const member = this.members.find((current) => current.id === id);
+    if (!member) {
+      return throwError(() => new Error(`Member ${id} was not found.`));
+    }
+
+    const name = input.name.trim();
+    const updatedMember: AdminMember = {
+      ...member,
+      initials: name
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((part) => part.charAt(0).toLocaleUpperCase())
+        .join(''),
+      name,
+      email: input.email.trim(),
+    };
+
+    this.members = this.members.map((current) =>
+      current.id === id ? updatedMember : current,
+    );
+    return of({ ...updatedMember }).pipe(delay(350));
+  }
+
+  deleteMember(id: string): Observable<void> {
+    const memberCount = this.members.length;
+    this.members = this.members.filter((member) => member.id !== id);
+    if (this.members.length === memberCount) {
+      return throwError(() => new Error(`Member ${id} was not found.`));
+    }
+
+    return of(undefined).pipe(delay(350));
   }
 }

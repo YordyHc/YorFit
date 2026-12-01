@@ -76,94 +76,101 @@
       @if (rows.length === 0) {
         <div class="list-state">No se encontraron miembros con esos criterios.</div>
       } @else {
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Miembro</th>
-                <th scope="col">Código de socio</th>
-                <th scope="col">Fecha de ingreso</th>
-                <th scope="col">Estado</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (member of rows; track member.id) {
-                <tr>
-                  <td>
-                    <div class="member-cell">
-                      <span class="member-avatar">{{ member.initials }}</span>
-                      <span class="member-details">
-                        <strong>{{ member.name }}</strong>
-                        <small>{{ member.email }}</small>
-                      </span>
-                    </div>
-                  </td>
-                  <td class="code-cell">{{ member.memberCode }}</td>
-                  <td>{{ member.joinedAt }}</td>
-                  <td>
-                    <span class="status-badge" [class.status-inactive]="!member.active">
-                      <span class="status-dot"></span>
-                      {{ member.active ? 'Activo' : 'Inactivo' }}
-                    </span>
-                  </td>
-                </tr>
-              }
-            </tbody>
-          </table>
-        </div>
+        <app-data-table
+          [columns]="memberTableColumns"
+          [rows]="memberTableRows()"
+          (actionSelected)="handleMemberAction($event)"
+        />
       }
     }
   </section>
 
-  @if (addMemberModalOpen()) {
-    <app-modal title="Agregar miembro" (closed)="closeAddMemberModal()">
-      <form class="member-form" [formGroup]="memberForm" (ngSubmit)="createMember()">
-        <p class="form-description">
-          Completa los datos para registrar un nuevo miembro.
-        </p>
+  @if (memberModalMode(); as mode) {
+    <app-modal [title]="memberModalTitle()" (closed)="closeMemberModal()">
+      @if (mode === 'create' || mode === 'edit') {
+        <form
+          class="member-form"
+          [formGroup]="memberForm"
+          (ngSubmit)="mode === 'create' ? createMember() : updateMember()"
+        >
+          <p class="form-description">
+            {{ mode === 'create' ? 'Completa los datos para registrar un nuevo miembro.' : 'Actualiza los datos del miembro.' }}
+          </p>
 
-        <label class="form-field">
-          <span>Nombre completo</span>
-          <input
-            autocomplete="name"
-            formControlName="name"
-            maxlength="100"
-            placeholder="Ej. María García"
-            required
-            type="text"
-          >
-          @if (memberForm.controls.name.touched && memberForm.controls.name.invalid) {
-            <small class="field-error">Ingresa un nombre válido.</small>
+          <label class="form-field">
+            <span>Nombre completo</span>
+            <input
+              autocomplete="name"
+              formControlName="name"
+              maxlength="100"
+              placeholder="Ej. María García"
+              required
+              type="text"
+            >
+            @if (memberForm.controls.name.touched && memberForm.controls.name.invalid) {
+              <small class="field-error">Ingresa un nombre válido.</small>
+            }
+          </label>
+
+          <label class="form-field">
+            <span>Correo electrónico</span>
+            <input
+              autocomplete="email"
+              formControlName="email"
+              placeholder="nombre@correo.com"
+              required
+              type="email"
+            >
+            @if (memberForm.controls.email.touched && memberForm.controls.email.invalid) {
+              <small class="field-error">Ingresa un correo electrónico válido.</small>
+            }
+          </label>
+
+          @if (memberActionError()) {
+            <p class="form-error" role="alert">
+              No se pudo {{ mode === 'create' ? 'agregar' : 'actualizar' }} el miembro. Intenta de nuevo.
+            </p>
           }
-        </label>
 
-        <label class="form-field">
-          <span>Correo electrónico</span>
-          <input
-            autocomplete="email"
-            formControlName="email"
-            placeholder="nombre@correo.com"
-            required
-            type="email"
-          >
-          @if (memberForm.controls.email.touched && memberForm.controls.email.invalid) {
-            <small class="field-error">Ingresa un correo electrónico válido.</small>
-          }
-        </label>
-
-        @if (createMemberError()) {
-          <p class="form-error" role="alert">No se pudo agregar el miembro. Intenta de nuevo.</p>
-        }
-
+          <div class="form-actions">
+            <button class="secondary-button" type="button" (click)="closeMemberModal()">
+              Cancelar
+            </button>
+            <button class="primary-button" [disabled]="memberForm.invalid || submittingMember()" type="submit">
+              {{ submittingMember() ? 'Guardando...' : mode === 'create' ? 'Guardar miembro' : 'Guardar cambios' }}
+            </button>
+          </div>
+        </form>
+      } @else if (mode === 'view' && selectedMember(); as member) {
+        <dl class="member-details">
+          <div><dt>Nombre</dt><dd>{{ member.name }}</dd></div>
+          <div><dt>Correo electrónico</dt><dd>{{ member.email }}</dd></div>
+          <div><dt>Código de socio</dt><dd>{{ member.memberCode }}</dd></div>
+          <div><dt>Fecha de ingreso</dt><dd>{{ member.joinedAt }}</dd></div>
+          <div><dt>Estado</dt><dd>{{ member.active ? 'Activo' : 'Inactivo' }}</dd></div>
+        </dl>
         <div class="form-actions">
-          <button class="secondary-button" type="button" (click)="closeAddMemberModal()">
-            Cancelar
-          </button>
-          <button class="primary-button" [disabled]="memberForm.invalid || submittingMember()" type="submit">
-            {{ submittingMember() ? 'Guardando...' : 'Guardar miembro' }}
-          </button>
+          <button class="secondary-button" type="button" (click)="closeMemberModal()">Cerrar</button>
         </div>
-      </form>
+      } @else if (mode === 'delete' && selectedMember(); as member) {
+        <div class="delete-confirmation">
+          <p>
+            ¿Seguro que deseas eliminar a <strong>{{ member.name }}</strong>?
+            Esta acción no se puede deshacer.
+          </p>
+          @if (memberActionError()) {
+            <p class="form-error" role="alert">No se pudo eliminar el miembro. Intenta de nuevo.</p>
+          }
+          <div class="form-actions">
+            <button class="secondary-button" type="button" (click)="closeMemberModal()">
+              Cancelar
+            </button>
+            <button class="danger-button" [disabled]="submittingMember()" type="button" (click)="deleteMember()">
+              {{ submittingMember() ? 'Eliminando...' : 'Eliminar miembro' }}
+            </button>
+          </div>
+        </div>
+      }
     </app-modal>
   }
 </section>
