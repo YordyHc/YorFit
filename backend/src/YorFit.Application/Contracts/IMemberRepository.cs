@@ -4,6 +4,12 @@ namespace YorFit.Application.Contracts;
 
 public interface IMemberRepository
 {
+    Task AgregarRegistroCompleto(
+        Person person,
+        User user,
+        Member member,
+        Membership membership,
+        IReadOnlyCollection<MembershipPromotion> promotions);
     Task AgregarConMembresia(
         Member member,
         Membership membership,

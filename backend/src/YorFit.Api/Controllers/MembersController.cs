@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using YorFit.Domain.Entities;
 using YorFit.Api.DTOs.Members;
 using YorFit.Application.UseCases.Members.Commands.CreateMember;
@@ -13,7 +14,7 @@ namespace YorFit.Api.Controllers;
 
 [ApiController]
 [Route("api/socios")]
-public class MembersController(IMediator mediator) : ControllerBase
+public class MembersController(IMediator mediator, IPasswordHasher<string> passwordHasher) : ControllerBase
 {
     [HttpGet("{id:guid}")]
     [Authorize(Roles = RoleNames.Administrador + "," + RoleNames.Recepcionista + "," + RoleNames.Entrenador)]
@@ -37,11 +38,27 @@ public class MembersController(IMediator mediator) : ControllerBase
     public async Task<ActionResult<Guid>> Create([FromBody] CreateMemberDTO model)
     {
         var id = await mediator.Send(new CreateMemberCommand(
-            model.IdPersona,
+            model.Persona.Nombres,
+            model.Persona.Apellidos,
+            model.Persona.TipoDocumento,
+            model.Persona.NumeroDocumento,
+            model.Persona.CodigoPais,
+            model.Persona.NumeroNacional,
+            model.Persona.LineaDireccion1,
+            model.Persona.LineaDireccion2,
+            model.Persona.Distrito,
+            model.Persona.Provincia,
+            model.Persona.Referencia,
+            model.Persona.Pais,
+            model.Persona.FechaNacimiento,
+            model.Usuario.IdSede,
+            model.Usuario.NombreUsuario,
+            model.Usuario.Email,
+            passwordHasher.HashPassword(model.Usuario.Email, model.Usuario.Password),
+            model.Usuario.RequiereCambioPassword,
             model.CodigoSocio,
             model.FechaIngreso,
             model.IdPlan,
-            model.FechaInicio,
             model.IdPromociones));
 
         return CreatedAtAction(nameof(Get), new { id }, id);

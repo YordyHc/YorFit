@@ -16,7 +16,7 @@ public sealed class MembershipBuilder(
         Member member,
         Guid idPlan,
         Guid? idMembresiaAnterior,
-        DateOnly fechaInicio,
+        DateOnly? fechaInicio,
         IReadOnlyCollection<Guid>? idPromociones)
     {
         var plan = await planRepository.ObtenerPorId(idPlan)
@@ -31,20 +31,22 @@ public sealed class MembershipBuilder(
 
             if (previous.IdSocio != member.Id)
                 throw new BusinessRuleException("La membresía anterior debe pertenecer al mismo socio.");
-
-            if (previous.FechaFin >= fechaInicio)
-                throw new BusinessRuleException("La renovación debe iniciar después del último día de la membresía anterior.");
         }
 
         var branch = await branchRepository.ObtenerPorId(plan.IdSede)
             ?? throw new NotFoundException();
         var fechaCompra = branch.ObtenerFechaLocal(DateTimeOffset.UtcNow);
+        var fechaInicioEfectiva = fechaInicio ?? fechaCompra;
+
+        if (previous is not null && previous.FechaFin >= fechaInicioEfectiva)
+            throw new BusinessRuleException("La renovación debe iniciar después del último día de la membresía anterior.");
+
         var membership = Membership.Crear(
             member.Id,
             plan,
             previous?.Id,
             fechaCompra,
-            fechaInicio);
+            fechaInicioEfectiva);
 
         var promotionIds = idPromociones ?? Array.Empty<Guid>();
         if (promotionIds.Any(id => id == Guid.Empty))

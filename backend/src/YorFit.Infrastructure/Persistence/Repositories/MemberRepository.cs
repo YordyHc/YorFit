@@ -6,6 +6,21 @@ namespace YorFit.Infrastructure.Persistence.Repositories;
 
 internal class MemberRepository(ApplicationDbContext context) : IMemberRepository
 {
+    public async Task AgregarRegistroCompleto(
+        Person person,
+        User user,
+        Member member,
+        Membership membership,
+        IReadOnlyCollection<MembershipPromotion> promotions)
+    {
+        context.Add(person);
+        context.Add(user);
+        context.Add(member);
+        context.Add(membership);
+        context.AddRange(promotions);
+        await context.SaveChangesAsync();
+    }
+
     public async Task AgregarConMembresia(
         Member member,
         Membership membership,
