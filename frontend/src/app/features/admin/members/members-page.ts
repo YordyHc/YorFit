@@ -5,6 +5,7 @@ import {
   AdminMembersMockService,
   type AdminMember,
 } from '../../../core/services/admin-members-mock.service';
+import { ActionButtonComponent } from '../../../shared/action-button/action-button.component';
 import {
   DataTableComponent,
   type DataTableActionEvent,
@@ -18,6 +19,7 @@ type MemberModalMode = 'create' | 'view' | 'edit' | 'delete';
 
 @Component({
   imports: [
+    ActionButtonComponent,
     DataTableComponent,
     LucidePlus,
     LucideSearch,

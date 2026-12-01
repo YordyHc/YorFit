@@ -8,10 +8,10 @@
     <div class="member-total">
       <svg aria-hidden="true" lucideUsers></svg>
       <span>{{ members()?.length ?? 0 }} registros</span>
-      <button class="primary-button" type="button" (click)="openAddMemberModal()">
-        <svg aria-hidden="true" lucidePlus></svg>
+      <app-action-button variant="primary" (clicked)="openAddMemberModal()">
+        <svg aria-hidden="true" class="button-icon" height="15" lucidePlus width="15"></svg>
         Agregar miembro
-      </button>
+      </app-action-button>
     </div>
   </div>
 
