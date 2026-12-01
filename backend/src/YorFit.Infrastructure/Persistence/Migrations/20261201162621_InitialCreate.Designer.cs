@@ -14,8 +14,8 @@ using YorFit.Infrastructure.Persistence;
 namespace YorFit.Infrastructure.Persistence.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261127083043_AddMembresiasYPlanes")]
-    partial class AddMembresiasYPlanes
+    [Migration("20261201162621_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -97,6 +97,12 @@ namespace YorFit.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
+
+                    b.Property<string>("ZonaHoraria")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("zona_horaria");
 
                     b.ComplexProperty(typeof(Dictionary<string, object>), "Direccion", "YorFit.Domain.Entities.Branch.Direccion#Address", b1 =>
                         {
@@ -378,7 +384,7 @@ namespace YorFit.Infrastructure.Persistence.Migrations
 
                     b.ToTable("membresia", null, t =>
                         {
-                            t.HasCheckConstraint("ck_membresia_estado", "estado IN ('PENDIENTE', 'ACTIVA', 'VENCIDA', 'CANCELADA')");
+                            t.HasCheckConstraint("ck_membresia_estado", "estado IN ('ACTIVA', 'VENCIDA', 'CANCELADA')");
 
                             t.HasCheckConstraint("ck_membresia_importes", "precio_base >= 0 AND descuento_total >= 0 AND descuento_total <= precio_base AND precio_final = precio_base - descuento_total AND moneda_precio_base = moneda_descuento_total AND moneda_precio_base = moneda_precio_final AND char_length(moneda_precio_base) = 3");
 
@@ -766,6 +772,24 @@ namespace YorFit.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("YorFit.Infrastructure.Persistence.RevokedJwtToken", b =>
+                {
+                    b.Property<string>("TokenId")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("id_token");
+
+                    b.Property<DateTimeOffset>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("fecha_expiracion");
+
+                    b.HasKey("TokenId");
+
+                    b.HasIndex("ExpiresAt");
+
+                    b.ToTable("token_revocado", (string)null);
                 });
 
             modelBuilder.Entity("YorFit.Domain.Entities.Audit", b =>

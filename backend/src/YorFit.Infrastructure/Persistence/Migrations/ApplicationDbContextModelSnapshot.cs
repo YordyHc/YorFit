@@ -381,7 +381,7 @@ namespace YorFit.Infrastructure.Persistence.Migrations
 
                     b.ToTable("membresia", null, t =>
                         {
-                            t.HasCheckConstraint("ck_membresia_estado", "estado IN ('PENDIENTE', 'ACTIVA', 'VENCIDA', 'CANCELADA')");
+                            t.HasCheckConstraint("ck_membresia_estado", "estado IN ('ACTIVA', 'VENCIDA', 'CANCELADA')");
 
                             t.HasCheckConstraint("ck_membresia_importes", "precio_base >= 0 AND descuento_total >= 0 AND descuento_total <= precio_base AND precio_final = precio_base - descuento_total AND moneda_precio_base = moneda_descuento_total AND moneda_precio_base = moneda_precio_final AND char_length(moneda_precio_base) = 3");
 
