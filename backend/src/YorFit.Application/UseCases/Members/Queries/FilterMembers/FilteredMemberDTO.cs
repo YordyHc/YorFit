@@ -4,5 +4,6 @@ public record FilteredMemberDTO(
     Guid Id,
     Guid IdPersona,
     string CodigoSocio,
+    DateTimeOffset FechaIngreso,
     bool Estado
 );

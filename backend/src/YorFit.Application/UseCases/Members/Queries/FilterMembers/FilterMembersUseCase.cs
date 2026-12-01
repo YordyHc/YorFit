@@ -17,6 +17,7 @@ public class FilterMembersUseCase(IMemberRepository repository)
             member.Id,
             member.IdPersona,
             member.CodigoSocio,
+            member.FechaIngreso,
             member.Estado)).ToList();
     }
 }
