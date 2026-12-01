@@ -47,7 +47,10 @@ public class MembershipExpirationRepositoryTests
             Phone.Crear("5551234567", "+1"),
             Address.Crear("Street 2", null, "District", "California", null, "United States"),
             new DateOnly(1990, 1, 1));
-        var member = Member.Crear(person.Id, "LOSANGELES-1", new DateOnly(2026, 3, 1));
+        var member = Member.Crear(
+            person.Id,
+            "LOSANGELES-1",
+            new DateTimeOffset(2026, 3, 1, 0, 0, 0, TimeSpan.Zero));
 
         var expiredMembership = CrearMembresia(
             member.Id,

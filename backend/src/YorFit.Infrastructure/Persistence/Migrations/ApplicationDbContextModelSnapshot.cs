@@ -23,6 +23,7 @@ namespace YorFit.Infrastructure.Persistence.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+            modelBuilder.HasSequence<long>("MemberCodeSequence").StartsAt(100L);
 
             modelBuilder.Entity("YorFit.Domain.Entities.Audit", b =>
                 {
@@ -268,8 +269,8 @@ namespace YorFit.Infrastructure.Persistence.Migrations
                     b.Property<bool>("Estado")
                         .HasColumnType("boolean");
 
-                    b.Property<DateOnly>("FechaIngreso")
-                        .HasColumnType("date");
+                    b.Property<DateTimeOffset>("FechaIngreso")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<Guid>("IdPersona")
                         .HasColumnType("uuid");

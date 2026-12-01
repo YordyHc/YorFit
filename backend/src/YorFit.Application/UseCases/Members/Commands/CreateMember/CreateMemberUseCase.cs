@@ -1,3 +1,4 @@
+using System.Globalization;
 using YorFit.Application.Contracts;
 using YorFit.Application.UseCases.Memberships;
 using YorFit.Application.Utilities.Mediator;
@@ -17,13 +18,6 @@ public class CreateMemberUseCase(
 {
     public async Task<Guid> Handle(CreateMemberCommand command)
     {
-        var codigoSocio = command.CodigoSocio?.Trim();
-        if (string.IsNullOrWhiteSpace(codigoSocio))
-            throw new BusinessRuleException("El código de socio es obligatorio.");
-
-        if (await repository.ExisteCodigoSocio(codigoSocio))
-            throw new BusinessRuleException($"Ya existe un socio con el código: {codigoSocio}");
-
         var nombreUsuario = command.NombreUsuario?.Trim();
         var email = Email.Crear(command.Email);
 
@@ -36,8 +30,8 @@ public class CreateMemberUseCase(
         if (await userRepository.ExisteEmail(email.Valor))
             throw new BusinessRuleException($"Ya existe un usuario con el correo: {email.Valor}");
 
-        if (await branchRepository.ObtenerPorId(command.IdSede) is null)
-            throw new BusinessRuleException("La sede seleccionada no existe.");
+        var branch = await branchRepository.ObtenerPorId(command.IdSede)
+            ?? throw new BusinessRuleException("La sede seleccionada no existe.");
 
         var role = await roleRepository.ObtenerPorNombre(RoleNames.Socio);
         if (role is null || !role.Estado)
@@ -66,7 +60,10 @@ public class CreateMemberUseCase(
             command.PasswordHash,
             command.RequiereCambioPassword);
 
-        var member = Member.Crear(person.Id, codigoSocio, command.FechaIngreso);
+        var codigoSocio = (await repository.ObtenerSiguienteCodigoSocio())
+            .ToString(CultureInfo.InvariantCulture);
+        var fechaIngreso = branch.ObtenerHoraLocal(DateTimeOffset.UtcNow).ToUniversalTime();
+        var member = Member.Crear(person.Id, codigoSocio, fechaIngreso);
         var (membership, promotions) = await membershipBuilder.Crear(
             member,
             command.IdPlan,

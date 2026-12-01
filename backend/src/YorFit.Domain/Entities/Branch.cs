@@ -63,6 +63,16 @@ public class Branch
     public DateOnly ObtenerFechaLocal(DateTimeOffset instanteUtc) =>
         ObtenerFechaLocal(instanteUtc, ZonaHoraria);
 
+    public DateTimeOffset ObtenerHoraLocal(DateTimeOffset instanteUtc)
+    {
+        if (instanteUtc == default)
+            throw new BusinessRuleException("El instante de ingreso es requerido.");
+
+        var zona = DateTimeZoneProviders.Tzdb[ZonaHoraria];
+        var instante = Instant.FromDateTimeOffset(instanteUtc.ToUniversalTime());
+        return instante.InZone(zona).ToDateTimeOffset();
+    }
+
     public static DateOnly ObtenerFechaLocal(DateTimeOffset instanteUtc, string zonaHoraria)
     {
         var zona = DateTimeZoneProviders.Tzdb[ValidarZonaHoraria(zonaHoraria)];

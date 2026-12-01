@@ -16,7 +16,7 @@ public class MemberConfig : IEntityTypeConfiguration<Member>
             .IsUnique();
 
         builder.Property(socio => socio.FechaIngreso)
-            .HasColumnType("date")
+            .HasColumnType("timestamp with time zone")
             .IsRequired();
 
         builder.HasOne<Person>()

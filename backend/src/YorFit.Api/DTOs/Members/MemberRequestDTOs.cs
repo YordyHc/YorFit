@@ -11,12 +11,6 @@ public sealed record CreateMemberDTO
     [Required]
     public required CreateMemberUserDTO Usuario { get; init; }
 
-    [Required, MaxLength(30)]
-    public required string CodigoSocio { get; init; }
-
-    [Required]
-    public DateOnly FechaIngreso { get; init; }
-
     [Required]
     public Guid IdPlan { get; init; }
 
@@ -78,13 +72,4 @@ public sealed record CreateMemberUserDTO
     public required string Password { get; init; }
 
     public bool RequiereCambioPassword { get; init; }
-}
-
-public sealed record UpdateMemberDTO
-{
-    [Required, MaxLength(30)]
-    public required string CodigoSocio { get; init; }
-
-    [Required]
-    public DateOnly FechaIngreso { get; init; }
 }

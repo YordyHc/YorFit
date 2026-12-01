@@ -72,4 +72,20 @@ public class BranchTests
 
         Assert.Equal(new DateOnly(2026, 3, 7), branch.ObtenerFechaLocal(instant));
     }
+
+    [Fact]
+    public void ObtenerHoraLocal_ConservaHoraYOffsetDeLaSede()
+    {
+        var branch = Branch.Crear(
+            "Sede de Los Ángeles",
+            "LA",
+            "America/Los_Angeles",
+            Address.Crear("Street 1", null, "District", "California", null, "United States"),
+            Phone.Crear("5551234567", "+1"));
+
+        var local = branch.ObtenerHoraLocal(
+            new DateTimeOffset(2026, 3, 8, 10, 30, 0, TimeSpan.Zero));
+
+        Assert.Equal(new DateTimeOffset(2026, 3, 8, 3, 30, 0, TimeSpan.FromHours(-7)), local);
+    }
 }

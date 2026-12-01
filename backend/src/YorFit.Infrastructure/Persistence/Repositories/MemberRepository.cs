@@ -6,6 +6,13 @@ namespace YorFit.Infrastructure.Persistence.Repositories;
 
 internal class MemberRepository(ApplicationDbContext context) : IMemberRepository
 {
+    public async Task<long> ObtenerSiguienteCodigoSocio()
+    {
+        return await context.Database
+            .SqlQueryRaw<long>("SELECT nextval('\"MemberCodeSequence\"') AS \"Value\"")
+            .SingleAsync();
+    }
+
     public async Task AgregarRegistroCompleto(
         Person person,
         User user,
@@ -32,13 +39,6 @@ internal class MemberRepository(ApplicationDbContext context) : IMemberRepositor
         await context.SaveChangesAsync();
     }
 
-    public async Task<bool> ExisteCodigoSocio(string codigoSocio, Guid? excluirId = null)
-    {
-        return await context.Members.AnyAsync(member =>
-            member.CodigoSocio == codigoSocio &&
-            (!excluirId.HasValue || member.Id != excluirId.Value));
-    }
-
     public async Task<Member?> ObtenerPorId(Guid id)
     {
         return await context.Members.FirstOrDefaultAsync(member => member.Id == id);
@@ -61,12 +61,6 @@ internal class MemberRepository(ApplicationDbContext context) : IMemberRepositor
             query = query.Where(member => member.Estado == estado.Value);
 
         return await query.ToListAsync();
-    }
-
-    public async Task Actualizar(Member member)
-    {
-        context.Update(member);
-        await context.SaveChangesAsync();
     }
 
     public async Task Eliminar(Member member)

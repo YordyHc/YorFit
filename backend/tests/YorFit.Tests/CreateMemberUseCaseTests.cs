@@ -12,7 +12,6 @@ public class CreateMemberUseCaseTests
     [Fact]
     public async Task Handle_CreaPersonaUsuarioYSocioEnUnaOperacion()
     {
-        var today = DateOnly.FromDateTime(DateTime.UtcNow);
         var branch = Branch.Crear(
             "Sede UTC",
             "UTC",
@@ -31,9 +30,7 @@ public class CreateMemberUseCaseTests
         Member? savedMember = null;
         Membership? savedMembership = null;
         var memberRepository = new Mock<IMemberRepository>();
-        memberRepository
-            .Setup(repository => repository.ExisteCodigoSocio("SOC-100", null))
-            .ReturnsAsync(false);
+        memberRepository.Setup(repository => repository.ObtenerSiguienteCodigoSocio()).ReturnsAsync(100L);
         memberRepository
             .Setup(repository => repository.AgregarRegistroCompleto(
                 It.IsAny<Person>(),
@@ -75,6 +72,7 @@ public class CreateMemberUseCaseTests
             roleRepository.Object,
             membershipBuilder);
 
+        var beforeCreate = DateTimeOffset.UtcNow;
         var memberId = await useCase.Handle(new CreateMemberCommand(
             "Juan",
             "Perez",
@@ -94,10 +92,9 @@ public class CreateMemberUseCaseTests
             "socio@example.com",
             "hashed-password",
             true,
-            "SOC-100",
-            today,
             plan.Id,
             Array.Empty<Guid>()));
+        var afterCreate = DateTimeOffset.UtcNow;
 
         Assert.NotNull(savedPerson);
         Assert.NotNull(savedUser);
@@ -108,6 +105,9 @@ public class CreateMemberUseCaseTests
         Assert.Equal(savedPerson.Id, savedMember.IdPersona);
         Assert.Equal(role.Id, savedUser.IdRol);
         Assert.Equal(savedMember.Id, savedMembership!.IdSocio);
+        Assert.Equal("100", savedMember.CodigoSocio);
+        Assert.InRange(savedMember.FechaIngreso, beforeCreate, afterCreate);
+        Assert.Equal(TimeSpan.Zero, savedMember.FechaIngreso.Offset);
         memberRepository.Verify(repository => repository.AgregarRegistroCompleto(
             It.IsAny<Person>(),
             It.IsAny<User>(),

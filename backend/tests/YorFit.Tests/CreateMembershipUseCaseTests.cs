@@ -20,7 +20,7 @@ public class CreateMembershipUseCaseTests
             Address.Crear("Street 1", null, "District", "Province", null, "Country"),
             Phone.Crear("5551234567", "+1"));
         var branchId = branch.Id;
-        var member = Member.Crear(Guid.NewGuid(), "SOC-100", today);
+        var member = Member.Crear(Guid.NewGuid(), "SOC-100", DateTimeOffset.UtcNow);
         var plan = MembershipPlan.Crear(
             branchId,
             "Mensual",

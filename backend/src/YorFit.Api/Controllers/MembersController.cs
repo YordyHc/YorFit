@@ -5,7 +5,6 @@ using YorFit.Domain.Entities;
 using YorFit.Api.DTOs.Members;
 using YorFit.Application.UseCases.Members.Commands.CreateMember;
 using YorFit.Application.UseCases.Members.Commands.DeleteMember;
-using YorFit.Application.UseCases.Members.Commands.UpdateMember;
 using YorFit.Application.UseCases.Members.Queries.FilterMembers;
 using YorFit.Application.UseCases.Members.Queries.GetMemberById;
 using YorFit.Application.Utilities.Mediator;
@@ -56,20 +55,10 @@ public class MembersController(IMediator mediator, IPasswordHasher<string> passw
             model.Usuario.Email,
             passwordHasher.HashPassword(model.Usuario.Email, model.Usuario.Password),
             model.Usuario.RequiereCambioPassword,
-            model.CodigoSocio,
-            model.FechaIngreso,
             model.IdPlan,
             model.IdPromociones));
 
         return CreatedAtAction(nameof(Get), new { id }, id);
-    }
-
-    [HttpPut("{id:guid}")]
-    [Authorize(Roles = RoleNames.Administrador + "," + RoleNames.Recepcionista)]
-    public async Task<IActionResult> Update(Guid id, [FromBody] UpdateMemberDTO model)
-    {
-        await mediator.Send(new UpdateMemberCommand(id, model.CodigoSocio, model.FechaIngreso));
-        return NoContent();
     }
 
     [HttpDelete("{id:guid}")]

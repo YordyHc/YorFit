@@ -22,8 +22,6 @@ public record CreateMemberCommand(
     string Email,
     string PasswordHash,
     bool RequiereCambioPassword,
-    string CodigoSocio,
-    DateOnly FechaIngreso,
     Guid IdPlan,
     IReadOnlyCollection<Guid>? IdPromociones
 ) : IRequest<Guid>;

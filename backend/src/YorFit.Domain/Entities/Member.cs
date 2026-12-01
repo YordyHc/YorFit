@@ -7,10 +7,10 @@ public class Member
     public Guid Id { get; private set; } = Guid.CreateVersion7();
     public Guid IdPersona { get; private set; }
     public string CodigoSocio { get; private set; } = default!;
-    public DateOnly FechaIngreso { get; private set; }
+    public DateTimeOffset FechaIngreso { get; private set; }
     public bool Estado { get; private set; } = true;
 
-    public static Member Crear(Guid idPersona, string codigoSocio, DateOnly fechaIngreso)
+    public static Member Crear(Guid idPersona, string codigoSocio, DateTimeOffset fechaIngreso)
     {
         ValidarIdPersona(idPersona);
         ValidarCodigoSocio(codigoSocio);
@@ -22,15 +22,6 @@ public class Member
             CodigoSocio = codigoSocio.Trim(),
             FechaIngreso = fechaIngreso
         };
-    }
-
-    public void Actualizar(string codigoSocio, DateOnly fechaIngreso)
-    {
-        ValidarCodigoSocio(codigoSocio);
-        ValidarFechaIngreso(fechaIngreso);
-
-        CodigoSocio = codigoSocio.Trim();
-        FechaIngreso = fechaIngreso;
     }
 
     public void Activar() => Estado = true;
@@ -51,7 +42,7 @@ public class Member
             throw new BusinessRuleException("El código de socio no puede exceder los 30 caracteres.");
     }
 
-    private static void ValidarFechaIngreso(DateOnly fechaIngreso)
+    private static void ValidarFechaIngreso(DateTimeOffset fechaIngreso)
     {
         if (fechaIngreso == default)
             throw new BusinessRuleException("La fecha de ingreso del socio es obligatoria.");

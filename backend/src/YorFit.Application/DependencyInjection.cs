@@ -28,7 +28,6 @@ using YorFit.Application.UseCases.Employees.Commands.CreateEmployee;
 using YorFit.Application.UseCases.Employees.Commands.UpdateEmployee;
 using YorFit.Application.UseCases.Employees.Commands.DeleteEmployee;
 using YorFit.Application.UseCases.Members.Commands.CreateMember;
-using YorFit.Application.UseCases.Members.Commands.UpdateMember;
 using YorFit.Application.UseCases.Members.Commands.DeleteMember;
 using YorFit.Application.UseCases.Trainers.Commands.CreateTrainer;
 using YorFit.Application.UseCases.Trainers.Commands.UpdateTrainer;
@@ -120,7 +119,6 @@ public static class DependencyInjection
 
         // Socios
         services.AddScoped<IRequestHandler<CreateMemberCommand, Guid>, CreateMemberUseCase>();
-        services.AddScoped<IRequestHandler<UpdateMemberCommand>, UpdateMemberUseCase>();
         services.AddScoped<IRequestHandler<DeleteMemberCommand>, DeleteMemberUseCase>();
 
         // Entrenadores
