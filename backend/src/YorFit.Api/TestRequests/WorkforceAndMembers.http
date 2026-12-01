@@ -3,6 +3,7 @@
 @employeeId = 01a21727-29df-75db-99b4-b2e0859c769b
 @memberId = 01a21728-f0ab-7fab-a186-ccd7f5bd6f7a
 @trainerId = 01a2172a-2238-7acf-8751-f71ffb5b9221
+@planId = 01a21db0-e768-7613-bae8-7b0c7b73e338
 
 ### Consultar empleado
 GET {{Api_HostAddress}}/api/empleados/{{employeeId}}
@@ -46,14 +47,17 @@ Accept: application/json
 GET {{Api_HostAddress}}/api/socios/filtrado?codigoSocio=SOC&estado=true
 Accept: application/json
 
-### Crear socio
+### Registrar socio con membresía (llamar solo después de confirmar el pago)
 POST {{Api_HostAddress}}/api/socios
 Content-Type: application/json
 
 {
   "idPersona": "{{personId}}",
   "codigoSocio": "SOC-0001",
-  "fechaIngreso": "2026-01-15"
+  "fechaIngreso": "2026-01-15",
+  "idPlan": "{{planId}}",
+  "fechaInicio": "2026-01-15",
+  "idPromociones": []
 }
 
 ### Actualizar socio

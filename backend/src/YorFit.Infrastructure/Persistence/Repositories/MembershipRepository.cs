@@ -59,6 +59,38 @@ internal class MembershipRepository(ApplicationDbContext context) : IMembershipR
             .ToList();
     }
 
+    public async Task<bool> TieneMembresiaVigentePorPersona(
+        Guid idPersona,
+        DateTimeOffset instanteUtc,
+        CancellationToken cancellationToken)
+    {
+        var membresias = await (
+            from socio in context.Members.AsNoTracking()
+            join membership in context.Memberships.AsNoTracking()
+                on socio.Id equals membership.IdSocio
+            join plan in context.MembershipPlans.AsNoTracking()
+                on membership.IdPlan equals plan.Id
+            join branch in context.Branchs.AsNoTracking()
+                on plan.IdSede equals branch.Id
+            where socio.IdPersona == idPersona &&
+                  socio.Estado &&
+                  membership.Estado == Membership.EstadoActiva
+            select new
+            {
+                membership.FechaInicio,
+                membership.FechaFin,
+                branch.ZonaHoraria
+            })
+            .ToListAsync(cancellationToken);
+
+        return membresias.Any(membership =>
+        {
+            var fechaLocal = Branch.ObtenerFechaLocal(instanteUtc, membership.ZonaHoraria);
+            return membership.FechaInicio <= fechaLocal &&
+                   fechaLocal <= membership.FechaFin;
+        });
+    }
+
     public async Task Actualizar(Membership membership)
     {
         context.Memberships.Update(membership);

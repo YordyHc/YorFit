@@ -1,5 +1,6 @@
 using Moq;
 using YorFit.Application.Contracts;
+using YorFit.Application.UseCases.Memberships;
 using YorFit.Application.UseCases.Memberships.Commands.CreateMembership;
 using YorFit.Domain.Entities;
 using YorFit.Domain.ValuableObjects;
@@ -79,12 +80,15 @@ public class CreateMembershipUseCaseTests
                 })
             .Returns(Task.CompletedTask);
 
-        var useCase = new CreateMembershipUseCase(
-            memberRepository.Object,
+        var membershipBuilder = new MembershipBuilder(
             planRepository.Object,
             branchRepository.Object,
             promotionRepository.Object,
             membershipRepository.Object);
+        var useCase = new CreateMembershipUseCase(
+            memberRepository.Object,
+            membershipRepository.Object,
+            membershipBuilder);
 
         await useCase.Handle(new CreateMembershipCommand(
             member.Id,
@@ -95,6 +99,7 @@ public class CreateMembershipUseCaseTests
 
         Assert.NotNull(savedMembership);
         Assert.Equal(today, savedMembership!.FechaCompra);
+        Assert.Equal(Membership.EstadoActiva, savedMembership.Estado);
         Assert.Equal(0m, savedMembership.PrecioFinal.Amount);
         Assert.NotNull(savedPromotions);
         Assert.Equal(new[] { 0.51m, 0.50m }, savedPromotions!.Select(item => item.DescuentoAplicado.Amount));

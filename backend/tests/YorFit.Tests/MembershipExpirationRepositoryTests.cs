@@ -52,13 +52,11 @@ public class MembershipExpirationRepositoryTests
         var expiredMembership = CrearMembresia(
             member.Id,
             plan,
-            new DateOnly(2026, 3, 7),
-            activar: true);
+            new DateOnly(2026, 3, 7));
         var activeMembership = CrearMembresia(
             member.Id,
             plan,
-            new DateOnly(2026, 3, 8),
-            activar: true);
+            new DateOnly(2026, 3, 8));
         var cancelledMembership = CrearMembresia(
             member.Id,
             plan,
@@ -87,13 +85,34 @@ public class MembershipExpirationRepositoryTests
         Assert.Equal(Membership.EstadoVencida, statuses[expiredMembership.Id]);
         Assert.Equal(Membership.EstadoActiva, statuses[activeMembership.Id]);
         Assert.Equal(Membership.EstadoCancelada, statuses[cancelledMembership.Id]);
+
+        var accessOnLastValidDay = await repository.TieneMembresiaVigentePorPersona(
+            person.Id,
+            new DateTimeOffset(2026, 3, 8, 8, 30, 0, TimeSpan.Zero),
+            CancellationToken.None);
+        var accessAfterExpiration = await repository.TieneMembresiaVigentePorPersona(
+            person.Id,
+            new DateTimeOffset(2026, 3, 9, 8, 30, 0, TimeSpan.Zero),
+            CancellationToken.None);
+
+        Assert.True(accessOnLastValidDay);
+        Assert.False(accessAfterExpiration);
+
+        member.Desactivar();
+        context.Members.Update(member);
+        await context.SaveChangesAsync();
+        var accessAfterMemberDeactivation = await repository.TieneMembresiaVigentePorPersona(
+            person.Id,
+            new DateTimeOffset(2026, 3, 8, 8, 30, 0, TimeSpan.Zero),
+            CancellationToken.None);
+
+        Assert.False(accessAfterMemberDeactivation);
     }
 
     private static Membership CrearMembresia(
         Guid idSocio,
         MembershipPlan plan,
         DateOnly fechaInicio,
-        bool activar = false,
         bool cancelar = false)
     {
         var membership = Membership.Crear(
@@ -103,8 +122,6 @@ public class MembershipExpirationRepositoryTests
             fechaInicio,
             fechaInicio);
 
-        if (activar)
-            membership.Activar();
         if (cancelar)
             membership.Cancelar();
 

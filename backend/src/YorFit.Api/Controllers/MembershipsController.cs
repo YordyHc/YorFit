@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Authorization;
 using YorFit.Domain.Entities;
 using YorFit.Api.DTOs.Memberships;
 using YorFit.Application.UseCases.Memberships;
-using YorFit.Application.UseCases.Memberships.Commands.ActivateMembership;
 using YorFit.Application.UseCases.Memberships.Commands.CancelMembership;
 using YorFit.Application.UseCases.Memberships.Commands.CreateMembership;
 using YorFit.Application.UseCases.Memberships.Commands.ExpireMembership;
@@ -41,14 +40,6 @@ public sealed class MembershipsController(IMediator mediator) : ControllerBase
             model.IdPromociones));
 
         return CreatedAtAction(nameof(Get), new { id }, id);
-    }
-
-    [HttpPatch("{id:guid}/activar")]
-    [Authorize(Roles = RoleNames.Administrador + "," + RoleNames.Recepcionista)]
-    public async Task<IActionResult> Activate(Guid id)
-    {
-        await mediator.Send(new ActivateMembershipCommand(id));
-        return NoContent();
     }
 
     [HttpPatch("{id:guid}/cancelar")]

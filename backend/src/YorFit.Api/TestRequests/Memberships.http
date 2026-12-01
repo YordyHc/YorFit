@@ -20,7 +20,7 @@ Accept: application/json
 GET {{Api_HostAddress}}/api/membresias/{{membershipId}}
 Accept: application/json
 
-### Comprar membresía aplicando promociones combinables
+### Crear membresía pagada para un socio existente aplicando promociones
 POST {{Api_HostAddress}}/api/membresias
 Content-Type: application/json
 Accept: application/json
@@ -35,7 +35,7 @@ Accept: application/json
   ]
 }
 
-### Renovar una membresía (el inicio debe ser posterior al fin de la anterior)
+### Renovar una membresía pagada (el inicio debe ser posterior al fin de la anterior)
 POST {{Api_HostAddress}}/api/membresias
 Content-Type: application/json
 Accept: application/json
@@ -47,10 +47,6 @@ Accept: application/json
   "fechaInicio": "2026-12-28",
   "idPromociones": []
 }
-
-### Activar membresía pendiente
-PATCH {{Api_HostAddress}}/api/membresias/{{membershipId}}/activar
-Accept: application/json
 
 ### Cancelar membresía
 PATCH {{Api_HostAddress}}/api/membresias/{{membershipId}}/cancelar

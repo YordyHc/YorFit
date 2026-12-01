@@ -28,7 +28,7 @@ public class MembershipTests
         Assert.Equal(new DateOnly(2027, 4, 30), membresia.FechaFin);
         Assert.Equal(new DateOnly(2027, 1, 1), membresia.FechaCompra);
         Assert.Equal(120m, membresia.PrecioBase.Amount);
-        Assert.Equal(Membership.EstadoPendiente, membresia.Estado);
+        Assert.Equal(Membership.EstadoActiva, membresia.Estado);
     }
 
     [Fact]

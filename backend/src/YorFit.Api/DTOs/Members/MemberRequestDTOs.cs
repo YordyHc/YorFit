@@ -12,6 +12,14 @@ public sealed record CreateMemberDTO
 
     [Required]
     public DateOnly FechaIngreso { get; init; }
+
+    [Required]
+    public Guid IdPlan { get; init; }
+
+    [Required]
+    public DateOnly FechaInicio { get; init; }
+
+    public List<Guid>? IdPromociones { get; init; }
 }
 
 public sealed record UpdateMemberDTO

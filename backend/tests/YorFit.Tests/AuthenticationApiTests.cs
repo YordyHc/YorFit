@@ -88,6 +88,98 @@ public class AuthenticationApiTests
     }
 
     [Fact]
+    public async Task Login_SocioSinMembresiaVigente_RespondeUnauthorized()
+    {
+        await using var factory = new YorFitApiFactory();
+        using var cliente = factory.CreateClient();
+        const string email = "socio@yorfit.test";
+        const string password = "ClaveSegura-2026!";
+        var role = Role.Crear(RoleNames.Socio, "Acceso de socio");
+        var hasher = factory.Services.GetRequiredService<IPasswordHasher<string>>();
+        var user = User.Crear(
+            Guid.NewGuid(),
+            Guid.NewGuid(),
+            role.Id,
+            "socio",
+            Email.Crear(email),
+            hasher.HashPassword(email, password),
+            false);
+
+        factory.RepositorioUsuarios
+            .Setup(repository => repository.ObtenerPorEmail(email))
+            .ReturnsAsync(user);
+        factory.RepositorioRoles
+            .Setup(repository => repository.ObtenerPorId(role.Id))
+            .ReturnsAsync(role);
+        factory.RepositorioMembresias
+            .Setup(repository => repository.TieneMembresiaVigentePorPersona(
+                user.IdPersona,
+                It.IsAny<DateTimeOffset>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(false);
+
+        var response = await cliente.PostAsJsonAsync("/api/auth/login", new
+        {
+            Email = email,
+            Password = password
+        });
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task SolicitudDeSocioAutenticado_RechazaTokenCuandoVenceMembresia()
+    {
+        await using var factory = new YorFitApiFactory();
+        using var cliente = factory.CreateClient();
+        const string email = "socio@yorfit.test";
+        const string password = "ClaveSegura-2026!";
+        var role = Role.Crear(RoleNames.Socio, "Acceso de socio");
+        var hasher = factory.Services.GetRequiredService<IPasswordHasher<string>>();
+        var user = User.Crear(
+            Guid.NewGuid(),
+            Guid.NewGuid(),
+            role.Id,
+            "socio",
+            Email.Crear(email),
+            hasher.HashPassword(email, password),
+            false);
+        var tieneMembresiaVigente = true;
+
+        factory.RepositorioUsuarios
+            .Setup(repository => repository.ObtenerPorEmail(email))
+            .ReturnsAsync(user);
+        factory.RepositorioUsuarios
+            .Setup(repository => repository.ObtenerPorId(user.Id))
+            .ReturnsAsync(user);
+        factory.RepositorioRoles
+            .Setup(repository => repository.ObtenerPorId(role.Id))
+            .ReturnsAsync(role);
+        factory.RepositorioMembresias
+            .Setup(repository => repository.TieneMembresiaVigentePorPersona(
+                user.IdPersona,
+                It.IsAny<DateTimeOffset>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(() => tieneMembresiaVigente);
+
+        var login = await cliente.PostAsJsonAsync("/api/auth/login", new
+        {
+            Email = email,
+            Password = password
+        });
+        Assert.Equal(HttpStatusCode.OK, login.StatusCode);
+        var token = await login.Content.ReadFromJsonAsync<LoginResponseDTO>();
+        Assert.NotNull(token);
+        cliente.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue(token.TokenType, token.AccessToken);
+
+        tieneMembresiaVigente = false;
+        var response = await cliente.GetAsync("/api/roles/filtrado");
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Fact]
     public async Task Logout_RevocaElTokenYRechazaPeticionesPosteriores()
     {
         await using var factory = new YorFitApiFactory();

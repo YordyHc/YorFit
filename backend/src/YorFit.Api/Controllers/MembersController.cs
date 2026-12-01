@@ -39,7 +39,10 @@ public class MembersController(IMediator mediator) : ControllerBase
         var id = await mediator.Send(new CreateMemberCommand(
             model.IdPersona,
             model.CodigoSocio,
-            model.FechaIngreso));
+            model.FechaIngreso,
+            model.IdPlan,
+            model.FechaInicio,
+            model.IdPromociones));
 
         return CreatedAtAction(nameof(Get), new { id }, id);
     }

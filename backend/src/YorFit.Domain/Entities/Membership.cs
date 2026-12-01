@@ -5,7 +5,6 @@ namespace YorFit.Domain.Entities;
 
 public class Membership
 {
-    public const string EstadoPendiente = "PENDIENTE";
     public const string EstadoActiva = "ACTIVA";
     public const string EstadoVencida = "VENCIDA";
     public const string EstadoCancelada = "CANCELADA";
@@ -20,7 +19,7 @@ public class Membership
     public Money PrecioBase { get; private set; } = default!;
     public Money DescuentoTotal { get; private set; } = default!;
     public Money PrecioFinal { get; private set; } = default!;
-    public string Estado { get; private set; } = EstadoPendiente;
+    public string Estado { get; private set; } = EstadoActiva;
 
     public static Membership Crear(
         Guid idSocio,
@@ -88,14 +87,6 @@ public class Membership
         var descuentoTotal = DescuentoTotal.Amount - importe.Amount;
         DescuentoTotal = Money.Crear(descuentoTotal, PrecioBase.Currency);
         PrecioFinal = Money.Crear(PrecioBase.Amount - descuentoTotal, PrecioBase.Currency);
-    }
-
-    public void Activar()
-    {
-        if (Estado != EstadoPendiente)
-            throw new BusinessRuleException("Solo se pueden activar membresías pendientes.");
-
-        Estado = EstadoActiva;
     }
 
     public void MarcarVencida()

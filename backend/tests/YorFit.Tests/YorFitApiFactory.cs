@@ -16,6 +16,7 @@ public class YorFitApiFactory : WebApplicationFactory<Program>
 {
     public Mock<IRoleRepository> RepositorioRoles { get; } = new();
     public Mock<IUserRepository> RepositorioUsuarios { get; } = new();
+    public Mock<IMembershipRepository> RepositorioMembresias { get; } = new();
     public Mock<ITokenRevocationRepository> RepositorioRevocacionTokens { get; } = new();
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -45,6 +46,8 @@ public class YorFitApiFactory : WebApplicationFactory<Program>
             services.AddSingleton(RepositorioRoles.Object);
             services.RemoveAll<IUserRepository>();
             services.AddSingleton(RepositorioUsuarios.Object);
+            services.RemoveAll<IMembershipRepository>();
+            services.AddSingleton(RepositorioMembresias.Object);
             services.RemoveAll<ITokenRevocationRepository>();
             services.AddSingleton(RepositorioRevocacionTokens.Object);
         });

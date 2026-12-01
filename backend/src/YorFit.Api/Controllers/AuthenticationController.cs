@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using YorFit.Api.DTOs.Authentication;
 using YorFit.Api.Security;
 using YorFit.Application.Contracts;
+using YorFit.Domain.Entities;
 
 namespace YorFit.Api.Controllers;
 
@@ -13,6 +14,7 @@ namespace YorFit.Api.Controllers;
 public sealed class AuthenticationController(
     IUserRepository users,
     IRoleRepository roles,
+    IMembershipRepository memberships,
     IPasswordHasher<string> passwordHasher,
     JwtTokenService tokenService) : ControllerBase
 {
@@ -21,7 +23,9 @@ public sealed class AuthenticationController(
 
     [AllowAnonymous]
     [HttpPost("login")]
-    public async Task<ActionResult<LoginResponseDTO>> Login([FromBody] LoginRequestDTO request)
+    public async Task<ActionResult<LoginResponseDTO>> Login(
+        [FromBody] LoginRequestDTO request,
+        CancellationToken cancellationToken)
     {
         var user = await users.ObtenerPorEmail(request.Email);
         var hash = user?.PasswordHash ?? DummyPasswordHash;
@@ -37,6 +41,15 @@ public sealed class AuthenticationController(
         var role = await roles.ObtenerPorId(user.IdRol);
         if (role is null || !role.Estado)
             return Unauthorized(new { message = "Credenciales inválidas." });
+
+        if (role.Nombre == RoleNames.Socio &&
+            !await memberships.TieneMembresiaVigentePorPersona(
+                user.IdPersona,
+                DateTimeOffset.UtcNow,
+                cancellationToken))
+        {
+            return Unauthorized(new { message = "Credenciales inválidas." });
+        }
 
         if (verification == PasswordVerificationResult.SuccessRehashNeeded)
         {

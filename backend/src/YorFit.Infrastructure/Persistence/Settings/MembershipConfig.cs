@@ -12,7 +12,7 @@ public class MembershipConfig : IEntityTypeConfiguration<Membership>
         {
             table.HasCheckConstraint("ck_membresia_vigencia", "fecha_fin >= fecha_inicio");
             table.HasCheckConstraint("ck_membresia_importes", "precio_base >= 0 AND descuento_total >= 0 AND descuento_total <= precio_base AND precio_final = precio_base - descuento_total AND moneda_precio_base = moneda_descuento_total AND moneda_precio_base = moneda_precio_final AND char_length(moneda_precio_base) = 3");
-            table.HasCheckConstraint("ck_membresia_estado", "estado IN ('PENDIENTE', 'ACTIVA', 'VENCIDA', 'CANCELADA')");
+            table.HasCheckConstraint("ck_membresia_estado", "estado IN ('ACTIVA', 'VENCIDA', 'CANCELADA')");
         });
 
         builder.Property(membresia => membresia.Id).HasColumnName("id_membresia");

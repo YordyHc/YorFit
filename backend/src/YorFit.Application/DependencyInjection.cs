@@ -59,7 +59,6 @@ using YorFit.Application.UseCases.Promotions.Commands.CreatePromotion;
 using YorFit.Application.UseCases.Promotions.Commands.UpdatePromotion;
 using YorFit.Application.UseCases.Promotions.Queries.FilterPromotions;
 using YorFit.Application.UseCases.Promotions.Queries.GetPromotionById;
-using YorFit.Application.UseCases.Memberships.Commands.ActivateMembership;
 using YorFit.Application.UseCases.Memberships.Commands.CancelMembership;
 using YorFit.Application.UseCases.Memberships.Commands.CreateMembership;
 using YorFit.Application.UseCases.Memberships.Commands.ExpireMembership;
@@ -168,8 +167,8 @@ public static class DependencyInjection
         services.AddScoped<IRequestHandler<GetPromotionByIdQuery, PromotionDto>, GetPromotionByIdUseCase>();
 
         // Membresías
+        services.AddScoped<MembershipBuilder>();
         services.AddScoped<IRequestHandler<CreateMembershipCommand, Guid>, CreateMembershipUseCase>();
-        services.AddScoped<IRequestHandler<ActivateMembershipCommand>, ActivateMembershipUseCase>();
         services.AddScoped<IRequestHandler<CancelMembershipCommand>, CancelMembershipUseCase>();
         services.AddScoped<IRequestHandler<ExpireMembershipCommand>, ExpireMembershipUseCase>();
         services.AddScoped<IRequestHandler<GetMembershipByIdQuery, MembershipDto>, GetMembershipByIdUseCase>();

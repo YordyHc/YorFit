@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using System.Text;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -11,6 +12,7 @@ using YorFit.Application.Contracts;
 using YorFit.Infrastructure;
 using YorFit.Application;
 using YorFit.Api.Middlewares;
+using YorFit.Domain.Entities;
 
 var seedDataRequested = args.Any(argument =>
     string.Equals(argument, "--seed-data", StringComparison.OrdinalIgnoreCase));
@@ -71,7 +73,39 @@ if (!seedDataRequested)
                     var revocations = context.HttpContext.RequestServices
                         .GetRequiredService<ITokenRevocationRepository>();
                     if (await revocations.IsRevokedAsync(tokenId))
+                    {
                         context.Fail("El token ya fue revocado.");
+                        return;
+                    }
+
+                    if (context.Principal?.IsInRole(RoleNames.Socio) == true)
+                    {
+                        var userIdValue = context.Principal
+                            .FindFirst(ClaimTypes.NameIdentifier)?.Value;
+                        if (!Guid.TryParse(userIdValue, out var userId))
+                        {
+                            context.Fail("El token no identifica un usuario válido.");
+                            return;
+                        }
+
+                        var services = context.HttpContext.RequestServices;
+                        var users = services.GetRequiredService<IUserRepository>();
+                        var user = await users.ObtenerPorId(userId);
+                        if (user is null || !user.Estado)
+                        {
+                            context.Fail("El usuario no está habilitado.");
+                            return;
+                        }
+
+                        var memberships = services.GetRequiredService<IMembershipRepository>();
+                        if (!await memberships.TieneMembresiaVigentePorPersona(
+                                user.IdPersona,
+                                DateTimeOffset.UtcNow,
+                                context.HttpContext.RequestAborted))
+                        {
+                            context.Fail("El socio no tiene una membresía vigente.");
+                        }
+                    }
                 }
             };
         });
