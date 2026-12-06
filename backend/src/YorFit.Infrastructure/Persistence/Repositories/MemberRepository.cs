@@ -80,20 +80,28 @@ internal class MemberRepository(ApplicationDbContext context) : IMemberRepositor
             where membership.Estado == Membership.EstadoActiva
             select new
             {
-                Member = member,
-                Person = person,
-                Membership = membership,
+                MemberId = member.Id,
+                member.CodigoSocio,
+                member.FechaIngreso,
+                EstadoSocio = member.Estado,
+                person.Nombres,
+                person.Apellidos,
+                person.FechaNacimiento,
+                membership.FechaCompra,
+                membership.FechaInicio,
+                membership.FechaFin,
+                EstadoMembresia = membership.Estado,
                 branch.ZonaHoraria
             };
 
         if (!string.IsNullOrWhiteSpace(codigoSocio))
         {
             var filtro = codigoSocio.Trim();
-            query = query.Where(item => item.Member.CodigoSocio.Contains(filtro));
+            query = query.Where(item => item.CodigoSocio.Contains(filtro));
         }
 
         if (estado.HasValue)
-            query = query.Where(item => item.Member.Estado == estado.Value);
+            query = query.Where(item => item.EstadoSocio == estado.Value);
 
         var candidates = await query.ToListAsync();
 
@@ -101,50 +109,30 @@ internal class MemberRepository(ApplicationDbContext context) : IMemberRepositor
             .Where(item =>
             {
                 var fechaLocal = Branch.ObtenerFechaLocal(instanteUtc, item.ZonaHoraria);
-                return item.Membership.FechaInicio <= fechaLocal &&
-                       fechaLocal <= item.Membership.FechaFin;
+                return item.FechaInicio <= fechaLocal &&
+                       fechaLocal <= item.FechaFin;
             })
-            .GroupBy(item => item.Member.Id)
+            .GroupBy(item => item.MemberId)
             .Select(group =>
             {
                 var item = group
-                    .OrderByDescending(candidate => candidate.Membership.FechaCompra)
-                    .ThenByDescending(candidate => candidate.Membership.FechaInicio)
+                    .OrderByDescending(candidate => candidate.FechaCompra)
+                    .ThenByDescending(candidate => candidate.FechaInicio)
                     .First();
 
                 return new ListMemberDTO(
-                    item.Member.Id,
-                    item.Member.CodigoSocio,
-                    item.Member.FechaIngreso,
-                    item.Member.Estado,
+                    item.MemberId,
+                    item.CodigoSocio,
+                    item.FechaIngreso,
+                    item.EstadoSocio,
                     new ListMemberPersonDTO(
-                        item.Person.Id,
-                        item.Person.Nombres,
-                        item.Person.Apellidos,
-                        item.Person.DocumentoIdentidad.Tipo,
-                        item.Person.DocumentoIdentidad.Numero,
-                        item.Person.Telefono.CodigoPais,
-                        item.Person.Telefono.NumeroNacional,
-                        item.Person.Direccion.LineaDireccion1,
-                        item.Person.Direccion.LineaDireccion2,
-                        item.Person.Direccion.Distrito,
-                        item.Person.Direccion.Provincia,
-                        item.Person.Direccion.Referencia,
-                        item.Person.Direccion.Pais,
-                        item.Person.FechaNacimiento,
-                        item.Person.Activo),
+                        item.Nombres,
+                        item.Apellidos,
+                        item.FechaNacimiento),
                     new ListMemberMembershipDTO(
-                        item.Membership.Id,
-                        item.Membership.IdPlan,
-                        item.Membership.IdMembresiaAnterior,
-                        item.Membership.FechaCompra,
-                        item.Membership.FechaInicio,
-                        item.Membership.FechaFin,
-                        item.Membership.PrecioBase.Amount,
-                        item.Membership.DescuentoTotal.Amount,
-                        item.Membership.PrecioFinal.Amount,
-                        item.Membership.PrecioFinal.Currency,
-                        item.Membership.Estado));
+                        item.FechaInicio,
+                        item.FechaFin,
+                        item.EstadoMembresia));
             })
             .OrderBy(item => item.CodigoSocio)
             .ToList();

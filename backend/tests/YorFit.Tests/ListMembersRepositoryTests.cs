@@ -58,8 +58,11 @@ public class ListMembersRepositoryTests
         var listedMember = Assert.Single(result);
         Assert.Equal(member.Id, listedMember.Id);
         Assert.Equal(person.Nombres, listedMember.Persona.Nombres);
+        Assert.Equal(person.Apellidos, listedMember.Persona.Apellidos);
+        Assert.Equal(person.FechaNacimiento, listedMember.Persona.FechaNacimiento);
         Assert.Equal(Membership.EstadoActiva, listedMember.Membresia.Estado);
         Assert.Equal(hoy, listedMember.Membresia.FechaInicio);
+        Assert.Equal(hoy, listedMember.Membresia.FechaFin);
     }
 
     private static Person CrearPersona(string numeroDocumento, string nombres, string apellidos) =>
