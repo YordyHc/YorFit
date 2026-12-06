@@ -4,7 +4,7 @@ namespace YorFit.Application.Contracts;
 
 public interface IEmployeeRepository
 {
-    Task Agregar(Employee employee);
+    Task AgregarRegistroCompleto(Person person, User user, Employee employee);
     Task<Employee?> ObtenerPorId(Guid id);
     Task<List<Employee>> ObtenerFiltrado(string? cargo, Guid? idPersona, bool? estado);
     Task Actualizar(Employee employee);

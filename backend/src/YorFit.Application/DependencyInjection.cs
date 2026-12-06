@@ -17,12 +17,6 @@ using YorFit.Application.UseCases.Roles.Commands.ChangeRoleStatus;
 using YorFit.Application.UseCases.Roles.Commands.DeleteRole;
 using YorFit.Application.UseCases.Roles.Queries.GetRoleById;
 using YorFit.Application.UseCases.Roles.Queries.FilterRoles;
-using YorFit.Application.UseCases.Persons.Commands.CreatePerson;
-using YorFit.Application.UseCases.Persons.Commands.UpdatePerson;
-using YorFit.Application.UseCases.Persons.Commands.DeletePerson;
-using YorFit.Application.UseCases.Users.Commands.CreateUser;
-using YorFit.Application.UseCases.Users.Commands.UpdateUser;
-using YorFit.Application.UseCases.Users.Commands.DeleteUser;
 using YorFit.Application.UseCases.Users.Commands.ChangeUserPasswordHash;
 using YorFit.Application.UseCases.Employees.Commands.CreateEmployee;
 using YorFit.Application.UseCases.Employees.Commands.UpdateEmployee;
@@ -32,14 +26,11 @@ using YorFit.Application.UseCases.Members.Commands.DeleteMember;
 using YorFit.Application.UseCases.Trainers.Commands.CreateTrainer;
 using YorFit.Application.UseCases.Trainers.Commands.UpdateTrainer;
 using YorFit.Application.UseCases.Trainers.Commands.DeleteTrainer;
-using YorFit.Application.UseCases.Persons.Queries.FilterPersons;
-using YorFit.Application.UseCases.Persons.Queries.GetPersonById;
-using YorFit.Application.UseCases.Users.Queries.FilterUsers;
-using YorFit.Application.UseCases.Users.Queries.GetUserById;
 using YorFit.Application.UseCases.Employees.Queries.FilterEmployees;
 using YorFit.Application.UseCases.Employees.Queries.GetEmployeeById;
 using YorFit.Application.UseCases.Members.Queries.FilterMembers;
 using YorFit.Application.UseCases.Members.Queries.GetMemberById;
+using YorFit.Application.UseCases.Members.Queries.ListMembers;
 using YorFit.Application.UseCases.Trainers.Queries.FilterTrainers;
 using YorFit.Application.UseCases.Trainers.Queries.GetTrainerById;
 using YorFit.Application.UseCases.Audits.Commands.RecordAudit;
@@ -101,15 +92,7 @@ public static class DependencyInjection
 
         services.AddScoped<IRequestHandler<DeleteRoleCommand>, DeleteRoleUseCase>();
 
-        // Personas
-        services.AddScoped<IRequestHandler<CreatePersonCommand, Guid>, CreatePersonUseCase>();
-        services.AddScoped<IRequestHandler<UpdatePersonCommand>, UpdatePersonUseCase>();
-        services.AddScoped<IRequestHandler<DeletePersonCommand>, DeletePersonUseCase>();
-
         // Usuarios
-        services.AddScoped<IRequestHandler<CreateUserCommand, Guid>, CreateUserUseCase>();
-        services.AddScoped<IRequestHandler<UpdateUserCommand>, UpdateUserUseCase>();
-        services.AddScoped<IRequestHandler<DeleteUserCommand>, DeleteUserUseCase>();
         services.AddScoped<IRequestHandler<ChangeUserPasswordHashCommand>, ChangeUserPasswordHashUseCase>();
 
         // Empleados
@@ -127,17 +110,12 @@ public static class DependencyInjection
         services.AddScoped<IRequestHandler<DeleteTrainerCommand>, DeleteTrainerUseCase>();
 
         // Consultas
-        services.AddScoped<IRequestHandler<FilterPersonsQuery, List<FilteredPersonDTO>>, FilterPersonsUseCase>();
-        services.AddScoped<IRequestHandler<QueryGetPersonById, PersonDetailDTO>, UseCaseGetPersonById>();
-
-        services.AddScoped<IRequestHandler<FilterUsersQuery, List<FilteredUserDTO>>, FilterUsersUseCase>();
-        services.AddScoped<IRequestHandler<QueryGetUserById, UserDetailDTO>, UseCaseGetUserById>();
-
         services.AddScoped<IRequestHandler<FilterEmployeesQuery, List<FilteredEmployeeDTO>>, FilterEmployeesUseCase>();
         services.AddScoped<IRequestHandler<QueryGetEmployeeById, EmployeeDetailDTO>, UseCaseGetEmployeeById>();
 
         services.AddScoped<IRequestHandler<FilterMembersQuery, List<FilteredMemberDTO>>, FilterMembersUseCase>();
         services.AddScoped<IRequestHandler<QueryGetMemberById, MemberDetailDTO>, UseCaseGetMemberById>();
+        services.AddScoped<IRequestHandler<ListMembersQuery, List<ListMemberDTO>>, ListMembersUseCase>();
 
         services.AddScoped<IRequestHandler<FilterTrainersQuery, List<FilteredTrainerDTO>>, FilterTrainersUseCase>();
         services.AddScoped<IRequestHandler<QueryGetTrainerById, TrainerDetailDTO>, UseCaseGetTrainerById>();

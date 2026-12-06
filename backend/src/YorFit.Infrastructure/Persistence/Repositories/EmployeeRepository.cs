@@ -6,8 +6,10 @@ namespace YorFit.Infrastructure.Persistence.Repositories;
 
 internal class EmployeeRepository(ApplicationDbContext context) : IEmployeeRepository
 {
-    public async Task Agregar(Employee employee)
+    public async Task AgregarRegistroCompleto(Person person, User user, Employee employee)
     {
+        context.Add(person);
+        context.Add(user);
         context.Add(employee);
         await context.SaveChangesAsync();
     }

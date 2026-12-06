@@ -7,6 +7,7 @@ using YorFit.Application.UseCases.Members.Commands.CreateMember;
 using YorFit.Application.UseCases.Members.Commands.DeleteMember;
 using YorFit.Application.UseCases.Members.Queries.FilterMembers;
 using YorFit.Application.UseCases.Members.Queries.GetMemberById;
+using YorFit.Application.UseCases.Members.Queries.ListMembers;
 using YorFit.Application.Utilities.Mediator;
 
 namespace YorFit.Api.Controllers;
@@ -30,6 +31,15 @@ public class MembersController(IMediator mediator, IPasswordHasher<string> passw
         bool? estado)
     {
         return await mediator.Send(new FilterMembersQuery(codigoSocio, idPersona, estado));
+    }
+
+    [HttpGet("listado")]
+    [Authorize(Roles = RoleNames.Administrador + "," + RoleNames.Recepcionista)]
+    public async Task<ActionResult<List<ListMemberDTO>>> GetFiltered(
+        string? codigoSocio,
+        bool? estado)
+    {
+        return await mediator.Send(new ListMembersQuery(codigoSocio, estado));
     }
 
     [HttpPost]
