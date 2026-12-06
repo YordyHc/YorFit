@@ -1,11 +1,9 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { LucidePlus, LucideSearch, LucideUsers } from '@lucide/angular';
+import { LucideSearch, LucideUsers } from '@lucide/angular';
 import {
-  AdminMembersMockService,
-  type AdminMember,
-} from '../../../core/services/admin-members-mock.service';
-import { ActionButtonComponent } from '../../../shared/action-button/action-button.component';
+  AdminMembersService,
+  type Member,
+} from '../../../core/services/admin-members.service';
 import {
   DataTableComponent,
   type DataTableActionEvent,
@@ -15,43 +13,36 @@ import {
 import { ModalComponent } from '../../../shared/modal/modal.component';
 
 type MemberStatusFilter = 'all' | 'active' | 'inactive';
-type MemberModalMode = 'create' | 'view' | 'edit' | 'delete';
+type MemberModalMode = 'view' | 'delete';
 
 @Component({
   imports: [
-    ActionButtonComponent,
     DataTableComponent,
-    LucidePlus,
     LucideSearch,
     LucideUsers,
     ModalComponent,
-    ReactiveFormsModule,
   ],
   selector: 'app-members-page',
   styleUrl: './members-page.scss',
   templateUrl: './members-page.html',
 })
 export class MembersPage implements OnInit {
-  private readonly membersService = inject(AdminMembersMockService);
-  private readonly formBuilder = inject(FormBuilder);
-  protected readonly memberForm = this.formBuilder.nonNullable.group({
-    name: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(100)]],
-    email: ['', [Validators.required, Validators.email]],
-  });
-  protected readonly members = signal<AdminMember[] | null>(null);
+  private readonly membersService = inject(AdminMembersService);
+  private readonly requestedMemberId = signal<string | null>(null);
+  protected readonly members = signal<Member[] | null>(null);
   protected readonly search = signal('');
   protected readonly statusFilter = signal<MemberStatusFilter>('all');
   protected readonly loading = signal(true);
   protected readonly error = signal(false);
   protected readonly memberModalMode = signal<MemberModalMode | null>(null);
-  protected readonly selectedMember = signal<AdminMember | null>(null);
+  protected readonly selectedMember = signal<Member | null>(null);
   protected readonly submittingMember = signal(false);
+  protected readonly loadingMemberDetails = signal(false);
   protected readonly memberActionError = signal(false);
+  protected readonly memberTableActions = ['view', 'delete'] as const;
   protected readonly memberTableColumns: DataTableColumn[] = [
-    { key: 'name', label: 'Nombre' },
-    { key: 'email', label: 'Correo electrónico' },
-    { key: 'memberCode', label: 'Código de socio' },
-    { key: 'joinedAt', label: 'Fecha de ingreso' },
+    { key: 'codigoSocio', label: 'Código de socio' },
+    { key: 'fechaIngreso', label: 'Fecha de ingreso' },
     { key: 'status', label: 'Estado' },
   ];
 
@@ -62,45 +53,37 @@ export class MembersPage implements OnInit {
     return (this.members() ?? []).filter((member) => {
       const matchesSearch =
         query.length === 0 ||
-        member.name.toLocaleLowerCase().includes(query) ||
-        member.email.toLocaleLowerCase().includes(query) ||
-        member.memberCode.toLocaleLowerCase().includes(query);
+        member.codigoSocio.toLocaleLowerCase().includes(query);
       const matchesStatus =
         status === 'all' ||
-        (status === 'active' && member.active) ||
-        (status === 'inactive' && !member.active);
+        (status === 'active' && member.estado) ||
+        (status === 'inactive' && !member.estado);
 
       return matchesSearch && matchesStatus;
     });
   });
 
   protected readonly activeCount = computed(
-    () => this.members()?.filter((member) => member.active).length ?? 0,
+    () => this.members()?.filter((member) => member.estado).length ?? 0,
   );
   protected readonly inactiveCount = computed(
-    () => this.members()?.filter((member) => !member.active).length ?? 0,
+    () => this.members()?.filter((member) => !member.estado).length ?? 0,
   );
   protected readonly memberTableRows = computed<DataTableRow[]>(() =>
     this.filteredMembers().map((member) => ({
       id: member.id,
-      label: member.name,
+      label: member.codigoSocio,
       values: {
-        name: member.name,
-        email: member.email,
-        memberCode: member.memberCode,
-        joinedAt: member.joinedAt,
-        status: member.active ? 'Activo' : 'Inactivo',
+        codigoSocio: member.codigoSocio,
+        fechaIngreso: this.formatMemberDate(member.fechaIngreso),
+        status: member.estado ? 'Activo' : 'Inactivo',
       },
     })),
   );
   protected readonly memberModalTitle = computed(() => {
     switch (this.memberModalMode()) {
-      case 'create':
-        return 'Agregar miembro';
       case 'view':
         return 'Detalle del miembro';
-      case 'edit':
-        return 'Editar miembro';
       case 'delete':
         return 'Eliminar miembro';
       default:
@@ -138,83 +121,54 @@ export class MembersPage implements OnInit {
     }
   }
 
-  protected openAddMemberModal(): void {
-    this.selectedMember.set(null);
-    this.memberForm.reset();
-    this.memberActionError.set(false);
-    this.memberModalMode.set('create');
-  }
-
   protected closeMemberModal(): void {
     this.memberModalMode.set(null);
     this.selectedMember.set(null);
-    this.memberForm.reset();
+    this.requestedMemberId.set(null);
     this.memberActionError.set(false);
     this.submittingMember.set(false);
+    this.loadingMemberDetails.set(false);
   }
 
   protected handleMemberAction(event: DataTableActionEvent): void {
+    if (event.action === 'edit') {
+      return;
+    }
+
     const member = this.members()?.find((current) => current.id === event.rowId);
     if (!member) {
       return;
     }
 
-    this.selectedMember.set(member);
     this.memberActionError.set(false);
-    if (event.action === 'edit') {
-      this.memberForm.reset({ name: member.name, email: member.email });
-    }
     this.memberModalMode.set(event.action);
-  }
-
-  protected createMember(): void {
-    if (this.memberForm.invalid || this.submittingMember()) {
-      this.memberForm.markAllAsTouched();
+    if (event.action === 'view') {
+      this.selectedMember.set(null);
+      this.requestedMemberId.set(member.id);
+      this.loadingMemberDetails.set(true);
+      this.membersService.getMember(member.id).subscribe({
+        next: (details) => {
+          if (this.requestedMemberId() === member.id) {
+            this.selectedMember.set(details);
+            this.loadingMemberDetails.set(false);
+          }
+        },
+        error: () => {
+          if (this.requestedMemberId() === member.id) {
+            this.loadingMemberDetails.set(false);
+            this.memberActionError.set(true);
+          }
+        },
+      });
       return;
     }
 
-    this.submittingMember.set(true);
-    this.memberActionError.set(false);
-    this.membersService.addMember(this.memberForm.getRawValue()).subscribe({
-      next: (member) => {
-        this.members.update((current) => {
-          const currentMembers = current ?? [];
-          return currentMembers.some((existing) => existing.id === member.id)
-            ? currentMembers
-            : [member, ...currentMembers];
-        });
-        this.closeMemberModal();
-      },
-      error: () => {
-        this.memberActionError.set(true);
-        this.submittingMember.set(false);
-      },
-    });
+    this.requestedMemberId.set(null);
+    this.selectedMember.set(member);
   }
 
-  protected updateMember(): void {
-    const member = this.selectedMember();
-    if (!member || this.memberForm.invalid || this.submittingMember()) {
-      this.memberForm.markAllAsTouched();
-      return;
-    }
-
-    this.submittingMember.set(true);
-    this.memberActionError.set(false);
-    this.membersService.updateMember(member.id, this.memberForm.getRawValue()).subscribe({
-      next: (updatedMember) => {
-        this.members.update((current) =>
-          current?.map((existing) =>
-            existing.id === updatedMember.id ? updatedMember : existing,
-          ) ?? [],
-        );
-        this.closeMemberModal();
-      },
-      error: () => {
-        this.memberActionError.set(true);
-        this.submittingMember.set(false);
-      },
-    });
+  protected formatMemberDate(value: string): string {
+    return new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium' }).format(new Date(value));
   }
 
   protected deleteMember(): void {

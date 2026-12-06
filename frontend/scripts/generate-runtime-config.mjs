@@ -31,15 +31,21 @@ if (!apiUrl) {
   throw new Error('NG_APP_API_URL cannot be empty.');
 }
 
-let parsedApiUrl;
-try {
-  parsedApiUrl = new URL(apiUrl);
-} catch {
-  throw new Error('NG_APP_API_URL must be an absolute HTTP or HTTPS URL.');
-}
+if (apiUrl.startsWith('/')) {
+  if (apiUrl.startsWith('//') || apiUrl.includes('?') || apiUrl.includes('#')) {
+    throw new Error('A relative NG_APP_API_URL must be a root-relative path without query or hash.');
+  }
+} else {
+  let parsedApiUrl;
+  try {
+    parsedApiUrl = new URL(apiUrl);
+  } catch {
+    throw new Error('NG_APP_API_URL must be an absolute HTTP(S) URL or a root-relative path.');
+  }
 
-if (parsedApiUrl.protocol !== 'http:' && parsedApiUrl.protocol !== 'https:') {
-  throw new Error('NG_APP_API_URL must use HTTP or HTTPS.');
+  if (parsedApiUrl.protocol !== 'http:' && parsedApiUrl.protocol !== 'https:') {
+    throw new Error('NG_APP_API_URL must use HTTP or HTTPS.');
+  }
 }
 
 const runtimeConfig = `window.__YORFIT_CONFIG__ = ${JSON.stringify({ apiUrl })};\n`;

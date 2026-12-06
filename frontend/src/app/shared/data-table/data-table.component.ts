@@ -26,6 +26,11 @@ export interface DataTableActionEvent {
 export class DataTableComponent {
   readonly columns = input.required<readonly DataTableColumn[]>();
   readonly rows = input.required<readonly DataTableRow[]>();
+  readonly actions = input<readonly DataTableActionEvent['action'][]>([
+    'view',
+    'edit',
+    'delete',
+  ]);
   readonly actionSelected = output<DataTableActionEvent>();
 
   protected selectAction(action: DataTableActionEvent['action'], row: DataTableRow): void {

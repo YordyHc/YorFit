@@ -8,16 +8,12 @@
     <div class="member-total">
       <svg aria-hidden="true" lucideUsers></svg>
       <span>{{ members()?.length ?? 0 }} registros</span>
-      <app-action-button variant="primary" (clicked)="openAddMemberModal()">
-        <svg aria-hidden="true" class="button-icon" height="15" lucidePlus width="15"></svg>
-        Agregar miembro
-      </app-action-button>
     </div>
   </div>
 
   <div class="mock-notice">
     <span class="notice-dot"></span>
-    Datos de demostración · respuesta simulada
+    MSW activo en desarrollo · contrato de API simulado
   </div>
 
   <div class="summary-grid">
@@ -39,18 +35,18 @@
     <div class="list-toolbar">
       <div>
         <h2>Todos los miembros</h2>
-        <p>Busca por nombre, correo o código de socio.</p>
+        <p>Busca por código de socio.</p>
       </div>
       <div class="filters">
         <label class="search-field">
           <svg aria-hidden="true" lucideSearch></svg>
           <input
             aria-label="Buscar miembros"
-            placeholder="Buscar miembro..."
+            placeholder="Buscar por código..."
             type="search"
             [value]="search()"
             (input)="updateSearch($event)"
-          >
+          />
         </label>
         <select
           aria-label="Filtrar por estado"
@@ -77,6 +73,7 @@
         <div class="list-state">No se encontraron miembros con esos criterios.</div>
       } @else {
         <app-data-table
+          [actions]="memberTableActions"
           [columns]="memberTableColumns"
           [rows]="memberTableRows()"
           (actionSelected)="handleMemberAction($event)"
@@ -87,76 +84,37 @@
 
   @if (memberModalMode(); as mode) {
     <app-modal [title]="memberModalTitle()" (closed)="closeMemberModal()">
-      @if (mode === 'create' || mode === 'edit') {
-        <form
-          class="member-form"
-          [formGroup]="memberForm"
-          (ngSubmit)="mode === 'create' ? createMember() : updateMember()"
-        >
-          <p class="form-description">
-            {{ mode === 'create' ? 'Completa los datos para registrar un nuevo miembro.' : 'Actualiza los datos del miembro.' }}
-          </p>
-
-          <label class="form-field">
-            <span>Nombre completo</span>
-            <input
-              autocomplete="name"
-              formControlName="name"
-              maxlength="100"
-              placeholder="Ej. María García"
-              required
-              type="text"
-            >
-            @if (memberForm.controls.name.touched && memberForm.controls.name.invalid) {
-              <small class="field-error">Ingresa un nombre válido.</small>
-            }
-          </label>
-
-          <label class="form-field">
-            <span>Correo electrónico</span>
-            <input
-              autocomplete="email"
-              formControlName="email"
-              placeholder="nombre@correo.com"
-              required
-              type="email"
-            >
-            @if (memberForm.controls.email.touched && memberForm.controls.email.invalid) {
-              <small class="field-error">Ingresa un correo electrónico válido.</small>
-            }
-          </label>
-
-          @if (memberActionError()) {
-            <p class="form-error" role="alert">
-              No se pudo {{ mode === 'create' ? 'agregar' : 'actualizar' }} el miembro. Intenta de nuevo.
-            </p>
-          }
-
-          <div class="form-actions">
-            <button class="secondary-button" type="button" (click)="closeMemberModal()">
-              Cancelar
-            </button>
-            <button class="primary-button" [disabled]="memberForm.invalid || submittingMember()" type="submit">
-              {{ submittingMember() ? 'Guardando...' : mode === 'create' ? 'Guardar miembro' : 'Guardar cambios' }}
-            </button>
-          </div>
-        </form>
+      @if (mode === 'view' && loadingMemberDetails()) {
+        <div aria-label="Cargando detalle del socio" class="list-state" role="status">
+          Cargando detalle...
+        </div>
+      } @else if (mode === 'view' && memberActionError()) {
+        <p class="form-error" role="alert">No se pudo cargar el detalle del socio. Intenta de nuevo.</p>
       } @else if (mode === 'view' && selectedMember(); as member) {
         <dl class="member-details">
-          <div><dt>Nombre</dt><dd>{{ member.name }}</dd></div>
-          <div><dt>Correo electrónico</dt><dd>{{ member.email }}</dd></div>
-          <div><dt>Código de socio</dt><dd>{{ member.memberCode }}</dd></div>
-          <div><dt>Fecha de ingreso</dt><dd>{{ member.joinedAt }}</dd></div>
-          <div><dt>Estado</dt><dd>{{ member.active ? 'Activo' : 'Inactivo' }}</dd></div>
+          <div>
+            <dt>Código de socio</dt>
+            <dd>{{ member.codigoSocio }}</dd>
+          </div>
+          <div>
+            <dt>Fecha de ingreso</dt>
+            <dd>{{ formatMemberDate(member.fechaIngreso) }}</dd>
+          </div>
+          <div>
+            <dt>Estado</dt>
+            <dd>{{ member.estado ? 'Activo' : 'Inactivo' }}</dd>
+          </div>
         </dl>
         <div class="form-actions">
-          <button class="secondary-button" type="button" (click)="closeMemberModal()">Cerrar</button>
+          <button class="secondary-button" type="button" (click)="closeMemberModal()">
+            Cerrar
+          </button>
         </div>
       } @else if (mode === 'delete' && selectedMember(); as member) {
         <div class="delete-confirmation">
           <p>
-            ¿Seguro que deseas eliminar a <strong>{{ member.name }}</strong>?
-            Esta acción no se puede deshacer.
+            ¿Seguro que deseas eliminar al socio
+            <strong>{{ member.codigoSocio }}</strong>? Esta acción no se puede deshacer.
           </p>
           @if (memberActionError()) {
             <p class="form-error" role="alert">No se pudo eliminar el miembro. Intenta de nuevo.</p>
@@ -165,7 +123,12 @@
             <button class="secondary-button" type="button" (click)="closeMemberModal()">
               Cancelar
             </button>
-            <button class="danger-button" [disabled]="submittingMember()" type="button" (click)="deleteMember()">
+            <button
+              class="danger-button"
+              [disabled]="submittingMember()"
+              type="button"
+              (click)="deleteMember()"
+            >
               {{ submittingMember() ? 'Eliminando...' : 'Eliminar miembro' }}
             </button>
           </div>

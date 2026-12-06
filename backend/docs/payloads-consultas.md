@@ -52,6 +52,45 @@ Parámetros opcionales:
 
 Roles: Administrador, Recepcionista o Entrenador.
 
+### Listar socios con membresía vigente
+
+```http
+GET /api/socios/listado?codigoSocio=SOC&estado=true
+Authorization: Bearer <token>
+```
+
+Parámetros opcionales:
+
+- `codigoSocio`: string
+- `estado`: boolean
+
+La respuesta incluye los datos básicos del socio, la persona y su membresía vigente:
+
+```json
+[
+  {
+    "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "codigoSocio": "SOC-001",
+    "fechaIngreso": "2026-12-05T20:35:05-05:00",
+    "estado": true,
+    "persona": {
+      "nombres": "Juan Carlos",
+      "apellidos": "Pérez López",
+      "fechaNacimiento": "1995-04-18"
+    },
+    "membresia": {
+      "fechaInicio": "2026-12-05",
+      "fechaFin": "2027-01-04",
+      "estado": "ACTIVA"
+    }
+  }
+]
+```
+
+El listado solo incluye socios con una membresía activa y vigente para la fecha local de su sede. Si un socio tiene varias, se devuelve la más reciente.
+
+Roles: Administrador o Recepcionista.
+
 ## Personas
 
 ### Consultar persona por ID
