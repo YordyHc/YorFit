@@ -1,9 +1,8 @@
 import { Component } from '@angular/core';
-
+import { MembersTable } from '../components/members-table/members-table';
 @Component({
-  imports: [],
+  imports: [MembersTable],
   selector: 'app-members-page',
-  styleUrl: './members-page.scss',
   templateUrl: './members-page.html',
 })
 export class MembersPage {}

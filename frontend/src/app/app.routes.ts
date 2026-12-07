@@ -43,6 +43,13 @@ export const routes: Routes = [
             (component) => component.HomePage,
           ),
       },
+      {
+        path: 'promotions',
+        loadComponent: () =>
+          import('./features/public/promotions/promotion-page/promotion-page').then(
+            (component) => component.PromotionPage,
+          ),
+      },
     ],
   },
 ];
