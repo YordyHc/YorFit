@@ -1,99 +1,141 @@
-<div class="admin-shell">
+<div class="min-h-screen">
   @if (sidebarOpen()) {
     <button
       aria-label="Cerrar menú de navegación"
-      class="sidebar-backdrop"
+      class="hidden max-[760px]:fixed max-[760px]:inset-0 max-[760px]:z-[15] max-[760px]:block max-[760px]:border-0 max-[760px]:bg-black/55"
       type="button"
       (click)="closeSidebar()"
     ></button>
   }
 
-  <aside class="sidebar" [class.sidebar-open]="sidebarOpen()">
-    <a aria-label="YorFit administración" class="brand" routerLink="/admin" (click)="closeSidebar()">
-      <span class="brand-mark"><svg aria-hidden="true" lucideDumbbell></svg></span>
-      <span>YOR<span class="brand-highlight">FIT</span><small>ADMINISTRACIÓN</small></span>
+  <aside
+    class="fixed inset-y-0 left-0 z-20 flex h-screen w-[248px] flex-col border-r border-[var(--color-border)] bg-[var(--color-sidebar)] px-[18px] pb-[18px] pt-7 transition-transform duration-200 max-[760px]:-translate-x-full data-[open=true]:max-[760px]:translate-x-0"
+    [attr.data-open]="sidebarOpen()"
+  >
+    <a
+      aria-label="YorFit administración"
+      class="flex items-center gap-3 px-2 text-[19px] font-[850] tracking-[-0.07em] text-[var(--color-text)] no-underline"
+      routerLink="/admin"
+      (click)="closeSidebar()"
+    >
+      <span class="grid size-[38px] place-items-center rounded-[11px] bg-[var(--color-primary)] text-[var(--color-primary-contrast)]">
+        <svg aria-hidden="true" class="w-[19px]" lucideDumbbell></svg>
+      </span>
+      <span>
+        YOR<span class="text-[var(--color-primary)]">FIT</span>
+        <small class="mt-[3px] block text-[9px] font-[650] tracking-[0.13em] text-[var(--color-text-subtle)]">
+          ADMINISTRACIÓN
+        </small>
+      </span>
     </a>
 
-    <div class="nav-group">
-      <p class="nav-label">MENÚ PRINCIPAL</p>
-      <nav aria-label="Navegación de administración">
+    <div class="mt-[46px]">
+      <p class="mb-3 mx-[10px] text-[9px] font-bold tracking-[0.15em] text-[var(--color-text-subtle)]">
+        MENÚ PRINCIPAL
+      </p>
+      <nav aria-label="Navegación de administración" class="grid gap-[5px]">
         <a
-          class="nav-link"
+          class="flex min-h-[42px] items-center gap-3 rounded-lg px-3 text-[13px] text-[var(--color-text-muted)] no-underline"
           routerLink="/admin"
-          routerLinkActive="nav-link-active"
+          routerLinkActive="bg-[color-mix(in_srgb,var(--color-primary)_12%,transparent)] text-[var(--color-primary)]"
           [routerLinkActiveOptions]="{ exact: true }"
           (click)="closeSidebar()"
         >
-          <svg aria-hidden="true" lucideLayoutDashboard></svg>
+          <svg aria-hidden="true" class="size-[17px]" lucideLayoutDashboard></svg>
           <span>Dashboard</span>
         </a>
         <a
-          class="nav-link"
+          class="flex min-h-[42px] items-center gap-3 rounded-lg px-3 text-[13px] text-[var(--color-text-muted)] no-underline"
           routerLink="/admin/members"
-          routerLinkActive="nav-link-active"
+          routerLinkActive="bg-[color-mix(in_srgb,var(--color-primary)_12%,transparent)] text-[var(--color-primary)]"
           (click)="closeSidebar()"
         >
-          <svg aria-hidden="true" lucideUsers></svg>
+          <svg aria-hidden="true" class="size-[17px]" lucideUsers></svg>
           <span>Miembros</span>
         </a>
-        <span aria-disabled="true" class="nav-link nav-link-disabled" title="Próximamente">
-          <svg aria-hidden="true" lucideCreditCard></svg>
+        <span
+          aria-disabled="true"
+          class="flex min-h-[42px] cursor-default items-center gap-3 rounded-lg px-3 text-[13px] text-[var(--color-text-muted)] opacity-55"
+          title="Próximamente"
+        >
+          <svg aria-hidden="true" class="size-[17px]" lucideCreditCard></svg>
           <span>Membresías</span>
         </span>
-        <span aria-disabled="true" class="nav-link nav-link-disabled" title="Próximamente">
-          <svg aria-hidden="true" lucideActivity></svg>
+        <span
+          aria-disabled="true"
+          class="flex min-h-[42px] cursor-default items-center gap-3 rounded-lg px-3 text-[13px] text-[var(--color-text-muted)] opacity-55"
+          title="Próximamente"
+        >
+          <svg aria-hidden="true" class="size-[17px]" lucideActivity></svg>
           <span>Actividad</span>
         </span>
       </nav>
     </div>
 
-    <div class="sidebar-bottom">
-      <span aria-disabled="true" class="nav-link nav-link-disabled" title="Próximamente">
-        <svg aria-hidden="true" lucideSettings></svg>
+    <div class="mt-auto grid gap-4">
+      <span
+        aria-disabled="true"
+        class="flex min-h-[42px] cursor-default items-center gap-3 rounded-lg px-3 text-[13px] text-[var(--color-text-muted)] opacity-55"
+        title="Próximamente"
+      >
+        <svg aria-hidden="true" class="size-[17px]" lucideSettings></svg>
         <span>Configuración</span>
       </span>
-      <div class="admin-profile">
-        <span class="profile-avatar">AD</span>
-        <span class="profile-details"><strong>Administrador</strong><small>Panel privado</small></span>
+      <div class="flex items-center gap-[11px] border-t border-[var(--color-border)] px-2 pt-[15px]">
+        <span class="grid size-[35px] shrink-0 place-items-center rounded-full bg-[var(--color-surface-raised)] text-[11px] font-bold text-[var(--color-primary)]">
+          AD
+        </span>
+        <span>
+          <strong class="text-xs font-[650]">Administrador</strong>
+          <small class="mt-[3px] block text-[9px] font-[650] tracking-[0.13em] text-[var(--color-text-subtle)]">
+            Panel privado
+          </small>
+        </span>
       </div>
     </div>
   </aside>
 
-  <main class="admin-main">
-    <header class="topbar">
+  <main class="ml-[248px] min-h-screen max-[760px]:ml-0">
+    <header class="sticky top-0 z-10 flex h-[76px] items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-background)] px-[34px] max-[760px]:h-[66px] max-[760px]:justify-start max-[760px]:gap-3 max-[760px]:px-4">
       <button
         [attr.aria-expanded]="sidebarOpen()"
         aria-label="Abrir menú de navegación"
-        class="icon-button mobile-menu-button"
+        class="relative hidden size-[38px] cursor-pointer place-items-center rounded-[9px] border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-muted)] max-[760px]:grid"
         type="button"
         (click)="toggleSidebar()"
       >
         @if (sidebarOpen()) {
-          <svg aria-hidden="true" lucideX></svg>
+          <svg aria-hidden="true" class="w-[17px]" lucideX></svg>
         } @else {
-          <svg aria-hidden="true" lucideMenu></svg>
+          <svg aria-hidden="true" class="w-[17px]" lucideMenu></svg>
         }
       </button>
-      <div class="topbar-heading">
-        <span class="topbar-kicker">ESPACIO DE TRABAJO</span>
-        <span class="topbar-title">Administración</span>
+      <div class="grid gap-1">
+        <span class="text-[9px] font-bold tracking-[0.15em] text-[var(--color-text-subtle)]">
+          ESPACIO DE TRABAJO
+        </span>
+        <span class="text-[13px] font-[650]">Administración</span>
       </div>
-      <div class="topbar-actions">
+      <div class="ml-auto flex gap-[9px]">
         <button
           [attr.aria-label]="isDark() ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'"
-          class="icon-button"
+          class="relative grid size-[38px] cursor-pointer place-items-center rounded-[9px] border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-muted)]"
           type="button"
           (click)="toggleTheme()"
         >
           @if (isDark()) {
-            <svg aria-hidden="true" lucideSun></svg>
+            <svg aria-hidden="true" class="w-[17px]" lucideSun></svg>
           } @else {
-            <svg aria-hidden="true" lucideMoon></svg>
+            <svg aria-hidden="true" class="w-[17px]" lucideMoon></svg>
           }
         </button>
-        <button aria-label="Notificaciones" class="icon-button notification-button" type="button">
-          <svg aria-hidden="true" lucideBell></svg>
-          <span class="notification-dot"></span>
+        <button
+          aria-label="Notificaciones"
+          class="relative grid size-[38px] cursor-pointer place-items-center rounded-[9px] border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-muted)]"
+          type="button"
+        >
+          <svg aria-hidden="true" class="w-[17px]" lucideBell></svg>
+          <span class="absolute right-2 top-2 size-[6px] rounded-full border border-[var(--color-surface)] bg-[var(--color-primary)]"></span>
         </button>
       </div>
     </header>

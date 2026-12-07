@@ -19,9 +19,9 @@ export interface DataTableActionEvent {
 
 @Component({
   imports: [LucideEye, LucidePencil, LucideTrash2],
+  host: { class: 'block' },
   selector: 'app-data-table',
   templateUrl: './data-table.component.html',
-  styleUrl: './data-table.component.scss',
 })
 export class DataTableComponent {
   readonly columns = input.required<readonly DataTableColumn[]>();

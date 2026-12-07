@@ -19,6 +19,10 @@ Inject `ApiClientService` into a page or feature service and pass paths relative
 
 MSW starts automatically in Angular development mode and bypasses requests without a matching handler. The member mocks implement the current backend response shape for `GET /api/socios/listado`, `GET /api/socios/{id}`, and `DELETE /api/socios/{id}`.
 
+## Styling
+
+Use Tailwind utility classes in component templates. Keep global theme tokens, base styles, and Tailwind's import in `src/styles.scss`.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:

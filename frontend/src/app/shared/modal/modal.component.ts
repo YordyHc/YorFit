@@ -3,7 +3,6 @@ import { AfterViewInit, Component, ElementRef, ViewChild, output, input } from '
 @Component({
   selector: 'app-modal',
   templateUrl: './modal.component.html',
-  styleUrl: './modal.component.scss',
 })
 export class ModalComponent implements AfterViewInit {
   @ViewChild('dialog', { static: true }) private dialog!: ElementRef<HTMLDialogElement>;

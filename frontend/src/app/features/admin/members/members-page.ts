@@ -23,8 +23,8 @@ type MemberModalMode = 'view' | 'delete';
     LucideUsers,
     ModalComponent,
   ],
+  host: { class: 'block' },
   selector: 'app-members-page',
-  styleUrl: './members-page.scss',
   templateUrl: './members-page.html',
 })
 export class MembersPage implements OnInit {

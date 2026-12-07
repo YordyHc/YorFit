@@ -1,17 +1,24 @@
 <dialog
   #dialog
   aria-labelledby="modal-title"
-  class="modal"
+  class="max-h-[min(90vh,760px)] w-[min(100%_-_2rem,_560px)] overflow-auto rounded-[14px] border border-[var(--color-border)] bg-[var(--color-surface)] p-0 text-[var(--color-text)] shadow-[0_24px_80px_rgb(0_0_0_/_45%)] backdrop:bg-black/70 backdrop:backdrop-blur-[3px]"
   (click)="onDialogClick($event)"
   (close)="closed.emit()"
 >
-  <header class="modal-header">
-    <h2 id="modal-title">{{ title() }}</h2>
-    <button aria-label="Cerrar modal" class="close-button" type="button" (click)="close()">
+  <header
+    class="flex items-center justify-between gap-4 border-b border-[var(--color-border)] px-[22px] py-[19px]"
+  >
+    <h2 class="m-0 text-[15px] font-[650]" id="modal-title">{{ title() }}</h2>
+    <button
+      aria-label="Cerrar modal"
+      class="grid size-[30px] shrink-0 cursor-pointer place-items-center rounded-md border-0 bg-transparent text-[22px] text-[var(--color-text-muted)] hover:bg-[var(--color-surface-raised)] hover:text-[var(--color-text)]"
+      type="button"
+      (click)="close()"
+    >
       ×
     </button>
   </header>
-  <div class="modal-content">
+  <div class="p-[22px]">
     <ng-content />
   </div>
 </dialog>

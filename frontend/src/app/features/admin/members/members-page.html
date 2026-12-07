@@ -1,48 +1,64 @@
-<section class="members-page">
-  <div class="page-heading">
+<section class="mx-auto max-w-[1440px] p-[34px] max-[600px]:px-4 max-[600px]:py-[25px]">
+  <div class="flex items-center justify-between gap-5 max-[600px]:items-start max-[600px]:flex-col">
     <div>
-      <p class="eyebrow">GESTIÓN DEL GIMNASIO</p>
-      <h1>Miembros</h1>
-      <p class="page-description">Consulta los socios registrados y su estado.</p>
+      <p class="mb-2 text-[9px] font-[750] tracking-[0.15em] text-[var(--color-primary)]">
+        GESTIÓN DEL GIMNASIO
+      </p>
+      <h1 class="mb-[7px] text-[clamp(24px,3vw,30px)] tracking-[-0.045em]">Miembros</h1>
+      <p class="mb-0 text-xs text-[var(--color-text-muted)]">
+        Consulta los socios registrados y su estado.
+      </p>
     </div>
-    <div class="member-total">
-      <svg aria-hidden="true" lucideUsers></svg>
+    <div class="flex items-center gap-2 text-[11px] text-[var(--color-text-muted)] max-[600px]:w-full max-[600px]:justify-between">
+      <svg aria-hidden="true" class="w-4 text-[var(--color-primary)]" lucideUsers></svg>
       <span>{{ members()?.length ?? 0 }} registros</span>
     </div>
   </div>
 
-  <div class="mock-notice">
-    <span class="notice-dot"></span>
+  <div class="mt-[24px] mb-[14px] flex items-center gap-2 text-[10px] text-[var(--color-text-subtle)]">
+    <span class="size-[7px] rounded-full bg-[var(--color-warning)]"></span>
     MSW activo en desarrollo · contrato de API simulado
   </div>
 
-  <div class="summary-grid">
-    <article class="summary-card">
-      <span class="summary-label">Total de miembros</span>
-      <strong>{{ members()?.length ?? 0 }}</strong>
+  <div class="grid grid-cols-3 gap-[13px] max-[600px]:gap-2">
+    <article class="grid gap-[13px] rounded-[11px] border border-[var(--color-border)] bg-[var(--color-surface)] p-[17px] max-[600px]:gap-2.5 max-[600px]:p-3">
+      <span class="text-[11px] text-[var(--color-text-muted)] max-[600px]:text-[10px]">
+        Total de miembros
+      </span>
+      <strong class="text-[25px] tracking-[-0.04em] max-[600px]:text-[22px]">
+        {{ members()?.length ?? 0 }}
+      </strong>
     </article>
-    <article class="summary-card">
-      <span class="summary-label">Activos</span>
-      <strong>{{ activeCount() }}</strong>
+    <article class="grid gap-[13px] rounded-[11px] border border-[var(--color-border)] bg-[var(--color-surface)] p-[17px] max-[600px]:gap-2.5 max-[600px]:p-3">
+      <span class="text-[11px] text-[var(--color-text-muted)] max-[600px]:text-[10px]">Activos</span>
+      <strong class="text-[25px] tracking-[-0.04em] max-[600px]:text-[22px]">
+        {{ activeCount() }}
+      </strong>
     </article>
-    <article class="summary-card">
-      <span class="summary-label">Inactivos</span>
-      <strong>{{ inactiveCount() }}</strong>
+    <article class="grid gap-[13px] rounded-[11px] border border-[var(--color-border)] bg-[var(--color-surface)] p-[17px] max-[600px]:gap-2.5 max-[600px]:p-3">
+      <span class="text-[11px] text-[var(--color-text-muted)] max-[600px]:text-[10px]">Inactivos</span>
+      <strong class="text-[25px] tracking-[-0.04em] max-[600px]:text-[22px]">
+        {{ inactiveCount() }}
+      </strong>
     </article>
   </div>
 
-  <section aria-label="Listado de miembros" class="members-panel">
-    <div class="list-toolbar">
+  <section
+    aria-label="Listado de miembros"
+    class="mt-[15px] overflow-hidden rounded-[11px] border border-[var(--color-border)] bg-[var(--color-surface)]"
+  >
+    <div class="flex items-center justify-between gap-4 p-[19px] max-[820px]:items-start max-[820px]:flex-col">
       <div>
-        <h2>Todos los miembros</h2>
-        <p>Busca por nombre o código de socio.</p>
+        <h2 class="mb-[5px] text-[13px] font-[650]">Todos los miembros</h2>
+        <p class="mb-0 text-xs text-[var(--color-text-muted)]">Busca por nombre o código de socio.</p>
       </div>
-      <div class="filters">
-        <label class="search-field">
-          <svg aria-hidden="true" lucideSearch></svg>
+      <div class="flex gap-[9px] max-[820px]:w-full max-[820px]:flex-col">
+        <label class="flex h-9 items-center gap-2 rounded-[7px] border border-[var(--color-border)] bg-[var(--color-background)] px-[10px] text-[var(--color-text-muted)] max-[820px]:flex-1">
+          <svg aria-hidden="true" class="w-[15px] shrink-0" lucideSearch></svg>
           <input
             aria-label="Buscar miembros"
             placeholder="Buscar socio..."
+            class="w-[170px] border-0 bg-transparent text-[11px] text-[var(--color-text)] outline-none placeholder:text-[var(--color-text-subtle)] max-[820px]:w-full"
             type="search"
             [value]="search()"
             (input)="updateSearch($event)"
@@ -50,6 +66,7 @@
         </label>
         <select
           aria-label="Filtrar por estado"
+          class="h-9 rounded-[7px] border border-[var(--color-border)] bg-[var(--color-background)] px-[9px] text-[11px] text-[var(--color-text-muted)]"
           [value]="statusFilter()"
           (change)="updateStatusFilter($event)"
         >
@@ -61,16 +78,25 @@
     </div>
 
     @if (loading()) {
-      <div aria-label="Cargando miembros" class="list-state" role="status">
+      <div
+        aria-label="Cargando miembros"
+        class="border-t border-[var(--color-border)] px-5 py-[38px] text-center text-xs text-[var(--color-text-muted)]"
+        role="status"
+      >
         Cargando miembros...
       </div>
     } @else if (error()) {
-      <div class="list-state error-state" role="alert">
+      <div
+        class="border-t border-[var(--color-border)] px-5 py-[38px] text-center text-xs text-[var(--color-danger)]"
+        role="alert"
+      >
         No se pudo cargar la lista de miembros. Intenta actualizar la página.
       </div>
     } @else if (filteredMembers(); as rows) {
       @if (rows.length === 0) {
-        <div class="list-state">No se encontraron miembros con esos criterios.</div>
+        <div class="border-t border-[var(--color-border)] px-5 py-[38px] text-center text-xs text-[var(--color-text-muted)]">
+          No se encontraron miembros con esos criterios.
+        </div>
       } @else {
         <app-data-table
           [actions]="memberTableActions"
@@ -85,46 +111,67 @@
   @if (memberModalMode(); as mode) {
     <app-modal [title]="memberModalTitle()" (closed)="closeMemberModal()">
       @if (mode === 'view' && loadingMemberDetails()) {
-        <div aria-label="Cargando detalle del socio" class="list-state" role="status">
+        <div
+          aria-label="Cargando detalle del socio"
+          class="px-5 py-[38px] text-center text-xs text-[var(--color-text-muted)]"
+          role="status"
+        >
           Cargando detalle...
         </div>
       } @else if (mode === 'view' && memberActionError()) {
-        <p class="form-error" role="alert">No se pudo cargar el detalle del socio. Intenta de nuevo.</p>
+        <p class="m-0 text-[10px] text-[var(--color-danger)]" role="alert">
+          No se pudo cargar el detalle del socio. Intenta de nuevo.
+        </p>
       } @else if (mode === 'view' && selectedMember(); as member) {
-        <dl class="member-details">
-          <div>
-            <dt>Código de socio</dt>
-            <dd>{{ member.codigoSocio }}</dd>
+        <dl class="m-0 grid gap-[15px]">
+          <div class="grid gap-[5px]">
+            <dt class="text-[10px] text-[var(--color-text-subtle)]">Código de socio</dt>
+            <dd class="m-0 text-xs text-[var(--color-text)]">{{ member.codigoSocio }}</dd>
           </div>
-          <div>
-            <dt>Fecha de ingreso</dt>
-            <dd>{{ formatMemberDate(member.fechaIngreso) }}</dd>
+          <div class="grid gap-[5px]">
+            <dt class="text-[10px] text-[var(--color-text-subtle)]">Fecha de ingreso</dt>
+            <dd class="m-0 text-xs text-[var(--color-text)]">
+              {{ formatMemberDate(member.fechaIngreso) }}
+            </dd>
           </div>
-          <div>
-            <dt>Estado</dt>
-            <dd>{{ member.estado ? 'Activo' : 'Inactivo' }}</dd>
+          <div class="grid gap-[5px]">
+            <dt class="text-[10px] text-[var(--color-text-subtle)]">Estado</dt>
+            <dd class="m-0 text-xs text-[var(--color-text)]">
+              {{ member.estado ? 'Activo' : 'Inactivo' }}
+            </dd>
           </div>
         </dl>
-        <div class="form-actions">
-          <button class="secondary-button" type="button" (click)="closeMemberModal()">
+        <div class="mt-[3px] flex justify-end gap-[9px]">
+          <button
+            class="inline-flex min-h-9 cursor-pointer items-center justify-center gap-[7px] rounded-[7px] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 font-[inherit] text-[11px] font-[650] text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-raised)] hover:text-[var(--color-text)]"
+            type="button"
+            (click)="closeMemberModal()"
+          >
             Cerrar
           </button>
         </div>
       } @else if (mode === 'delete' && selectedMember(); as member) {
-        <div class="delete-confirmation">
-          <p>
+        <div class="grid gap-[18px]">
+          <p class="m-0 text-xs leading-[1.6] text-[var(--color-text-muted)]">
             ¿Seguro que deseas eliminar al socio
-            <strong>{{ member.codigoSocio }}</strong>? Esta acción no se puede deshacer.
+            <strong class="text-[var(--color-text)]">{{ member.codigoSocio }}</strong>? Esta acción
+            no se puede deshacer.
           </p>
           @if (memberActionError()) {
-            <p class="form-error" role="alert">No se pudo eliminar el miembro. Intenta de nuevo.</p>
+            <p class="m-0 text-[10px] text-[var(--color-danger)]" role="alert">
+              No se pudo eliminar el miembro. Intenta de nuevo.
+            </p>
           }
-          <div class="form-actions">
-            <button class="secondary-button" type="button" (click)="closeMemberModal()">
+          <div class="mt-[3px] flex justify-end gap-[9px]">
+            <button
+              class="inline-flex min-h-9 cursor-pointer items-center justify-center gap-[7px] rounded-[7px] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 font-[inherit] text-[11px] font-[650] text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-raised)] hover:text-[var(--color-text)]"
+              type="button"
+              (click)="closeMemberModal()"
+            >
               Cancelar
             </button>
             <button
-              class="danger-button"
+              class="inline-flex min-h-9 items-center justify-center rounded-[7px] border border-transparent bg-[var(--color-danger)] px-3 font-[inherit] text-[11px] font-[650] text-white enabled:cursor-pointer disabled:cursor-not-allowed disabled:opacity-[0.55]"
               [disabled]="submittingMember()"
               type="button"
               (click)="deleteMember()"

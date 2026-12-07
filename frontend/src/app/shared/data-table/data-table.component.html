@@ -1,51 +1,65 @@
-<div class="table-scroll">
-  <table>
-    <thead>
+<div class="overflow-x-auto">
+  <table class="w-full border-collapse text-left">
+    <thead class="bg-[var(--color-surface-raised)]">
       <tr>
         @for (column of columns(); track column.key) {
-          <th scope="col">{{ column.label }}</th>
+          <th
+            class="whitespace-nowrap px-[18px] py-[11px] text-[9px] font-[650] tracking-[0.06em] text-[var(--color-text-subtle)]"
+            scope="col"
+          >
+            {{ column.label }}
+          </th>
         }
-        <th scope="col">Acciones</th>
+        <th
+          class="whitespace-nowrap px-[18px] py-[11px] text-[9px] font-[650] tracking-[0.06em] text-[var(--color-text-subtle)]"
+          scope="col"
+        >
+          Acciones
+        </th>
       </tr>
     </thead>
     <tbody>
       @for (row of rows(); track row.id) {
         <tr>
           @for (column of columns(); track column.key) {
-            <td>{{ row.values[column.key] }}</td>
+            <td
+              class="whitespace-nowrap border-t border-[var(--color-border)] px-[18px] py-3 text-[11px] text-[var(--color-text-muted)]"
+            >
+              {{ row.values[column.key] }}
+            </td>
           }
-          <td>
-            <div class="row-actions">
+          <td class="border-t border-[var(--color-border)] px-[18px] py-3">
+            <div class="flex items-center gap-[5px]">
               @if (actions().includes('view')) {
                 <button
                   [attr.aria-label]="'Ver ' + row.label"
-                  class="action-button"
+                  class="inline-flex min-h-[29px] cursor-pointer items-center gap-[5px] rounded-md border border-transparent bg-transparent px-[7px] font-[inherit] text-[10px] text-[var(--color-text-muted)] hover:border-[var(--color-border)] hover:bg-[var(--color-surface-raised)] hover:text-[var(--color-text)]"
                   type="button"
                   (click)="selectAction('view', row)"
                 >
-                  <svg aria-hidden="true" lucideEye></svg>
+                  <svg aria-hidden="true" class="size-[13px]" lucideEye></svg>
                   <span>Ver</span>
                 </button>
               }
               @if (actions().includes('edit')) {
                 <button
                   [attr.aria-label]="'Editar ' + row.label"
-                  class="action-button"
+                  class="inline-flex min-h-[29px] cursor-pointer items-center gap-[5px] rounded-md border border-transparent bg-transparent px-[7px] font-[inherit] text-[10px] text-[var(--color-text-muted)] hover:border-[var(--color-border)] hover:bg-[var(--color-surface-raised)] hover:text-[var(--color-text)]"
                   type="button"
                   (click)="selectAction('edit', row)"
                 >
-                  <svg aria-hidden="true" lucidePencil></svg>
+                  <svg aria-hidden="true" class="size-[13px]" lucidePencil></svg>
                   <span>Editar</span>
                 </button>
               }
               @if (actions().includes('delete')) {
                 <button
                   [attr.aria-label]="'Eliminar ' + row.label"
-                  class="action-button delete-action"
+                  class="inline-flex min-h-[29px] cursor-pointer items-center gap-[5px] rounded-md border border-transparent bg-transparent px-[7px] font-[inherit] text-[10px] text-[var(--color-text-muted)] hover:border-[var(--color-border)] hover:bg-[var(--color-surface-raised)] hover:text-[var(--color-danger)]"
                   type="button"
                   (click)="selectAction('delete', row)"
                 >
-                  <svg aria-hidden="true" lucideTrash2></svg>
+                  <svg aria-hidden="true" class="size-[13px]" lucideTrash2></svg>
                   <span>Eliminar</span>
                 </button>
               }
