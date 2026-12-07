@@ -4,21 +4,21 @@ export const routes: Routes = [
   {
     path: 'admin',
     loadComponent: () =>
-      import('./layouts/admin-layout/admin-layout').then(
-        (component) => component.AdminLayout,
+      import('./layouts/admin-layout/main-layout/main-layout').then(
+        (component) => component.MainLayout,
       ),
     children: [
       {
         path: '',
         loadComponent: () =>
-          import('./features/admin/dashboard/dashboard-page').then(
+          import('./features/admin/dashboard/dashboard-page/dashboard-page').then(
             (component) => component.DashboardPage,
           ),
       },
       {
         path: 'members',
         loadComponent: () =>
-          import('./features/admin/members/members-page').then(
+          import('./features/admin/members/members-page/members-page').then(
             (component) => component.MembersPage,
           ),
       },
@@ -27,21 +27,19 @@ export const routes: Routes = [
   {
     path: 'login',
     loadComponent: () =>
-      import('./features/auth/login/login-page').then(
-        (component) => component.LoginPage,
-      ),
+      import('./features/auth/auth-page/auth-page').then((component) => component.AuthPage),
   },
   {
     path: '',
     loadComponent: () =>
-      import('./layouts/public-layout/public-layout').then(
-        (component) => component.PublicLayout,
+      import('./layouts/public-layout/main-layout/main-layout').then(
+        (component) => component.MainLayout,
       ),
     children: [
       {
         path: '',
         loadComponent: () =>
-          import('./features/public/home/home-page').then(
+          import('./features/public/home/home-page/home-page').then(
             (component) => component.HomePage,
           ),
       },
