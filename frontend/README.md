@@ -4,7 +4,7 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 
 ## Development server
 
-Create a local `.env` file from `.env.example`. During development, `NG_APP_API_URL=/api` uses MSW to mock the API locally; no backend URL is needed. The service worker script is served from `public/mockServiceWorker.js`, while request handlers and mock data live in `src/mocks`. For production, set `NG_APP_API_URL` to the backend API base URL.
+Create a local `.env` file from `.env.example`. During development, `NG_APP_API_URL=/api` uses MSW to mock the API locally; no backend URL is needed. `npm start` generates `public/runtime-config.js` from `.env`; if that file is missing during development, the app defaults to `/api`. The service worker script is served from `public/mockServiceWorker.js`, while request handlers and mock data live in `src/mocks`. For production, set `NG_APP_API_URL` to the backend API base URL.
 
 ```bash
 cp .env.example .env
@@ -15,9 +15,9 @@ Once the server is running, open your browser and navigate to `http://localhost:
 
 ## API requests
 
-Inject `ApiClientService` into a page or feature service and pass paths relative to `NG_APP_API_URL` (for example, `socios/filtrado`). It exposes typed `get`, `post`, `put`, `patch`, and `delete` methods; GET/DELETE options accept `HttpParams` and `HttpHeaders`.
+Inject `ApiClientService` into a page or feature service and pass paths relative to `NG_APP_API_URL` (for example, `socios/listado`). It exposes typed `get`, `post`, `put`, `patch`, and `delete` methods; GET/DELETE options accept `HttpParams` and `HttpHeaders`.
 
-MSW starts automatically in Angular development mode and bypasses requests without a matching handler. The member mocks implement the current backend response shape for `GET /api/socios/filtrado`, `GET /api/socios/{id}`, and `DELETE /api/socios/{id}`.
+MSW starts automatically in Angular development mode and bypasses requests without a matching handler. The member mocks implement the current backend response shape for `GET /api/socios/listado`, `GET /api/socios/{id}`, and `DELETE /api/socios/{id}`.
 
 ## Code scaffolding
 

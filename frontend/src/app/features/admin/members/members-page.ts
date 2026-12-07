@@ -3,6 +3,7 @@ import { LucideSearch, LucideUsers } from '@lucide/angular';
 import {
   AdminMembersService,
   type Member,
+  type MemberDetail,
 } from '../../../core/services/admin-members.service';
 import {
   DataTableComponent,
@@ -35,15 +36,17 @@ export class MembersPage implements OnInit {
   protected readonly loading = signal(true);
   protected readonly error = signal(false);
   protected readonly memberModalMode = signal<MemberModalMode | null>(null);
-  protected readonly selectedMember = signal<Member | null>(null);
+  protected readonly selectedMember = signal<Member | MemberDetail | null>(null);
   protected readonly submittingMember = signal(false);
   protected readonly loadingMemberDetails = signal(false);
   protected readonly memberActionError = signal(false);
   protected readonly memberTableActions = ['view', 'delete'] as const;
   protected readonly memberTableColumns: DataTableColumn[] = [
+    { key: 'nombre', label: 'Nombre' },
     { key: 'codigoSocio', label: 'Código de socio' },
     { key: 'fechaIngreso', label: 'Fecha de ingreso' },
-    { key: 'status', label: 'Estado' },
+    { key: 'membresia', label: 'Membresía' },
+    { key: 'estadoSocio', label: 'Estado del socio' },
   ];
 
   protected readonly filteredMembers = computed(() => {
@@ -53,7 +56,8 @@ export class MembersPage implements OnInit {
     return (this.members() ?? []).filter((member) => {
       const matchesSearch =
         query.length === 0 ||
-        member.codigoSocio.toLocaleLowerCase().includes(query);
+        member.codigoSocio.toLocaleLowerCase().includes(query) ||
+        this.getMemberName(member).toLocaleLowerCase().includes(query);
       const matchesStatus =
         status === 'all' ||
         (status === 'active' && member.estado) ||
@@ -72,11 +76,13 @@ export class MembersPage implements OnInit {
   protected readonly memberTableRows = computed<DataTableRow[]>(() =>
     this.filteredMembers().map((member) => ({
       id: member.id,
-      label: member.codigoSocio,
+      label: this.getMemberName(member),
       values: {
+        nombre: this.getMemberName(member),
         codigoSocio: member.codigoSocio,
         fechaIngreso: this.formatMemberDate(member.fechaIngreso),
-        status: member.estado ? 'Activo' : 'Inactivo',
+        membresia: `${member.membresia.estado} · ${this.formatMemberDate(member.membresia.fechaInicio)} - ${this.formatMemberDate(member.membresia.fechaFin)}`,
+        estadoSocio: member.estado ? 'Activo' : 'Inactivo',
       },
     })),
   );
@@ -168,7 +174,14 @@ export class MembersPage implements OnInit {
   }
 
   protected formatMemberDate(value: string): string {
-    return new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium' }).format(new Date(value));
+    const [year, month, day] = value.slice(0, 10).split('-').map(Number);
+    return new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium' }).format(
+      new Date(year, month - 1, day),
+    );
+  }
+
+  private getMemberName(member: Member): string {
+    return `${member.persona.nombres} ${member.persona.apellidos}`.trim();
   }
 
   protected deleteMember(): void {

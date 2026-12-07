@@ -6,7 +6,7 @@ import { App } from './app/app';
 async function startApplication(): Promise<void> {
   if (isDevMode()) {
     const { worker } = await import('./mocks/browser');
-    await worker.start({ onUnhandledRequest: 'bypass' });
+    await worker.start({ onUnhandledFrame: 'bypass' });
   }
 
   await bootstrapApplication(App, appConfig);

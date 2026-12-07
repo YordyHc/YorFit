@@ -35,14 +35,14 @@
     <div class="list-toolbar">
       <div>
         <h2>Todos los miembros</h2>
-        <p>Busca por código de socio.</p>
+        <p>Busca por nombre o código de socio.</p>
       </div>
       <div class="filters">
         <label class="search-field">
           <svg aria-hidden="true" lucideSearch></svg>
           <input
             aria-label="Buscar miembros"
-            placeholder="Buscar por código..."
+            placeholder="Buscar socio..."
             type="search"
             [value]="search()"
             (input)="updateSearch($event)"

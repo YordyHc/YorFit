@@ -4,6 +4,23 @@ import { ApiClientService } from './api-client.service';
 
 export interface Member {
   id: string;
+  codigoSocio: string;
+  fechaIngreso: string;
+  estado: boolean;
+  persona: {
+    nombres: string;
+    apellidos: string;
+    fechaNacimiento: string;
+  };
+  membresia: {
+    fechaInicio: string;
+    fechaFin: string;
+    estado: string;
+  };
+}
+
+export interface MemberDetail {
+  id: string;
   idPersona: string;
   codigoSocio: string;
   fechaIngreso: string;
@@ -15,11 +32,11 @@ export class AdminMembersService {
   private readonly api = inject(ApiClientService);
 
   getMembers(): Observable<Member[]> {
-    return this.api.get<Member[]>('socios/filtrado');
+    return this.api.get<Member[]>('socios/listado');
   }
 
-  getMember(id: string): Observable<Member> {
-    return this.api.get<Member>(`socios/${id}`);
+  getMember(id: string): Observable<MemberDetail> {
+    return this.api.get<MemberDetail>(`socios/${id}`);
   }
 
   deleteMember(id: string): Observable<void> {
