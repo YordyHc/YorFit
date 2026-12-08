@@ -1,4 +1,11 @@
-<section>
-  <p>componente tabla miembro</p>
-  <app-table></app-table>
-</section>
+<app-table
+  [data]="members()"
+  [columns]="columns"
+  [ariaLabel]="'Listado de socios'"
+/>
+
+<app-pagination
+  [pagination]="pagination()"
+  [total]="total()"
+  (paginationChange)="paginationChange.emit($event)"
+/>

@@ -12,6 +12,9 @@ describe('MembersTable', () => {
 
     fixture = TestBed.createComponent(MembersTable);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('members', []);
+    fixture.componentRef.setInput('total', 0);
+    fixture.componentRef.setInput('pagination', { pageIndex: 0, pageSize: 10 });
     await fixture.whenStable();
   });
 

@@ -1,71 +1,25 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
-@Component({
-  imports: [],
-  selector: 'app-table',
-  templateUrl: './table.html',
-})
-export class Table {}
+import { injectTable, stockFeatures, FlexRender } from '@tanstack/angular-table';
 
-/*
-
-// app.ts
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FlexRender, injectTable, tableFeatures } from '@tanstack/angular-table';
-import type { ColumnDef } from '@tanstack/angular-table';
-
-// 1. Define the shape of your data
-type Person = {
-  firstName: string;
-  lastName: string;
-  age: number;
-};
-
-// 2. Create some data with a stable reference
-const defaultData: Array<Person> = [
-  { firstName: 'tanner', lastName: 'linsley', age: 24 },
-  { firstName: 'tandy', lastName: 'miller', age: 40 },
-  { firstName: 'joe', lastName: 'dirte', age: 45 },
-];
-
-// 3. New in v9: declare which features this table uses (none yet)
-const features = tableFeatures({});
-
-// 4. Define your columns
-const columns: Array<ColumnDef<typeof features, Person>> = [
-  {
-    accessorKey: 'firstName', // accessorKey shorthand
-    header: 'First Name',
-    cell: (info) => info.getValue(),
-  },
-  {
-    accessorFn: (row) => row.lastName, // accessorFn alternative with a custom id
-    id: 'lastName',
-    header: () => 'Last Name',
-    cell: (info) => info.getValue<string>(),
-  },
-  {
-    accessorKey: 'age',
-    header: () => 'Age',
-  },
-];
+import type { ColumnDef, RowData } from '@tanstack/angular-table';
 
 @Component({
   selector: 'app-table',
+  standalone: true,
   imports: [FlexRender],
   templateUrl: './table.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Table {
-  // 5. Own the data with a signal so updates flow into the table
-  readonly data = signal<Array<Person>>([...defaultData]);
+export class Table<TData extends RowData> {
+  data = input.required<TData[]>();
 
-  // 6. Create the table instance
+  columns = input.required<ColumnDef<typeof stockFeatures, TData>[]>();
+
+  ariaLabel = input('Datos');
+
   readonly table = injectTable(() => ({
-    key: 'person-table', // registers this table with the devtools
-    features,
-    columns,
+    features: stockFeatures,
     data: this.data(),
+    columns: this.columns(),
   }));
 }
-*/

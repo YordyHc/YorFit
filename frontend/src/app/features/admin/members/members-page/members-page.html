@@ -1,4 +1,42 @@
-<main>
-  <p>esta es la pagina de miembros</p>
-  <app-members-table></app-members-table>
+<main aria-labelledby="members-title">
+  <header>
+    <div>
+      <h1 id="members-title">Socios</h1>
+    </div>
+
+    @if (membersQuery.isSuccess()) {
+      <p>{{ (membersQuery.data() ?? []).length }} socios registrados</p>
+    }
+  </header>
+
+  @if (membersQuery.isPending()) {
+    <p role="status">Cargando socios...</p>
+  } @else if (membersQuery.isError()) {
+    <section role="alert">
+      <p>No se pudieron cargar los socios. Inténtalo de nuevo.</p>
+      <button type="button" (click)="membersQuery.refetch()">Reintentar</button>
+    </section>
+  } @else {
+    <section aria-label="Listado de socios">
+      <div>
+        <label>
+          Buscar socios
+          <input
+            type="search"
+            [value]="searchTerm()"
+            (input)="onSearchChange($event)"
+            placeholder="Buscar por nombre, código o estado..."
+          />
+        </label>
+        <p aria-live="polite">{{ paginatedMembers().total }} resultados</p>
+      </div>
+
+      <app-members-table
+        [members]="paginatedMembers().data"
+        [total]="paginatedMembers().total"
+        [pagination]="pagination()"
+        (paginationChange)="onPaginationChange($event)"
+      />
+    </section>
+  }
 </main>

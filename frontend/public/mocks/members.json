@@ -1,0 +1,242 @@
+[
+  {
+    "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "codigoSocio": "SOC-001",
+    "fechaIngreso": "2026-12-05T20:35:05-05:00",
+    "estado": true,
+    "persona": {
+      "nombres": "Juan Carlos",
+      "apellidos": "Pérez López",
+      "fechaNacimiento": "1995-04-18"
+    },
+    "membresia": {
+      "fechaInicio": "2026-12-05",
+      "fechaFin": "2027-01-04",
+      "estado": "ACTIVA"
+    }
+  },
+  {
+    "id": "4fa85f64-5717-4562-b3fc-2c963f66afa7",
+    "codigoSocio": "SOC-002",
+    "fechaIngreso": "2026-12-06T09:15:00-05:00",
+    "estado": true,
+    "persona": {
+      "nombres": "María Fernanda",
+      "apellidos": "García Torres",
+      "fechaNacimiento": "1998-07-22"
+    },
+    "membresia": {
+      "fechaInicio": "2026-12-06",
+      "fechaFin": "2027-01-05",
+      "estado": "ACTIVA"
+    }
+  },
+  {
+    "id": "5fa85f64-5717-4562-b3fc-2c963f66afa8",
+    "codigoSocio": "SOC-003",
+    "fechaIngreso": "2026-12-06T10:30:00-05:00",
+    "estado": true,
+    "persona": {
+      "nombres": "Luis Alberto",
+      "apellidos": "Ramírez Flores",
+      "fechaNacimiento": "1992-03-15"
+    },
+    "membresia": {
+      "fechaInicio": "2026-12-06",
+      "fechaFin": "2027-01-05",
+      "estado": "ACTIVA"
+    }
+  },
+  {
+    "id": "6fa85f64-5717-4562-b3fc-2c963f66afa9",
+    "codigoSocio": "SOC-004",
+    "fechaIngreso": "2026-12-06T11:45:00-05:00",
+    "estado": true,
+    "persona": {
+      "nombres": "Ana Lucía",
+      "apellidos": "Castillo Mendoza",
+      "fechaNacimiento": "2000-11-09"
+    },
+    "membresia": {
+      "fechaInicio": "2026-12-06",
+      "fechaFin": "2027-01-05",
+      "estado": "ACTIVA"
+    }
+  },
+  {
+    "id": "7fa85f64-5717-4562-b3fc-2c963f66afaa",
+    "codigoSocio": "SOC-005",
+    "fechaIngreso": "2026-12-06T14:20:00-05:00",
+    "estado": true,
+    "persona": {
+      "nombres": "Carlos Eduardo",
+      "apellidos": "Vargas Rojas",
+      "fechaNacimiento": "1989-06-30"
+    },
+    "membresia": {
+      "fechaInicio": "2026-12-06",
+      "fechaFin": "2027-01-05",
+      "estado": "ACTIVA"
+    }
+  },
+  {
+    "id": "8fa85f64-5717-4562-b3fc-2c963f66afab",
+    "codigoSocio": "SOC-006",
+    "fechaIngreso": "2026-12-06T15:10:00-05:00",
+    "estado": true,
+    "persona": {
+      "nombres": "Sofía Isabel",
+      "apellidos": "Morales Díaz",
+      "fechaNacimiento": "1997-02-14"
+    },
+    "membresia": {
+      "fechaInicio": "2026-12-06",
+      "fechaFin": "2027-01-05",
+      "estado": "ACTIVA"
+    }
+  },
+  {
+    "id": "9fa85f64-5717-4562-b3fc-2c963f66afac",
+    "codigoSocio": "SOC-007",
+    "fechaIngreso": "2026-12-07T08:00:00-05:00",
+    "estado": true,
+    "persona": {
+      "nombres": "Diego Alejandro",
+      "apellidos": "Herrera Silva",
+      "fechaNacimiento": "1994-09-25"
+    },
+    "membresia": {
+      "fechaInicio": "2026-12-07",
+      "fechaFin": "2027-01-06",
+      "estado": "ACTIVA"
+    }
+  },
+  {
+    "id": "afa85f64-5717-4562-b3fc-2c963f66afad",
+    "codigoSocio": "SOC-008",
+    "fechaIngreso": "2026-12-07T09:30:00-05:00",
+    "estado": true,
+    "persona": {
+      "nombres": "Valentina",
+      "apellidos": "Chávez Navarro",
+      "fechaNacimiento": "2001-05-12"
+    },
+    "membresia": {
+      "fechaInicio": "2026-12-07",
+      "fechaFin": "2027-01-06",
+      "estado": "ACTIVA"
+    }
+  },
+  {
+    "id": "bfa85f64-5717-4562-b3fc-2c963f66afae",
+    "codigoSocio": "SOC-009",
+    "fechaIngreso": "2026-12-07T10:45:00-05:00",
+    "estado": true,
+    "persona": {
+      "nombres": "Miguel Ángel",
+      "apellidos": "Ortega Castillo",
+      "fechaNacimiento": "1990-12-03"
+    },
+    "membresia": {
+      "fechaInicio": "2026-12-07",
+      "fechaFin": "2027-01-06",
+      "estado": "ACTIVA"
+    }
+  },
+  {
+    "id": "cfa85f64-5717-4562-b3fc-2c963f66afaf",
+    "codigoSocio": "SOC-010",
+    "fechaIngreso": "2026-12-07T12:00:00-05:00",
+    "estado": true,
+    "persona": {
+      "nombres": "Camila Andrea",
+      "apellidos": "Vásquez Romero",
+      "fechaNacimiento": "1999-08-19"
+    },
+    "membresia": {
+      "fechaInicio": "2026-12-07",
+      "fechaFin": "2027-01-06",
+      "estado": "ACTIVA"
+    }
+  },
+  {
+    "id": "4fa85f64-5717-4562-b3fc-2c963f66afa7",
+    "codigoSocio": "SOC-002",
+    "fechaIngreso": "2026-12-06T09:15:00-05:00",
+    "estado": true,
+    "persona": {
+      "nombres": "María Fernanda",
+      "apellidos": "García Torres",
+      "fechaNacimiento": "1998-07-22"
+    },
+    "membresia": {
+      "fechaInicio": "2026-12-06",
+      "fechaFin": "2027-01-05",
+      "estado": "ACTIVA"
+    }
+  },
+  {
+    "id": "5fa85f64-5717-4562-b3fc-2c963f66afa8",
+    "codigoSocio": "SOC-003",
+    "fechaIngreso": "2026-12-06T10:30:00-05:00",
+    "estado": true,
+    "persona": {
+      "nombres": "Luis Alberto",
+      "apellidos": "Ramírez Flores",
+      "fechaNacimiento": "1992-03-15"
+    },
+    "membresia": {
+      "fechaInicio": "2026-12-06",
+      "fechaFin": "2027-01-05",
+      "estado": "ACTIVA"
+    }
+  },
+  {
+    "id": "6fa85f64-5717-4562-b3fc-2c963f66afa9",
+    "codigoSocio": "SOC-004",
+    "fechaIngreso": "2026-12-06T11:45:00-05:00",
+    "estado": true,
+    "persona": {
+      "nombres": "Ana Lucía",
+      "apellidos": "Castillo Mendoza",
+      "fechaNacimiento": "2000-11-09"
+    },
+    "membresia": {
+      "fechaInicio": "2026-12-06",
+      "fechaFin": "2027-01-05",
+      "estado": "ACTIVA"
+    }
+  },
+  {
+    "id": "afa85f64-5717-4562-b3fc-2c963f66afad",
+    "codigoSocio": "SOC-008",
+    "fechaIngreso": "2026-12-07T09:30:00-05:00",
+    "estado": true,
+    "persona": {
+      "nombres": "Valentina",
+      "apellidos": "Chávez Navarro",
+      "fechaNacimiento": "2001-05-12"
+    },
+    "membresia": {
+      "fechaInicio": "2026-12-07",
+      "fechaFin": "2027-01-06",
+      "estado": "ACTIVA"
+    }
+  },
+  {
+    "id": "bfa85f64-5717-4562-b3fc-2c963f66afae",
+    "codigoSocio": "SOC-009",
+    "fechaIngreso": "2026-12-07T10:45:00-05:00",
+    "estado": true,
+    "persona": {
+      "nombres": "Miguel Ángel",
+      "apellidos": "Ortega Castillo",
+      "fechaNacimiento": "1990-12-03"
+    },
+    "membresia": {
+      "fechaInicio": "2026-12-07",
+      "fechaFin": "2027-01-06",
+      "estado": "ACTIVA"
+    }
+  }
+]

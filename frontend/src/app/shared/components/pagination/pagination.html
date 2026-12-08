@@ -1,1 +1,43 @@
-<p>pagination works!</p>
+<nav aria-label="Paginación de resultados">
+  <div>
+    Mostrando {{ startRecord }} - {{ endRecord }} de {{ total() }} registros
+  </div>
+
+  <div>
+    <button
+      type="button"
+      (click)="firstPage()"
+      [disabled]="currentPage <= 1"
+      aria-label="Primera página"
+    >
+      «
+    </button>
+
+    <button type="button" (click)="previousPage()" [disabled]="currentPage <= 1">Anterior</button>
+
+    <span aria-live="polite">Página {{ currentPage }} de {{ totalPages }}</span>
+
+    <button type="button" (click)="nextPage()" [disabled]="currentPage >= totalPages">
+      Siguiente
+    </button>
+
+    <button
+      type="button"
+      (click)="lastPage()"
+      [disabled]="currentPage >= totalPages"
+      aria-label="Última página"
+    >
+      »
+    </button>
+
+    <label>
+      Registros por página
+      <select [value]="pagination().pageSize" (change)="changePageSize($event)">
+        <option [value]="5">5</option>
+        <option [value]="10">10</option>
+        <option [value]="20">20</option>
+        <option [value]="50">50</option>
+      </select>
+    </label>
+  </div>
+</nav>
