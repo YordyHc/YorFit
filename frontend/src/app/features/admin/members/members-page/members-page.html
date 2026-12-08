@@ -1,42 +1,43 @@
-<main aria-labelledby="members-title">
-  <header>
-    <div>
-      <h1 id="members-title">Socios</h1>
-    </div>
+<h1>Listado de socios tanstack</h1>
 
-    @if (membersQuery.isSuccess()) {
-      <p>{{ (membersQuery.data() ?? []).length }} socios registrados</p>
-    }
-  </header>
+@if (membersQuery.isPending()) {
+  <p>Cargando socios...</p>
+}
 
-  @if (membersQuery.isPending()) {
-    <p role="status">Cargando socios...</p>
-  } @else if (membersQuery.isError()) {
-    <section role="alert">
-      <p>No se pudieron cargar los socios. Inténtalo de nuevo.</p>
-      <button type="button" (click)="membersQuery.refetch()">Reintentar</button>
-    </section>
-  } @else {
-    <section aria-label="Listado de socios">
-      <div>
-        <label>
-          Buscar socios
-          <input
-            type="search"
-            [value]="searchTerm()"
-            (input)="onSearchChange($event)"
-            placeholder="Buscar por nombre, código o estado..."
-          />
-        </label>
-        <p aria-live="polite">{{ paginatedMembers().total }} resultados</p>
-      </div>
+@if (membersQuery.isError()) {
+  <p>Error al obtener los socios.</p>
+}
 
-      <app-members-table
-        [members]="paginatedMembers().data"
-        [total]="paginatedMembers().total"
-        [pagination]="pagination()"
-        (paginationChange)="onPaginationChange($event)"
-      />
-    </section>
-  }
-</main>
+@if (membersQuery.data()?.success) {
+  <table>
+    <thead>
+      <tr>
+        <th>Código</th>
+        <th>Nombres</th>
+        <th>Apellidos</th>
+        <th>Fecha de nacimiento</th>
+        <th>Fecha de ingreso</th>
+        <th>Estado del socio</th>
+        <th>Inicio de membresía</th>
+        <th>Fin de membresía</th>
+        <th>Estado de membresía</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (member of membersQuery.data()?.data ?? []; track member.id) {
+        <tr>
+          <td>{{ member.codigoSocio }}</td>
+          <td>{{ member.persona.nombres }}</td>
+          <td>{{ member.persona.apellidos }}</td>
+          <td>{{ member.persona.fechaNacimiento }}</td>
+          <td>{{ member.fechaIngreso }}</td>
+          <td>{{ member.estado }}</td>
+          <td>{{ member.membresia.fechaInicio }}</td>
+          <td>{{ member.membresia.fechaFin }}</td>
+          <td>{{ member.membresia.estado }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

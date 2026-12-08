@@ -1,26 +1,27 @@
 import { ApplicationConfig } from '@angular/core';
-
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { mockApiInterceptor } from './core/interceptors/mock-api.interceptor';
 
 import { provideRouter } from '@angular/router';
-
-import { provideTanStackQuery } from '@tanstack/angular-query-experimental';
-
-import { API_URL, API_CONFIG } from './core/config/api.config';
-
-import { queryClient } from './core/providers/query-client.config';
 import { routes } from './app.routes';
+
+import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideHttpClient(),
+    provideHttpClient(withInterceptors([mockApiInterceptor])),
     provideRouter(routes),
-
-    provideTanStackQuery(queryClient),
-
-    {
-      provide: API_URL,
-      useValue: API_CONFIG.baseUrl,
-    },
+    provideTanStackQuery(
+      () =>
+        new QueryClient({
+          defaultOptions: {
+            queries: {
+              staleTime: 1000 * 60 * 5,
+              retry: 1,
+              refetchOnWindowFocus: false,
+            },
+          },
+        }),
+    ),
   ],
 };

@@ -1,30 +1,41 @@
-import { inject, Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { lastValueFrom } from 'rxjs';
 
-import { map, Observable } from 'rxjs';
-
-import { ApiClientService } from '../../../../core/http/api-client.service';
+import { ApiService } from '../../../../core/services/api.service';
 
 import { Member } from '../models/member.interface';
+import { MemberRequest } from '../models/member-request.model';
+
+import { ApiResponse } from '../../../../shared/models/api-response.interface';
 
 @Injectable({
   providedIn: 'root',
 })
 export class MembersService {
-  private api = inject(ApiClientService);
+  private api = inject(ApiService);
 
-  private readonly endpoint = 'members.json';
-
-  /**
-   * Obtener todos los miembros.
-   */
-  getAll(): Observable<Member[]> {
-    return this.api.get<Member[]>(this.endpoint);
+  // GET: Listar socios
+  getMembers(): Promise<ApiResponse<Member[]>> {
+    return lastValueFrom(this.api.get<ApiResponse<Member[]>>('members'));
   }
 
-  /**
-   * Obtener un miembro por ID.
-   */
-  getById(id: string): Observable<Member | undefined> {
-    return this.getAll().pipe(map((members) => members.find((member) => member.id === id)));
+  // GET: Obtener socio por ID
+  getMember(id: string): Promise<ApiResponse<Member>> {
+    return lastValueFrom(this.api.get<ApiResponse<Member>>(`members/${id}`));
+  }
+
+  // POST: Registrar socio
+  createMember(data: MemberRequest): Promise<ApiResponse<Member>> {
+    return lastValueFrom(this.api.post<ApiResponse<Member>>('members', data));
+  }
+
+  // PUT: Actualizar socio
+  updateMember(id: string, data: MemberRequest): Promise<ApiResponse<Member>> {
+    return lastValueFrom(this.api.put<ApiResponse<Member>>(`members/${id}`, data));
+  }
+
+  // DELETE: Eliminar socio
+  deleteMember(id: string): Promise<ApiResponse<unknown>> {
+    return lastValueFrom(this.api.delete<ApiResponse<unknown>>(`members/${id}`));
   }
 }

@@ -1,4 +1,5 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://api.com/api',
+  useMocks: false,
+  apiUrl: 'https://mi-api.com',
 };

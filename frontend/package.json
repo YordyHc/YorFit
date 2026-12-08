@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "prestart": "node scripts/generate-runtime-config.mjs",
-    "start": "ng serve",
+    "start": "ng serve --configuration development",
     "prebuild": "node scripts/generate-runtime-config.mjs",
     "build": "ng build",
     "prewatch": "node scripts/generate-runtime-config.mjs",
@@ -21,7 +21,7 @@
     "@angular/platform-browser": "^22.2.0",
     "@angular/router": "^22.2.0",
     "@lucide/angular": "^1.81.0",
-    "@tanstack/angular-query-experimental": "^5.107.2",
+    "@tanstack/angular-query": "^5.108.6",
     "@tanstack/angular-table": "^9.3.2",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
