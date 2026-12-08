@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 
 @Injectable({
@@ -10,8 +10,9 @@ export class ApiService {
 
   private apiUrl = environment.apiUrl;
 
-  get<T>(endpoint: string) {
-    return this.http.get<T>(`${this.apiUrl}/${endpoint}`);
+  get<T>(endpoint: string, params?: HttpParams) {
+    const url = `${this.apiUrl}/${endpoint}`;
+    return params ? this.http.get<T>(url, { params }) : this.http.get<T>(url);
   }
 
   post<T>(endpoint: string, data: any) {

@@ -7,44 +7,30 @@ import { MEMBERS_MOCK } from './members.mock';
 export function handleMockRequest(
   req: HttpRequest<unknown>,
 ): Observable<HttpResponse<unknown>> | null {
-  const url = req.url;
+  const url = new URL(req.urlWithParams, 'http://localhost');
 
-  // GET socios
-  if (url.endsWith('/api/socios/listado') && req.method === 'GET') {
-    return of(
-      new HttpResponse({
-        status: 200,
-        body: MEMBERS_MOCK,
-      }),
-    );
+  if (req.method !== 'GET' || url.pathname !== '/api/socios/listado') {
+    return null;
   }
 
-  // GET usuarios
-  if (url.endsWith('/api/members') && req.method === 'GET') {
-    return of(
-      new HttpResponse({
-        status: 200,
-        body: MEMBERS_MOCK,
-      }),
-    );
-  }
+  const page = Number(url.searchParams.get('pagina') ?? 1);
+  const pageSize = Number(url.searchParams.get('tamanoPagina') ?? 50);
+  const totalCount = MEMBERS_MOCK.length;
+  const startIndex = (page - 1) * pageSize;
 
-  // POST usuarios
-  if (url.endsWith('/api/usuarios') && req.method === 'POST') {
-    return of(
-      new HttpResponse({
-        status: 201,
-        body: {
-          success: true,
-          message: 'Usuario registrado correctamente',
-          data: {
-            id: 3,
-            ...(req.body as object),
-          },
+  return of(
+    new HttpResponse({
+      status: 200,
+      body: {
+        success: true,
+        data: MEMBERS_MOCK.slice(startIndex, startIndex + pageSize),
+        pagination: {
+          page,
+          pageSize,
+          totalCount,
+          totalPages: Math.ceil(totalCount / pageSize),
         },
-      }),
-    );
-  }
-
-  return null;
+      },
+    }),
+  );
 }

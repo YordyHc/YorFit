@@ -40,4 +40,10 @@
       }
     </tbody>
   </table>
+
+  <app-pagination
+    [pagination]="pagination()"
+    [total]="membersQuery.data()?.pagination.totalCount ?? 0"
+    (paginationChange)="onPaginationChange($event)"
+  />
 }

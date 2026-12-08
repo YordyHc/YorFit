@@ -15,7 +15,7 @@ export class Pagination {
   paginationChange = output<PaginationState>();
 
   get totalPages(): number {
-    return Math.ceil(this.total() / this.pagination().pageSize);
+    return Math.max(1, Math.ceil(this.total() / this.pagination().pageSize));
   }
 
   get currentPage(): number {

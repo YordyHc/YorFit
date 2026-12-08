@@ -16,3 +16,11 @@ export interface Member {
     estado: string;
   };
 }
+
+export interface MemberDetail {
+  id: string;
+  idPersona: string;
+  codigoSocio: string;
+  fechaIngreso: string;
+  estado: boolean;
+}

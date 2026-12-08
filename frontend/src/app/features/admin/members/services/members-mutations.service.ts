@@ -18,19 +18,7 @@ export class MembersMutationsService {
     mutationFn: (data: MemberRequest) => this.membersService.createMember(data),
 
     onSuccess: () => {
-      this.queryClient.invalidateQueries({
-        queryKey: memberQueryKeys.all,
-      });
-    },
-  }));
-
-  // PUT: Actualizar socio
-  updateMember = injectMutation(() => ({
-    mutationFn: (variables: { id: string; data: MemberRequest }) =>
-      this.membersService.updateMember(variables.id, variables.data),
-
-    onSuccess: () => {
-      this.queryClient.invalidateQueries({
+      return this.queryClient.invalidateQueries({
         queryKey: memberQueryKeys.all,
       });
     },
@@ -41,7 +29,7 @@ export class MembersMutationsService {
     mutationFn: (id: string) => this.membersService.deleteMember(id),
 
     onSuccess: () => {
-      this.queryClient.invalidateQueries({
+      return this.queryClient.invalidateQueries({
         queryKey: memberQueryKeys.all,
       });
     },

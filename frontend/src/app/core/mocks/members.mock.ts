@@ -1,6 +1,4 @@
-export const MEMBERS_MOCK = {
-  success: true,
-  data: [
+export const MEMBERS_MOCK = [
     {
       id: '3fa85f64-5717-4562-b3fc-2c963f66afa6',
       codigoSocio: 'SOC-001',
@@ -18,14 +16,14 @@ export const MEMBERS_MOCK = {
       },
     },
     {
-      id: '4fa85f64-5717-4562-b3fc-2c963f66afa7',
-      codigoSocio: 'SOC-002',
+      id: 'd1fa85f64-5717-4562-b3fc-2c963f66afa7',
+      codigoSocio: 'SOC-011',
       fechaIngreso: '2026-12-06T09:15:00-05:00',
       estado: true,
       persona: {
-        nombres: 'María Fernanda',
-        apellidos: 'García Torres',
-        fechaNacimiento: '1998-07-22',
+        nombres: 'Roberto',
+        apellidos: 'Mendoza Cárdenas',
+        fechaNacimiento: '1996-01-21',
       },
       membresia: {
         fechaInicio: '2026-12-06',
@@ -34,12 +32,12 @@ export const MEMBERS_MOCK = {
       },
     },
     {
-      id: '5fa85f64-5717-4562-b3fc-2c963f66afa8',
-      codigoSocio: 'SOC-003',
+      id: 'd2fa85f64-5717-4562-b3fc-2c963f66afa8',
+      codigoSocio: 'SOC-012',
       fechaIngreso: '2026-12-06T10:30:00-05:00',
       estado: true,
       persona: {
-        nombres: 'Luis Alberto',
+        nombres: 'Julia',
         apellidos: 'Ramírez Flores',
         fechaNacimiento: '1992-03-15',
       },
@@ -50,12 +48,12 @@ export const MEMBERS_MOCK = {
       },
     },
     {
-      id: '6fa85f64-5717-4562-b3fc-2c963f66afa9',
-      codigoSocio: 'SOC-004',
+      id: 'd3fa85f64-5717-4562-b3fc-2c963f66afa9',
+      codigoSocio: 'SOC-013',
       fechaIngreso: '2026-12-06T11:45:00-05:00',
       estado: true,
       persona: {
-        nombres: 'Ana Lucía',
+        nombres: 'Pedro',
         apellidos: 'Castillo Mendoza',
         fechaNacimiento: '2000-11-09',
       },
@@ -114,12 +112,12 @@ export const MEMBERS_MOCK = {
       },
     },
     {
-      id: 'afa85f64-5717-4562-b3fc-2c963f66afad',
-      codigoSocio: 'SOC-008',
+      id: 'd4fa85f64-5717-4562-b3fc-2c963f66afad',
+      codigoSocio: 'SOC-014',
       fechaIngreso: '2026-12-07T09:30:00-05:00',
       estado: true,
       persona: {
-        nombres: 'Valentina',
+        nombres: 'Valeria',
         apellidos: 'Chávez Navarro',
         fechaNacimiento: '2001-05-12',
       },
@@ -130,12 +128,12 @@ export const MEMBERS_MOCK = {
       },
     },
     {
-      id: 'bfa85f64-5717-4562-b3fc-2c963f66afae',
-      codigoSocio: 'SOC-009',
+      id: 'd5fa85f64-5717-4562-b3fc-2c963f66afae',
+      codigoSocio: 'SOC-015',
       fechaIngreso: '2026-12-07T10:45:00-05:00',
       estado: true,
       persona: {
-        nombres: 'Miguel Ángel',
+        nombres: 'Mateo',
         apellidos: 'Ortega Castillo',
         fechaNacimiento: '1990-12-03',
       },
@@ -241,11 +239,4 @@ export const MEMBERS_MOCK = {
         estado: 'ACTIVA',
       },
     },
-  ],
-  pagination: {
-    page: 1,
-    pageSize: 15,
-    totalCount: 1,
-    totalPages: 1,
-  },
-};
+];
