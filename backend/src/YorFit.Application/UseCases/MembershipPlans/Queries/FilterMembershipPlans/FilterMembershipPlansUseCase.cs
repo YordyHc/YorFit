@@ -1,14 +1,21 @@
 using YorFit.Application.Contracts;
 using YorFit.Application.Utilities.Mediator;
+using YorFit.Application.Utilities;
 
 namespace YorFit.Application.UseCases.MembershipPlans.Queries.FilterMembershipPlans;
 
 public sealed class FilterMembershipPlansUseCase(IMembershipPlanRepository repository)
-    : IRequestHandler<FilterMembershipPlansQuery, List<MembershipPlanDto>>
+    : IRequestHandler<FilterMembershipPlansQuery, PagedResult<MembershipPlanDto>>
 {
-    public async Task<List<MembershipPlanDto>> Handle(FilterMembershipPlansQuery query)
+    public async Task<PagedResult<MembershipPlanDto>> Handle(FilterMembershipPlansQuery query)
     {
-        var plans = await repository.ObtenerFiltrado(query.IdSede, query.Nombre, query.Estado);
-        return plans.Select(MembershipPlanMapping.ToDto).ToList();
+        var offset = PaginationRules.GetOffset(query.Pagina, query.TamanoPagina);
+        var plans = await repository.ObtenerFiltradoPaginado(
+            query.IdSede,
+            query.Nombre,
+            query.Estado,
+            offset,
+            query.TamanoPagina);
+        return plans.Map(MembershipPlanMapping.ToDto);
     }
 }

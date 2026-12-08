@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using YorFit.Application.Contracts;
+using YorFit.Application.Utilities;
 using YorFit.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -32,6 +33,19 @@ internal class RoleRepository(ApplicationDbContext context) : IRoleRepository
     }
 
     public async Task<List<Role>> ObtenerFiltrado(string? nombre, bool? estado)
+        => await AplicarFiltros(nombre, estado).ToListAsync();
+
+    public Task<PagedResult<Role>> ObtenerFiltradoPaginado(
+        string? nombre,
+        bool? estado,
+        int offset,
+        int pageSize) =>
+        AplicarFiltros(nombre, estado)
+            .OrderBy(role => role.Nombre)
+            .ThenBy(role => role.Id)
+            .ToPagedResultAsync(offset, pageSize);
+
+    private IQueryable<Role> AplicarFiltros(string? nombre, bool? estado)
     {
         var query = context.Roles.AsNoTracking();
 
@@ -46,7 +60,7 @@ internal class RoleRepository(ApplicationDbContext context) : IRoleRepository
             query = query.Where(branch => branch.Estado == estado.Value);
         }
 
-        return await query.ToListAsync();
+        return query;
     }
 
     public async Task<Role?> ObtenerPorId(Guid id)

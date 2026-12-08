@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using YorFit.Application.Contracts;
 using YorFit.Application.UseCases.Members.Queries.ListMembers;
+using YorFit.Application.Utilities;
 using YorFit.Domain.Entities;
 
 namespace YorFit.Infrastructure.Persistence.Repositories;
@@ -46,6 +47,23 @@ internal class MemberRepository(ApplicationDbContext context) : IMemberRepositor
     }
 
     public async Task<List<Member>> ObtenerFiltrado(string? codigoSocio, Guid? idPersona, bool? estado)
+        => await AplicarFiltros(codigoSocio, idPersona, estado).ToListAsync();
+
+    public Task<PagedResult<Member>> ObtenerFiltradoPaginado(
+        string? codigoSocio,
+        Guid? idPersona,
+        bool? estado,
+        int offset,
+        int pageSize) =>
+        AplicarFiltros(codigoSocio, idPersona, estado)
+            .OrderBy(member => member.CodigoSocio)
+            .ThenBy(member => member.Id)
+            .ToPagedResultAsync(offset, pageSize);
+
+    private IQueryable<Member> AplicarFiltros(
+        string? codigoSocio,
+        Guid? idPersona,
+        bool? estado)
     {
         var query = context.Members.AsNoTracking();
 
@@ -61,10 +79,27 @@ internal class MemberRepository(ApplicationDbContext context) : IMemberRepositor
         if (estado.HasValue)
             query = query.Where(member => member.Estado == estado.Value);
 
-        return await query.ToListAsync();
+        return query;
     }
 
     public async Task<List<ListMemberDTO>> ObtenerListado(string? codigoSocio, bool? estado)
+        => await ObtenerListadoCompleto(codigoSocio, estado);
+
+    public async Task<PagedResult<ListMemberDTO>> ObtenerListadoPaginado(
+        string? codigoSocio,
+        bool? estado,
+        int offset,
+        int pageSize)
+    {
+        var allItems = await ObtenerListadoCompleto(codigoSocio, estado);
+        return new PagedResult<ListMemberDTO>(
+            allItems.Skip(offset).Take(pageSize).ToList(),
+            allItems.Count);
+    }
+
+    private async Task<List<ListMemberDTO>> ObtenerListadoCompleto(
+        string? codigoSocio,
+        bool? estado)
     {
         var instanteUtc = DateTimeOffset.UtcNow;
         var query =

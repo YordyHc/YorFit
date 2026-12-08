@@ -75,7 +75,7 @@ public static class DependencyInjection
         
         services.AddScoped<IRequestHandler<QueryGetBranchById, BranchDetailDTO>, UseCaseGetBranchById>();
 
-        services.AddScoped<IRequestHandler<FilterBranchsQuery, List<FilteredBranchDTO>>, FilterBranchsUseCase>();
+        services.AddScoped<IRequestHandler<FilterBranchsQuery, PagedResult<FilteredBranchDTO>>, FilterBranchsUseCase>();
 
         services.AddScoped<IRequestHandler<DeleteBranchCommand>, DeleteBranchUseCase>();
 
@@ -89,7 +89,7 @@ public static class DependencyInjection
         
         services.AddScoped<IRequestHandler<QueryGetRoleById, RoleDetailDTO>, UseCaseGetRoleById>();
 
-        services.AddScoped<IRequestHandler<FilterRolesQuery, List<FilteredRoleDTO>>, FilterRolesUseCase>();
+        services.AddScoped<IRequestHandler<FilterRolesQuery, PagedResult<FilteredRoleDTO>>, FilterRolesUseCase>();
 
         services.AddScoped<IRequestHandler<DeleteRoleCommand>, DeleteRoleUseCase>();
 
@@ -111,14 +111,14 @@ public static class DependencyInjection
         services.AddScoped<IRequestHandler<DeleteTrainerCommand>, DeleteTrainerUseCase>();
 
         // Consultas
-        services.AddScoped<IRequestHandler<FilterEmployeesQuery, List<FilteredEmployeeDTO>>, FilterEmployeesUseCase>();
+        services.AddScoped<IRequestHandler<FilterEmployeesQuery, PagedResult<FilteredEmployeeDTO>>, FilterEmployeesUseCase>();
         services.AddScoped<IRequestHandler<QueryGetEmployeeById, EmployeeDetailDTO>, UseCaseGetEmployeeById>();
 
-        services.AddScoped<IRequestHandler<FilterMembersQuery, List<FilteredMemberDTO>>, FilterMembersUseCase>();
+        services.AddScoped<IRequestHandler<FilterMembersQuery, PagedResult<FilteredMemberDTO>>, FilterMembersUseCase>();
         services.AddScoped<IRequestHandler<QueryGetMemberById, MemberDetailDTO>, UseCaseGetMemberById>();
-        services.AddScoped<IRequestHandler<ListMembersQuery, List<ListMemberDTO>>, ListMembersUseCase>();
+        services.AddScoped<IRequestHandler<ListMembersQuery, PagedResult<ListMemberDTO>>, ListMembersUseCase>();
 
-        services.AddScoped<IRequestHandler<FilterTrainersQuery, List<FilteredTrainerDTO>>, FilterTrainersUseCase>();
+        services.AddScoped<IRequestHandler<FilterTrainersQuery, PagedResult<FilteredTrainerDTO>>, FilterTrainersUseCase>();
         services.AddScoped<IRequestHandler<QueryGetTrainerById, TrainerDetailDTO>, UseCaseGetTrainerById>();
 
         // Auditoría y seguimiento de envíos de credenciales
@@ -133,14 +133,14 @@ public static class DependencyInjection
         services.AddScoped<IRequestHandler<CreateMembershipPlanCommand, Guid>, CreateMembershipPlanUseCase>();
         services.AddScoped<IRequestHandler<UpdateMembershipPlanCommand>, UpdateMembershipPlanUseCase>();
         services.AddScoped<IRequestHandler<ChangeMembershipPlanStatusCommand>, ChangeMembershipPlanStatusUseCase>();
-        services.AddScoped<IRequestHandler<FilterMembershipPlansQuery, List<MembershipPlanDto>>, FilterMembershipPlansUseCase>();
+        services.AddScoped<IRequestHandler<FilterMembershipPlansQuery, PagedResult<MembershipPlanDto>>, FilterMembershipPlansUseCase>();
         services.AddScoped<IRequestHandler<GetMembershipPlanByIdQuery, MembershipPlanDto>, GetMembershipPlanByIdUseCase>();
 
         // Promociones
         services.AddScoped<IRequestHandler<CreatePromotionCommand, Guid>, CreatePromotionUseCase>();
         services.AddScoped<IRequestHandler<UpdatePromotionCommand>, UpdatePromotionUseCase>();
         services.AddScoped<IRequestHandler<ChangePromotionStatusCommand>, ChangePromotionStatusUseCase>();
-        services.AddScoped<IRequestHandler<FilterPromotionsQuery, List<PromotionDto>>, FilterPromotionsUseCase>();
+        services.AddScoped<IRequestHandler<FilterPromotionsQuery, PagedResult<PromotionDto>>, FilterPromotionsUseCase>();
         services.AddScoped<IRequestHandler<GetPromotionByIdQuery, PromotionDto>, GetPromotionByIdUseCase>();
 
         // Membresías
@@ -149,7 +149,7 @@ public static class DependencyInjection
         services.AddScoped<IRequestHandler<CancelMembershipCommand>, CancelMembershipUseCase>();
         services.AddScoped<IRequestHandler<ExpireMembershipCommand>, ExpireMembershipUseCase>();
         services.AddScoped<IRequestHandler<GetMembershipByIdQuery, MembershipDto>, GetMembershipByIdUseCase>();
-        services.AddScoped<IRequestHandler<GetMemberMembershipHistoryQuery, List<MembershipDto>>, GetMemberMembershipHistoryUseCase>();
+        services.AddScoped<IRequestHandler<GetMemberMembershipHistoryQuery, PagedResult<MembershipDto>>, GetMemberMembershipHistoryUseCase>();
 
         return services;
     }

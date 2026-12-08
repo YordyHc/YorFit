@@ -19,6 +19,10 @@ Las respuestas de la API se envuelven en un formato común. `data` contiene el c
 
 En respuestas no exitosas, `success` es `false` y `data` contiene el detalle del error. `pagination` se omite cuando no aplica.
 
+Todos los GET que devuelven colecciones aceptan `pagina` y `tamanoPagina`. El valor predeterminado es página `1` con `50` elementos; el tamaño máximo es `100`.
+
+Esto aplica a `/api/socios/filtrado`, `/api/socios/listado`, `/api/sedes/filtrado`, `/api/roles/filtrado`, `/api/empleados/filtrado`, `/api/entrenadores/filtrado`, `/api/planes-membresia/filtrado`, `/api/promociones/filtrado`, `/api/membresias/socio/{idSocio}`, `/api/auditorias/filtrado` y `/api/envios-credenciales/filtrado`.
+
 Los parámetros marcados como opcionales pueden omitirse. Las propiedades que terminan en `?` aceptan `null`.
 
 ## Socios
@@ -45,7 +49,7 @@ Roles: Administrador, Recepcionista o Entrenador.
 ### Filtrar socios
 
 ```http
-GET /api/socios/filtrado?codigoSocio=SOC&idPersona={guid}&estado=true
+GET /api/socios/filtrado?codigoSocio=SOC&idPersona={guid}&estado=true&pagina=1&tamanoPagina=50
 Authorization: Bearer <token>
 ```
 
@@ -72,7 +76,7 @@ Roles: Administrador, Recepcionista o Entrenador.
 ### Listar socios con membresía vigente
 
 ```http
-GET /api/socios/listado?codigoSocio=SOC&estado=true
+GET /api/socios/listado?codigoSocio=SOC&estado=true&pagina=1&tamanoPagina=50
 Authorization: Bearer <token>
 ```
 
@@ -251,7 +255,7 @@ Authorization: Bearer <token>
 ### Filtrar sedes
 
 ```http
-GET /api/sedes/filtrado?nombre=YorFit&codigo=CEN&activo=true
+GET /api/sedes/filtrado?nombre=YorFit&codigo=CEN&activo=true&pagina=1&tamanoPagina=50
 Authorization: Bearer <token>
 ```
 
@@ -297,7 +301,7 @@ Authorization: Bearer <token>
 ### Filtrar roles
 
 ```http
-GET /api/roles/filtrado?nombre=Recep&estado=true
+GET /api/roles/filtrado?nombre=Recep&estado=true&pagina=1&tamanoPagina=50
 Authorization: Bearer <token>
 ```
 
@@ -344,7 +348,7 @@ Roles: Administrador o Recepcionista.
 ### Filtrar empleados
 
 ```http
-GET /api/empleados/filtrado?cargo=Recep&idPersona={guid}&estado=true
+GET /api/empleados/filtrado?cargo=Recep&idPersona={guid}&estado=true&pagina=1&tamanoPagina=50
 Authorization: Bearer <token>
 ```
 
@@ -390,7 +394,7 @@ Roles: Administrador o Recepcionista.
 ### Filtrar entrenadores
 
 ```http
-GET /api/entrenadores/filtrado?especialidad=Musculación&idEmpleado={guid}&estado=true
+GET /api/entrenadores/filtrado?especialidad=Musculación&idEmpleado={guid}&estado=true&pagina=1&tamanoPagina=50
 Authorization: Bearer <token>
 ```
 
@@ -451,7 +455,7 @@ Roles: Administrador, Recepcionista o Entrenador.
 ### Consultar historial de membresías de un socio
 
 ```http
-GET /api/membresias/socio/{idSocio}?estado=ACTIVA
+GET /api/membresias/socio/{idSocio}?estado=ACTIVA&pagina=1&tamanoPagina=50
 Authorization: Bearer <token>
 ```
 
@@ -511,7 +515,7 @@ Valores posibles de `estado`: `ACTIVO`, `INACTIVO`.
 ### Filtrar planes
 
 ```http
-GET /api/planes-membresia/filtrado?idSede={guid}&nombre=Mensual&estado=ACTIVO
+GET /api/planes-membresia/filtrado?idSede={guid}&nombre=Mensual&estado=ACTIVO&pagina=1&tamanoPagina=50
 Authorization: Bearer <token>
 ```
 
@@ -556,7 +560,7 @@ Valores posibles de `estado`: `ACTIVO`, `INACTIVO`.
 ### Filtrar promociones
 
 ```http
-GET /api/promociones/filtrado?idSede={guid}&nombre=Fin&estado=ACTIVO&vigenteEn=2026-12-10
+GET /api/promociones/filtrado?idSede={guid}&nombre=Fin&estado=ACTIVO&vigenteEn=2026-12-10&pagina=1&tamanoPagina=50
 Authorization: Bearer <token>
 ```
 

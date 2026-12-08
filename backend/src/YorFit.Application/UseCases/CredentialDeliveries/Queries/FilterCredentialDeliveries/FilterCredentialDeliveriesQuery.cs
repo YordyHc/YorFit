@@ -7,4 +7,4 @@ public record FilterCredentialDeliveriesQuery(
     Guid? IdUsuario,
     string? Estado,
     int Pagina = 1,
-    int TamanoPagina = 50) : IRequest<PagedResult<CredentialDeliveryDto>>;
+    int TamanoPagina = PaginationRules.DefaultPageSize) : IRequest<PagedResult<CredentialDeliveryDto>>;

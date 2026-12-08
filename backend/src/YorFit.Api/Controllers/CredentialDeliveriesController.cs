@@ -25,13 +25,6 @@ public class CredentialDeliveriesController(IMediator mediator) : ControllerBase
             estado,
             pagina,
             tamanoPagina));
-        return Ok(new ApiResponse<IReadOnlyList<CredentialDeliveryDto>>(
-            true,
-            result.Items,
-            new PaginationMetadata(
-                pagina,
-                tamanoPagina,
-                result.TotalCount,
-                (int)Math.Ceiling(result.TotalCount / (double)tamanoPagina))));
+        return Ok(ApiResponseFactory.Paged(result, pagina, tamanoPagina));
     }
 }

@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using YorFit.Domain.Entities;
 using YorFit.Api.DTOs.Employees;
+using YorFit.Api.DTOs;
+using YorFit.Application.Utilities;
 using YorFit.Application.UseCases.Employees.Commands.CreateEmployee;
 using YorFit.Application.UseCases.Employees.Commands.DeleteEmployee;
 using YorFit.Application.UseCases.Employees.Commands.UpdateEmployee;
@@ -27,12 +29,20 @@ public class EmployeesController(
 
     [HttpGet("filtrado")]
     [Authorize(Roles = RoleNames.Administrador + "," + RoleNames.Recepcionista)]
-    public async Task<ActionResult<List<FilteredEmployeeDTO>>> GetFiltered(
+    public async Task<ActionResult<ApiResponse<IReadOnlyList<FilteredEmployeeDTO>>>> GetFiltered(
         string? cargo,
         Guid? idPersona,
-        bool? estado)
+        bool? estado,
+        int pagina = 1,
+        int tamanoPagina = PaginationRules.DefaultPageSize)
     {
-        return await mediator.Send(new FilterEmployeesQuery(cargo, idPersona, estado));
+        var result = await mediator.Send(new FilterEmployeesQuery(
+            cargo,
+            idPersona,
+            estado,
+            pagina,
+            tamanoPagina));
+        return Ok(ApiResponseFactory.Paged(result, pagina, tamanoPagina));
     }
 
     [HttpPost]

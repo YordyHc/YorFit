@@ -2,6 +2,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using YorFit.Api.DTOs.Roles;
+using YorFit.Api.DTOs;
+using YorFit.Application.Utilities;
 using YorFit.Application.UseCases.Roles.Commands.UpdateRole;
 using YorFit.Application.UseCases.Roles.Commands.ChangeRoleStatus;
 using YorFit.Application.UseCases.Roles.Commands.CreateRole;
@@ -25,10 +27,14 @@ public class RolesController(IMediator mediador): ControllerBase
     }
 
     [HttpGet("filtrado")]
-    public async Task<ActionResult<List<FilteredRoleDTO>>> GetFiltrado(string? nombre, [FromQuery] bool? estado)
+    public async Task<ActionResult<ApiResponse<IReadOnlyList<FilteredRoleDTO>>>> GetFiltrado(
+        string? nombre,
+        [FromQuery] bool? estado,
+        int pagina = 1,
+        int tamanoPagina = PaginationRules.DefaultPageSize)
     {
-        var consulta = new FilterRolesQuery(nombre, estado);
-        return await mediador.Send(consulta);
+        var result = await mediador.Send(new FilterRolesQuery(nombre, estado, pagina, tamanoPagina));
+        return Ok(ApiResponseFactory.Paged(result, pagina, tamanoPagina));
     }
 
     [HttpPost]

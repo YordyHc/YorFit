@@ -4,6 +4,7 @@ using System.Text;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using YorFit.Api.DTOs;
+using YorFit.Application.Utilities;
 using YorFit.Application.UseCases.Branchs.Commands.UpdateBranch;
 using YorFit.Application.UseCases.Branchs.Commands.ChangeBranchStatus;
 using YorFit.Application.UseCases.Branchs.Commands.CreateBranch;
@@ -27,10 +28,20 @@ public class BranchsController(IMediator mediador): ControllerBase
     }
 
     [HttpGet("filtrado")]
-    public async Task<ActionResult<List<FilteredBranchDTO>>> GetFiltrado(string? nombre, string? codigo, [FromQuery] bool? activo)
+    public async Task<ActionResult<ApiResponse<IReadOnlyList<FilteredBranchDTO>>>> GetFiltrado(
+        string? nombre,
+        string? codigo,
+        [FromQuery] bool? activo,
+        int pagina = 1,
+        int tamanoPagina = PaginationRules.DefaultPageSize)
     {
-        var consulta = new FilterBranchsQuery(nombre, codigo, activo);
-        return await mediador.Send(consulta);
+        var result = await mediador.Send(new FilterBranchsQuery(
+            nombre,
+            codigo,
+            activo,
+            pagina,
+            tamanoPagina));
+        return Ok(ApiResponseFactory.Paged(result, pagina, tamanoPagina));
     }
 
     [HttpPost]

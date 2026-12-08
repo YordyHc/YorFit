@@ -31,19 +31,6 @@ public class AuditsController(IMediator mediator) : ControllerBase
             hasta,
             pagina,
             tamanoPagina));
-        return Ok(CrearRespuestaPaginada(result, pagina, tamanoPagina));
+        return Ok(ApiResponseFactory.Paged(result, pagina, tamanoPagina));
     }
-
-    private static ApiResponse<IReadOnlyList<T>> CrearRespuestaPaginada<T>(
-        PagedResult<T> result,
-        int pagina,
-        int tamanoPagina) =>
-        new(
-            true,
-            result.Items,
-            new PaginationMetadata(
-                pagina,
-                tamanoPagina,
-                result.TotalCount,
-                (int)Math.Ceiling(result.TotalCount / (double)tamanoPagina)));
 }

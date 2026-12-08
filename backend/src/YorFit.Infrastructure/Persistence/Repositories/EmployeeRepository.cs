@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using YorFit.Application.Contracts;
+using YorFit.Application.Utilities;
 using YorFit.Domain.Entities;
 
 namespace YorFit.Infrastructure.Persistence.Repositories;
@@ -20,6 +21,20 @@ internal class EmployeeRepository(ApplicationDbContext context) : IEmployeeRepos
     }
 
     public async Task<List<Employee>> ObtenerFiltrado(string? cargo, Guid? idPersona, bool? estado)
+        => await AplicarFiltros(cargo, idPersona, estado).ToListAsync();
+
+    public Task<PagedResult<Employee>> ObtenerFiltradoPaginado(
+        string? cargo,
+        Guid? idPersona,
+        bool? estado,
+        int offset,
+        int pageSize) =>
+        AplicarFiltros(cargo, idPersona, estado)
+            .OrderBy(employee => employee.Cargo)
+            .ThenBy(employee => employee.Id)
+            .ToPagedResultAsync(offset, pageSize);
+
+    private IQueryable<Employee> AplicarFiltros(string? cargo, Guid? idPersona, bool? estado)
     {
         var query = context.Employees.AsNoTracking();
 
@@ -35,7 +50,7 @@ internal class EmployeeRepository(ApplicationDbContext context) : IEmployeeRepos
         if (estado.HasValue)
             query = query.Where(employee => employee.Estado == estado.Value);
 
-        return await query.ToListAsync();
+        return query;
     }
 
     public async Task Actualizar(Employee employee)

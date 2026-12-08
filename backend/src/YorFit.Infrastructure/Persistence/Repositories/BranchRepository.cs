@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using YorFit.Application.Contracts;
+using YorFit.Application.Utilities;
 using YorFit.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -33,6 +34,20 @@ internal class BranchRepository(ApplicationDbContext context) : IBranchRepositor
 
 
     public async Task<List<Branch>> ObtenerFiltrado(string? nombre, string? codigo, bool? activo)
+        => await AplicarFiltros(nombre, codigo, activo).ToListAsync();
+
+    public Task<PagedResult<Branch>> ObtenerFiltradoPaginado(
+        string? nombre,
+        string? codigo,
+        bool? activo,
+        int offset,
+        int pageSize) =>
+        AplicarFiltros(nombre, codigo, activo)
+            .OrderBy(branch => branch.Nombre)
+            .ThenBy(branch => branch.Id)
+            .ToPagedResultAsync(offset, pageSize);
+
+    private IQueryable<Branch> AplicarFiltros(string? nombre, string? codigo, bool? activo)
     {
         var query = context.Branchs.AsNoTracking();
 
@@ -53,7 +68,7 @@ internal class BranchRepository(ApplicationDbContext context) : IBranchRepositor
             query = query.Where(branch => branch.Activo == activo.Value);
         }
 
-        return await query.ToListAsync();
+        return query;
     }
 
     public async Task<Branch?> ObtenerPorId(Guid id)

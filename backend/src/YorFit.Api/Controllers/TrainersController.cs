@@ -2,6 +2,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using YorFit.Domain.Entities;
 using YorFit.Api.DTOs.Trainers;
+using YorFit.Api.DTOs;
+using YorFit.Application.Utilities;
 using YorFit.Application.UseCases.Trainers.Commands.CreateTrainer;
 using YorFit.Application.UseCases.Trainers.Commands.DeleteTrainer;
 using YorFit.Application.UseCases.Trainers.Commands.UpdateTrainer;
@@ -24,12 +26,20 @@ public class TrainersController(IMediator mediator) : ControllerBase
 
     [HttpGet("filtrado")]
     [Authorize(Roles = RoleNames.Administrador + "," + RoleNames.Recepcionista)]
-    public async Task<ActionResult<List<FilteredTrainerDTO>>> GetFiltered(
+    public async Task<ActionResult<ApiResponse<IReadOnlyList<FilteredTrainerDTO>>>> GetFiltered(
         string? especialidad,
         Guid? idEmpleado,
-        bool? estado)
+        bool? estado,
+        int pagina = 1,
+        int tamanoPagina = PaginationRules.DefaultPageSize)
     {
-        return await mediator.Send(new FilterTrainersQuery(especialidad, idEmpleado, estado));
+        var result = await mediator.Send(new FilterTrainersQuery(
+            especialidad,
+            idEmpleado,
+            estado,
+            pagina,
+            tamanoPagina));
+        return Ok(ApiResponseFactory.Paged(result, pagina, tamanoPagina));
     }
 
     [HttpPost]

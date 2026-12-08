@@ -1,19 +1,23 @@
 using YorFit.Application.Contracts;
 using YorFit.Application.Utilities.Mediator;
+using YorFit.Application.Utilities;
 
 namespace YorFit.Application.UseCases.Promotions.Queries.FilterPromotions;
 
 public sealed class FilterPromotionsUseCase(IPromotionRepository repository)
-    : IRequestHandler<FilterPromotionsQuery, List<PromotionDto>>
+    : IRequestHandler<FilterPromotionsQuery, PagedResult<PromotionDto>>
 {
-    public async Task<List<PromotionDto>> Handle(FilterPromotionsQuery query)
+    public async Task<PagedResult<PromotionDto>> Handle(FilterPromotionsQuery query)
     {
-        var promotions = await repository.ObtenerFiltrado(
+        var offset = PaginationRules.GetOffset(query.Pagina, query.TamanoPagina);
+        var promotions = await repository.ObtenerFiltradoPaginado(
             query.IdSede,
             query.Nombre,
             query.Estado,
-            query.VigenteEn);
+            query.VigenteEn,
+            offset,
+            query.TamanoPagina);
 
-        return promotions.Select(PromotionMapping.ToDto).ToList();
+        return promotions.Map(PromotionMapping.ToDto);
     }
 }

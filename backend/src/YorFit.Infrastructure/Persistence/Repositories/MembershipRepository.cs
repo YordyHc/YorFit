@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using YorFit.Application.Contracts;
+using YorFit.Application.Utilities;
 using YorFit.Domain.Entities;
 
 namespace YorFit.Infrastructure.Persistence.Repositories;
@@ -31,6 +32,35 @@ internal class MembershipRepository(ApplicationDbContext context) : IMembershipR
 
     public async Task<List<MembershipWithPromotions>> ObtenerHistorial(Guid idSocio, string? estado)
     {
+        var memberships = await AplicarFiltrosHistorial(idSocio, estado)
+            .OrderByDescending(item => item.FechaCompra)
+            .ThenByDescending(item => item.FechaInicio)
+            .ToListAsync();
+
+        return await CargarPromociones(memberships);
+    }
+
+    public async Task<PagedResult<MembershipWithPromotions>> ObtenerHistorialPaginado(
+        Guid idSocio,
+        string? estado,
+        int offset,
+        int pageSize)
+    {
+        var query = AplicarFiltrosHistorial(idSocio, estado);
+        var totalCount = await query.CountAsync();
+        var memberships = await query
+            .OrderByDescending(item => item.FechaCompra)
+            .ThenByDescending(item => item.FechaInicio)
+            .ThenBy(item => item.Id)
+            .Skip(offset)
+            .Take(pageSize)
+            .ToListAsync();
+        var items = await CargarPromociones(memberships);
+        return new PagedResult<MembershipWithPromotions>(items, totalCount);
+    }
+
+    private IQueryable<Membership> AplicarFiltrosHistorial(Guid idSocio, string? estado)
+    {
         var query = context.Memberships
             .AsNoTracking()
             .Where(item => item.IdSocio == idSocio);
@@ -38,11 +68,12 @@ internal class MembershipRepository(ApplicationDbContext context) : IMembershipR
         if (!string.IsNullOrWhiteSpace(estado))
             query = query.Where(item => item.Estado == estado.Trim().ToUpperInvariant());
 
-        var memberships = await query
-            .OrderByDescending(item => item.FechaCompra)
-            .ThenByDescending(item => item.FechaInicio)
-            .ToListAsync();
+        return query;
+    }
 
+    private async Task<List<MembershipWithPromotions>> CargarPromociones(
+        List<Membership> memberships)
+    {
         if (memberships.Count == 0)
             return [];
 

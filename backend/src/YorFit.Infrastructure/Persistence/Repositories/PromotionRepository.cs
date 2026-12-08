@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using YorFit.Application.Contracts;
+using YorFit.Application.Utilities;
 using YorFit.Domain.Entities;
 
 namespace YorFit.Infrastructure.Persistence.Repositories;
@@ -34,6 +35,34 @@ internal class PromotionRepository(ApplicationDbContext context) : IPromotionRep
         string? estado,
         DateOnly? vigenteEn)
     {
+        var promotions = await AplicarFiltros(idSede, nombre, estado, vigenteEn)
+            .OrderBy(item => item.Nombre)
+            .ToListAsync();
+        return await AgregarPlanes(promotions);
+    }
+
+    public async Task<PagedResult<PromotionWithPlans>> ObtenerFiltradoPaginado(
+        Guid? idSede,
+        string? nombre,
+        string? estado,
+        DateOnly? vigenteEn,
+        int offset,
+        int pageSize)
+    {
+        var page = await AplicarFiltros(idSede, nombre, estado, vigenteEn)
+            .OrderBy(item => item.Nombre)
+            .ThenBy(item => item.Id)
+            .ToPagedResultAsync(offset, pageSize);
+        var items = await AgregarPlanes(page.Items);
+        return new PagedResult<PromotionWithPlans>(items, page.TotalCount);
+    }
+
+    private IQueryable<Promotion> AplicarFiltros(
+        Guid? idSede,
+        string? nombre,
+        string? estado,
+        DateOnly? vigenteEn)
+    {
         var query = context.Promotions.AsNoTracking();
 
         if (idSede.HasValue)
@@ -56,7 +85,12 @@ internal class PromotionRepository(ApplicationDbContext context) : IPromotionRep
                 item.FechaFin >= vigenteEn.Value);
         }
 
-        var promotions = await query.OrderBy(item => item.Nombre).ToListAsync();
+        return query;
+    }
+
+    private async Task<List<PromotionWithPlans>> AgregarPlanes(
+        IReadOnlyCollection<Promotion> promotions)
+    {
         if (promotions.Count == 0)
             return [];
 

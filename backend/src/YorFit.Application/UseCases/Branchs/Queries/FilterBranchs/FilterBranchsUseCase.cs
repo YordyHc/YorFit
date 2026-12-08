@@ -3,18 +3,23 @@ using System.Collections.Generic;
 using System.Text;
 using YorFit.Application.Contracts;
 using YorFit.Application.Utilities.Mediator;
+using YorFit.Application.Utilities;
 using YorFit.Domain.Entities;
 
 namespace YorFit.Application.UseCases.Branchs.Queries.FilterBranchs;
 
-public class FilterBranchsUseCase(IBranchRepository repositorio) : IRequestHandler<FilterBranchsQuery, List<FilteredBranchDTO>>
+public class FilterBranchsUseCase(IBranchRepository repositorio)
+    : IRequestHandler<FilterBranchsQuery, PagedResult<FilteredBranchDTO>>
 {
-    public async Task<List<FilteredBranchDTO>> Handle(FilterBranchsQuery request)
+    public async Task<PagedResult<FilteredBranchDTO>> Handle(FilterBranchsQuery request)
     {
-        List<Branch> sedes = await repositorio.ObtenerFiltrado(request.Nombre, request.Codigo, request.Activo);
-
-        var sedesDTO = sedes.Select(sede => sede.ADto()).ToList();
-
-        return sedesDTO;
+        var offset = PaginationRules.GetOffset(request.Pagina, request.TamanoPagina);
+        var sedes = await repositorio.ObtenerFiltradoPaginado(
+            request.Nombre,
+            request.Codigo,
+            request.Activo,
+            offset,
+            request.TamanoPagina);
+        return sedes.Map(sede => sede.ADto());
     }
 }

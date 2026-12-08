@@ -1,5 +1,6 @@
 using Moq;
 using YorFit.Application.Contracts;
+using YorFit.Application.Utilities;
 using YorFit.Application.UseCases.Members.Queries.FilterMembers;
 using YorFit.Domain.Entities;
 
@@ -14,13 +15,13 @@ public class FilterMembersUseCaseTests
         var member = Member.Crear(Guid.NewGuid(), "100", fechaIngreso);
         var repository = new Mock<IMemberRepository>();
         repository
-            .Setup(item => item.ObtenerFiltrado(null, null, null))
-            .ReturnsAsync(new List<Member> { member });
+            .Setup(item => item.ObtenerFiltradoPaginado(null, null, null, 0, 50))
+            .ReturnsAsync(new PagedResult<Member>(new List<Member> { member }, 1));
         var useCase = new FilterMembersUseCase(repository.Object);
 
         var result = await useCase.Handle(new FilterMembersQuery(null, null, null));
 
-        var filteredMember = Assert.Single(result);
+        var filteredMember = Assert.Single(result.Items);
         Assert.Equal(fechaIngreso, filteredMember.FechaIngreso);
     }
 }

@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using YorFit.Api.DTOs.Promotions;
+using YorFit.Api.DTOs;
+using YorFit.Application.Utilities;
 using YorFit.Application.UseCases.Promotions;
 using YorFit.Application.UseCases.Promotions.Commands.ChangePromotionStatus;
 using YorFit.Application.UseCases.Promotions.Commands.CreatePromotion;
@@ -22,12 +24,23 @@ public sealed class PromotionsController(IMediator mediator) : ControllerBase
         await mediator.Send(new GetPromotionByIdQuery(id));
 
     [HttpGet("filtrado")]
-    public async Task<ActionResult<List<PromotionDto>>> GetFiltered(
+    public async Task<ActionResult<ApiResponse<IReadOnlyList<PromotionDto>>>> GetFiltered(
         Guid? idSede,
         string? nombre,
         string? estado,
-        DateOnly? vigenteEn) =>
-        await mediator.Send(new FilterPromotionsQuery(idSede, nombre, estado, vigenteEn));
+        DateOnly? vigenteEn,
+        int pagina = 1,
+        int tamanoPagina = PaginationRules.DefaultPageSize)
+    {
+        var result = await mediator.Send(new FilterPromotionsQuery(
+            idSede,
+            nombre,
+            estado,
+            vigenteEn,
+            pagina,
+            tamanoPagina));
+        return Ok(ApiResponseFactory.Paged(result, pagina, tamanoPagina));
+    }
 
     [HttpPost]
     public async Task<ActionResult<Guid>> Create([FromBody] CreatePromotionDTO model)

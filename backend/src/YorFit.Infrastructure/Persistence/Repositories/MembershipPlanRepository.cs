@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using YorFit.Application.Contracts;
+using YorFit.Application.Utilities;
 using YorFit.Domain.Entities;
 
 namespace YorFit.Infrastructure.Persistence.Repositories;
@@ -22,6 +23,25 @@ internal class MembershipPlanRepository(ApplicationDbContext context) : IMembers
             .ToListAsync();
 
     public async Task<List<MembershipPlan>> ObtenerFiltrado(Guid? idSede, string? nombre, string? estado)
+        => await AplicarFiltros(idSede, nombre, estado)
+            .OrderBy(plan => plan.Nombre)
+            .ToListAsync();
+
+    public Task<PagedResult<MembershipPlan>> ObtenerFiltradoPaginado(
+        Guid? idSede,
+        string? nombre,
+        string? estado,
+        int offset,
+        int pageSize) =>
+        AplicarFiltros(idSede, nombre, estado)
+            .OrderBy(plan => plan.Nombre)
+            .ThenBy(plan => plan.Id)
+            .ToPagedResultAsync(offset, pageSize);
+
+    private IQueryable<MembershipPlan> AplicarFiltros(
+        Guid? idSede,
+        string? nombre,
+        string? estado)
     {
         var query = context.MembershipPlans.AsNoTracking();
 
@@ -37,7 +57,7 @@ internal class MembershipPlanRepository(ApplicationDbContext context) : IMembers
         if (!string.IsNullOrWhiteSpace(estado))
             query = query.Where(plan => plan.Estado == estado.Trim().ToUpperInvariant());
 
-        return await query.OrderBy(plan => plan.Nombre).ToListAsync();
+        return query;
     }
 
     public async Task Actualizar(MembershipPlan plan)

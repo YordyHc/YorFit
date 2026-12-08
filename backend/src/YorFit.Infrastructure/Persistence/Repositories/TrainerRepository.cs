@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using YorFit.Application.Contracts;
+using YorFit.Application.Utilities;
 using YorFit.Domain.Entities;
 
 namespace YorFit.Infrastructure.Persistence.Repositories;
@@ -18,6 +19,23 @@ internal class TrainerRepository(ApplicationDbContext context) : ITrainerReposit
     }
 
     public async Task<List<Trainer>> ObtenerFiltrado(string? especialidad, Guid? idEmpleado, bool? estado)
+        => await AplicarFiltros(especialidad, idEmpleado, estado).ToListAsync();
+
+    public Task<PagedResult<Trainer>> ObtenerFiltradoPaginado(
+        string? especialidad,
+        Guid? idEmpleado,
+        bool? estado,
+        int offset,
+        int pageSize) =>
+        AplicarFiltros(especialidad, idEmpleado, estado)
+            .OrderBy(trainer => trainer.Especialidad)
+            .ThenBy(trainer => trainer.Id)
+            .ToPagedResultAsync(offset, pageSize);
+
+    private IQueryable<Trainer> AplicarFiltros(
+        string? especialidad,
+        Guid? idEmpleado,
+        bool? estado)
     {
         var query = context.Trainers.AsNoTracking();
 
@@ -33,7 +51,7 @@ internal class TrainerRepository(ApplicationDbContext context) : ITrainerReposit
         if (estado.HasValue)
             query = query.Where(trainer => trainer.Estado == estado.Value);
 
-        return await query.ToListAsync();
+        return query;
     }
 
     public async Task Actualizar(Trainer trainer)

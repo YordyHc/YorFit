@@ -10,4 +10,4 @@ public record FilterAuditsQuery(
     DateTimeOffset? Desde,
     DateTimeOffset? Hasta,
     int Pagina = 1,
-    int TamanoPagina = 50) : IRequest<PagedResult<AuditDto>>;
+    int TamanoPagina = PaginationRules.DefaultPageSize) : IRequest<PagedResult<AuditDto>>;

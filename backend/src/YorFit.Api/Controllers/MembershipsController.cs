@@ -2,6 +2,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using YorFit.Domain.Entities;
 using YorFit.Api.DTOs.Memberships;
+using YorFit.Api.DTOs;
+using YorFit.Application.Utilities;
 using YorFit.Application.UseCases.Memberships;
 using YorFit.Application.UseCases.Memberships.Commands.CancelMembership;
 using YorFit.Application.UseCases.Memberships.Commands.CreateMembership;
@@ -23,10 +25,19 @@ public sealed class MembershipsController(IMediator mediator) : ControllerBase
 
     [HttpGet("socio/{idSocio:guid}")]
     [Authorize(Roles = RoleNames.Administrador + "," + RoleNames.Recepcionista + "," + RoleNames.Entrenador)]
-    public async Task<ActionResult<List<MembershipDto>>> GetMemberHistory(
+    public async Task<ActionResult<ApiResponse<IReadOnlyList<MembershipDto>>>> GetMemberHistory(
         Guid idSocio,
-        string? estado) =>
-        await mediator.Send(new GetMemberMembershipHistoryQuery(idSocio, estado));
+        string? estado,
+        int pagina = 1,
+        int tamanoPagina = PaginationRules.DefaultPageSize)
+    {
+        var result = await mediator.Send(new GetMemberMembershipHistoryQuery(
+            idSocio,
+            estado,
+            pagina,
+            tamanoPagina));
+        return Ok(ApiResponseFactory.Paged(result, pagina, tamanoPagina));
+    }
 
     [HttpPost]
     [Authorize(Roles = RoleNames.Administrador + "," + RoleNames.Recepcionista)]

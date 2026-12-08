@@ -1,4 +1,5 @@
 using YorFit.Domain.Entities;
+using YorFit.Application.Utilities;
 
 namespace YorFit.Application.Contracts;
 
@@ -13,6 +14,13 @@ public interface IPromotionRepository
         string? nombre,
         string? estado,
         DateOnly? vigenteEn);
+    Task<PagedResult<PromotionWithPlans>> ObtenerFiltradoPaginado(
+        Guid? idSede,
+        string? nombre,
+        string? estado,
+        DateOnly? vigenteEn,
+        int offset,
+        int pageSize);
     Task Actualizar(Promotion promotion);
     Task Actualizar(Promotion promotion, IReadOnlyCollection<PromotionPlan> planes);
 }

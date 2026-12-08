@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using YorFit.Api.DTOs.MembershipPlans;
+using YorFit.Api.DTOs;
+using YorFit.Application.Utilities;
 using YorFit.Application.UseCases.MembershipPlans;
 using YorFit.Application.UseCases.MembershipPlans.Commands.ChangeMembershipPlanStatus;
 using YorFit.Application.UseCases.MembershipPlans.Commands.CreateMembershipPlan;
@@ -22,11 +24,21 @@ public sealed class MembershipPlansController(IMediator mediator) : ControllerBa
         await mediator.Send(new GetMembershipPlanByIdQuery(id));
 
     [HttpGet("filtrado")]
-    public async Task<ActionResult<List<MembershipPlanDto>>> GetFiltered(
+    public async Task<ActionResult<ApiResponse<IReadOnlyList<MembershipPlanDto>>>> GetFiltered(
         Guid? idSede,
         string? nombre,
-        string? estado) =>
-        await mediator.Send(new FilterMembershipPlansQuery(idSede, nombre, estado));
+        string? estado,
+        int pagina = 1,
+        int tamanoPagina = PaginationRules.DefaultPageSize)
+    {
+        var result = await mediator.Send(new FilterMembershipPlansQuery(
+            idSede,
+            nombre,
+            estado,
+            pagina,
+            tamanoPagina));
+        return Ok(ApiResponseFactory.Paged(result, pagina, tamanoPagina));
+    }
 
     [HttpPost]
     public async Task<ActionResult<Guid>> Create([FromBody] CreateMembershipPlanDTO model)

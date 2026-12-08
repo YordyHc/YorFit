@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using YorFit.Domain.Entities;
 using YorFit.Api.DTOs.Members;
+using YorFit.Api.DTOs;
+using YorFit.Application.Utilities;
 using YorFit.Application.UseCases.Members.Commands.CreateMember;
 using YorFit.Application.UseCases.Members.Commands.DeleteMember;
 using YorFit.Application.UseCases.Members.Queries.FilterMembers;
@@ -25,21 +27,36 @@ public class MembersController(IMediator mediator, IPasswordHasher<string> passw
 
     [HttpGet("filtrado")]
     [Authorize(Roles = RoleNames.Administrador + "," + RoleNames.Recepcionista + "," + RoleNames.Entrenador)]
-    public async Task<ActionResult<List<FilteredMemberDTO>>> GetFiltered(
+    public async Task<ActionResult<ApiResponse<IReadOnlyList<FilteredMemberDTO>>>> GetFiltered(
         string? codigoSocio,
         Guid? idPersona,
-        bool? estado)
+        bool? estado,
+        int pagina = 1,
+        int tamanoPagina = PaginationRules.DefaultPageSize)
     {
-        return await mediator.Send(new FilterMembersQuery(codigoSocio, idPersona, estado));
+        var result = await mediator.Send(new FilterMembersQuery(
+            codigoSocio,
+            idPersona,
+            estado,
+            pagina,
+            tamanoPagina));
+        return Ok(ApiResponseFactory.Paged(result, pagina, tamanoPagina));
     }
 
     [HttpGet("listado")]
     [Authorize(Roles = RoleNames.Administrador + "," + RoleNames.Recepcionista)]
-    public async Task<ActionResult<List<ListMemberDTO>>> GetFiltered(
+    public async Task<ActionResult<ApiResponse<IReadOnlyList<ListMemberDTO>>>> GetFiltered(
         string? codigoSocio,
-        bool? estado)
+        bool? estado,
+        int pagina = 1,
+        int tamanoPagina = PaginationRules.DefaultPageSize)
     {
-        return await mediator.Send(new ListMembersQuery(codigoSocio, estado));
+        var result = await mediator.Send(new ListMembersQuery(
+            codigoSocio,
+            estado,
+            pagina,
+            tamanoPagina));
+        return Ok(ApiResponseFactory.Paged(result, pagina, tamanoPagina));
     }
 
     [HttpPost]
