@@ -2,6 +2,23 @@
 
 Este documento describe las respuestas JSON de los endpoints que usan `GET` en los controladores actuales.
 
+Las respuestas de la API se envuelven en un formato común. `data` contiene el contenido descrito en los ejemplos de este documento. Las respuestas paginadas incluyen además `pagination`; las respuestas sin contenido (`204`) mantienen el cuerpo vacío.
+
+```json
+{
+  "success": true,
+  "data": {},
+  "pagination": {
+    "page": 1,
+    "pageSize": 50,
+    "totalCount": 125,
+    "totalPages": 3
+  }
+}
+```
+
+En respuestas no exitosas, `success` es `false` y `data` contiene el detalle del error. `pagination` se omite cuando no aplica.
+
 Los parámetros marcados como opcionales pueden omitirse. Las propiedades que terminan en `?` aceptan `null`.
 
 ## Socios

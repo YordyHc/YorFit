@@ -23,22 +23,27 @@ internal class CredentialDeliveryRepository(ApplicationDbContext context) : ICre
         int omitir,
         int tomar)
     {
+        return await AplicarFiltros(idUsuario, estado)
+            .OrderByDescending(envio => envio.FechaIntento)
+            .Skip(omitir)
+            .Take(tomar)
+            .ToListAsync();
+    }
+
+    public Task<int> ContarFiltrado(Guid? idUsuario, string? estado) =>
+        AplicarFiltros(idUsuario, estado).CountAsync();
+
+    private IQueryable<CredentialDelivery> AplicarFiltros(Guid? idUsuario, string? estado)
+    {
         var query = context.CredentialDeliveries.AsNoTracking();
 
         if (idUsuario.HasValue)
             query = query.Where(envio => envio.IdUsuario == idUsuario.Value);
 
         if (!string.IsNullOrWhiteSpace(estado))
-        {
-            var filtro = estado.Trim().ToUpperInvariant();
-            query = query.Where(envio => envio.Estado == filtro);
-        }
+            query = query.Where(envio => envio.Estado == estado.Trim().ToUpperInvariant());
 
-        return await query
-            .OrderByDescending(envio => envio.FechaIntento)
-            .Skip(omitir)
-            .Take(tomar)
-            .ToListAsync();
+        return query;
     }
 
     public async Task Actualizar(CredentialDelivery envio)

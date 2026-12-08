@@ -2,6 +2,8 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using Moq;
+using System.Text.Json;
+using YorFit.Api.DTOs;
 using YorFit.Domain.Entities;
 
 namespace YorFit.Tests;
@@ -25,7 +27,10 @@ public class RolesApiTests
 
         Assert.Equal(HttpStatusCode.Created, respuesta.StatusCode);
 
-        var id = await respuesta.Content.ReadFromJsonAsync<Guid>();
+        var envelope = await respuesta.Content.ReadFromJsonAsync<ApiResponse<Guid>>();
+        Assert.NotNull(envelope);
+        Assert.True(envelope.Success);
+        var id = envelope.Data;
         Assert.NotEqual(Guid.Empty, id);
         Assert.NotNull(respuesta.Headers.Location);
 
@@ -55,8 +60,12 @@ public class RolesApiTests
 
         Assert.Equal(HttpStatusCode.BadRequest, respuesta.StatusCode);
 
-        var mensaje = await respuesta.Content.ReadFromJsonAsync<string>();
-        Assert.Equal("Ya existe un rol con el nombre: Entrenador", mensaje);
+        var envelope = await respuesta.Content.ReadFromJsonAsync<ApiResponse<JsonElement>>();
+        Assert.NotNull(envelope);
+        Assert.False(envelope.Success);
+        Assert.Equal(
+            "Ya existe un rol con el nombre: Entrenador",
+            envelope.Data.GetProperty("message").GetString());
 
         factory.RepositorioRoles.Verify(
             r => r.Agregar(It.IsAny<Role>()),

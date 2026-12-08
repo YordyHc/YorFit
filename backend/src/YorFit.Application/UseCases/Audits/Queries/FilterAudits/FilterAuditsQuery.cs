@@ -1,4 +1,5 @@
 using YorFit.Application.Utilities.Mediator;
+using YorFit.Application.Utilities;
 
 namespace YorFit.Application.UseCases.Audits.Queries.FilterAudits;
 
@@ -9,4 +10,4 @@ public record FilterAuditsQuery(
     DateTimeOffset? Desde,
     DateTimeOffset? Hasta,
     int Pagina = 1,
-    int TamanoPagina = 50) : IRequest<List<AuditDto>>;
+    int TamanoPagina = 50) : IRequest<PagedResult<AuditDto>>;

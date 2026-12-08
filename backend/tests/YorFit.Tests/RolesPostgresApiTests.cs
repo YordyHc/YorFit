@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using Testcontainers.PostgreSql;
+using YorFit.Api.DTOs;
 using YorFit.Application.UseCases.Roles.Queries.GetRoleById;
 using YorFit.Domain.Entities;
 
@@ -36,12 +37,20 @@ public class RolesPostgresApiTests
 
         Assert.Equal(HttpStatusCode.Created, respuestaCreacion.StatusCode);
 
-        var id = await respuestaCreacion.Content.ReadFromJsonAsync<Guid>();
+        var creationEnvelope =
+            await respuestaCreacion.Content.ReadFromJsonAsync<ApiResponse<Guid>>();
+        Assert.NotNull(creationEnvelope);
+        Assert.True(creationEnvelope.Success);
+        var id = creationEnvelope.Data;
         var respuestaLectura = await cliente.GetAsync($"/api/roles/{id}");
 
         Assert.Equal(HttpStatusCode.OK, respuestaLectura.StatusCode);
 
-        var rol = await respuestaLectura.Content.ReadFromJsonAsync<RoleDetailDTO>();
+        var responseEnvelope =
+            await respuestaLectura.Content.ReadFromJsonAsync<ApiResponse<RoleDetailDTO>>();
+        Assert.NotNull(responseEnvelope);
+        Assert.True(responseEnvelope.Success);
+        var rol = responseEnvelope.Data;
         Assert.NotNull(rol);
         Assert.Equal(id, rol.Id);
         Assert.Equal("Entrenador", rol.Nombre);

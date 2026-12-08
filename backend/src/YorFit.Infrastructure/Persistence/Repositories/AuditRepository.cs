@@ -21,16 +21,35 @@ internal class AuditRepository(ApplicationDbContext context) : IAuditRepository
         int omitir,
         int tomar)
     {
+        return await AplicarFiltros(idUsuario, entidad, idRegistro, desde, hasta)
+            .OrderByDescending(auditoria => auditoria.FechaHora)
+            .Skip(omitir)
+            .Take(tomar)
+            .ToListAsync();
+    }
+
+    public Task<int> ContarFiltrado(
+        Guid? idUsuario,
+        string? entidad,
+        Guid? idRegistro,
+        DateTimeOffset? desde,
+        DateTimeOffset? hasta) =>
+        AplicarFiltros(idUsuario, entidad, idRegistro, desde, hasta).CountAsync();
+
+    private IQueryable<Audit> AplicarFiltros(
+        Guid? idUsuario,
+        string? entidad,
+        Guid? idRegistro,
+        DateTimeOffset? desde,
+        DateTimeOffset? hasta)
+    {
         var query = context.Audits.AsNoTracking();
 
         if (idUsuario.HasValue)
             query = query.Where(auditoria => auditoria.IdUsuario == idUsuario.Value);
 
         if (!string.IsNullOrWhiteSpace(entidad))
-        {
-            var filtro = entidad.Trim();
-            query = query.Where(auditoria => auditoria.Entidad == filtro);
-        }
+            query = query.Where(auditoria => auditoria.Entidad == entidad.Trim());
 
         if (idRegistro.HasValue)
             query = query.Where(auditoria => auditoria.IdRegistro == idRegistro.Value);
@@ -41,10 +60,6 @@ internal class AuditRepository(ApplicationDbContext context) : IAuditRepository
         if (hasta.HasValue)
             query = query.Where(auditoria => auditoria.FechaHora <= hasta.Value);
 
-        return await query
-            .OrderByDescending(auditoria => auditoria.FechaHora)
-            .Skip(omitir)
-            .Take(tomar)
-            .ToListAsync();
+        return query;
     }
 }

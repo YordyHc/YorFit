@@ -135,6 +135,7 @@ if (seedDataRequested)
     return;
 }
 
+app.UseMiddleware<ApiResponseEnvelopeMiddleware>();
 app.UseManejadorExcepciones();
 
 // Configure the HTTP request pipeline.

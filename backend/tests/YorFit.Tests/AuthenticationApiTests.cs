@@ -1,10 +1,12 @@
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Text.Json;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
 using YorFit.Api.DTOs.Authentication;
+using YorFit.Api.DTOs;
 using YorFit.Api.Security;
 using YorFit.Domain.Entities;
 using YorFit.Domain.ValuableObjects;
@@ -41,8 +43,10 @@ public class AuthenticationApiTests
         var login = await cliente.PostAsJsonAsync("/api/auth/login", new { Email = email, Password = password });
         Assert.Equal(HttpStatusCode.OK, login.StatusCode);
 
-        var token = await login.Content.ReadFromJsonAsync<LoginResponseDTO>();
-        Assert.NotNull(token);
+        var loginEnvelope = await login.Content.ReadFromJsonAsync<ApiResponse<LoginResponseDTO>>();
+        Assert.NotNull(loginEnvelope);
+        Assert.True(loginEnvelope.Success);
+        var token = Assert.IsType<LoginResponseDTO>(loginEnvelope.Data);
         Assert.Equal("Bearer", token.TokenType);
         Assert.Equal(RoleNames.Administrador, token.Role);
 
@@ -85,6 +89,12 @@ public class AuthenticationApiTests
         });
 
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        var envelope = await response.Content.ReadFromJsonAsync<ApiResponse<JsonElement?>>();
+        Assert.NotNull(envelope);
+        Assert.False(envelope.Success);
+        Assert.Equal(
+            "Credenciales inválidas.",
+            envelope.Data!.Value.GetProperty("message").GetString());
     }
 
     [Fact]
@@ -168,8 +178,9 @@ public class AuthenticationApiTests
             Password = password
         });
         Assert.Equal(HttpStatusCode.OK, login.StatusCode);
-        var token = await login.Content.ReadFromJsonAsync<LoginResponseDTO>();
-        Assert.NotNull(token);
+        var loginEnvelope = await login.Content.ReadFromJsonAsync<ApiResponse<LoginResponseDTO>>();
+        Assert.NotNull(loginEnvelope);
+        var token = Assert.IsType<LoginResponseDTO>(loginEnvelope.Data);
         cliente.DefaultRequestHeaders.Authorization =
             new AuthenticationHeaderValue(token.TokenType, token.AccessToken);
 
@@ -177,6 +188,9 @@ public class AuthenticationApiTests
         var response = await cliente.GetAsync("/api/roles/filtrado");
 
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        var envelope = await response.Content.ReadFromJsonAsync<ApiResponse<JsonElement?>>();
+        Assert.NotNull(envelope);
+        Assert.False(envelope.Success);
     }
 
     [Fact]
@@ -220,6 +234,12 @@ public class AuthenticationApiTests
 
         var anonymousResponse = await cliente.PostAsJsonAsync("/api/roles", request);
         Assert.Equal(HttpStatusCode.Unauthorized, anonymousResponse.StatusCode);
+        var unauthorizedEnvelope =
+            await anonymousResponse.Content.ReadFromJsonAsync<ApiResponse<JsonElement?>>();
+        Assert.NotNull(unauthorizedEnvelope);
+        Assert.False(unauthorizedEnvelope.Success);
+        Assert.False(string.IsNullOrWhiteSpace(
+            unauthorizedEnvelope.Data!.Value.GetProperty("message").GetString()));
 
         cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
             "Bearer",
@@ -227,6 +247,12 @@ public class AuthenticationApiTests
 
         var trainerResponse = await cliente.PostAsJsonAsync("/api/roles", request);
         Assert.Equal(HttpStatusCode.Forbidden, trainerResponse.StatusCode);
+        var forbiddenEnvelope =
+            await trainerResponse.Content.ReadFromJsonAsync<ApiResponse<JsonElement?>>();
+        Assert.NotNull(forbiddenEnvelope);
+        Assert.False(forbiddenEnvelope.Success);
+        Assert.False(string.IsNullOrWhiteSpace(
+            forbiddenEnvelope.Data!.Value.GetProperty("message").GetString()));
 
         var publicCatalogResponse = await cliente.GetAsync("/api/planes-membresia/filtrado");
         Assert.Equal(HttpStatusCode.Forbidden, publicCatalogResponse.StatusCode);

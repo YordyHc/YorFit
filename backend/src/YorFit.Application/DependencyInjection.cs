@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Microsoft.Extensions.DependencyInjection;
 using YorFit.Application.Utilities.Mediator;
+using YorFit.Application.Utilities;
 //sede
 using YorFit.Application.UseCases.Branchs.Commands.UpdateBranch;
 using YorFit.Application.UseCases.Branchs.Commands.ChangeBranchStatus;
@@ -122,11 +123,11 @@ public static class DependencyInjection
 
         // Auditoría y seguimiento de envíos de credenciales
         services.AddScoped<IRequestHandler<RecordAuditCommand, Guid>, RecordAuditUseCase>();
-        services.AddScoped<IRequestHandler<FilterAuditsQuery, List<AuditDto>>, FilterAuditsUseCase>();
+        services.AddScoped<IRequestHandler<FilterAuditsQuery, PagedResult<AuditDto>>, FilterAuditsUseCase>();
         services.AddScoped<IRequestHandler<StartCredentialDeliveryCommand, Guid>, StartCredentialDeliveryUseCase>();
         services.AddScoped<IRequestHandler<RecordDeliveryResultCommand>, RecordDeliveryResultUseCase>();
         services.AddScoped<IRequestHandler<RetryCredentialDeliveryCommand>, RetryCredentialDeliveryUseCase>();
-        services.AddScoped<IRequestHandler<FilterCredentialDeliveriesQuery, List<CredentialDeliveryDto>>, FilterCredentialDeliveriesUseCase>();
+        services.AddScoped<IRequestHandler<FilterCredentialDeliveriesQuery, PagedResult<CredentialDeliveryDto>>, FilterCredentialDeliveriesUseCase>();
 
         // Planes de membresía
         services.AddScoped<IRequestHandler<CreateMembershipPlanCommand, Guid>, CreateMembershipPlanUseCase>();

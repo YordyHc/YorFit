@@ -13,4 +13,10 @@ public interface IAuditRepository
         DateTimeOffset? hasta,
         int omitir,
         int tomar);
+    Task<int> ContarFiltrado(
+        Guid? idUsuario,
+        string? entidad,
+        Guid? idRegistro,
+        DateTimeOffset? desde,
+        DateTimeOffset? hasta);
 }

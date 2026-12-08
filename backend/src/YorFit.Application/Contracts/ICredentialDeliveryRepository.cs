@@ -11,5 +11,6 @@ public interface ICredentialDeliveryRepository
         string? estado,
         int omitir,
         int tomar);
+    Task<int> ContarFiltrado(Guid? idUsuario, string? estado);
     Task Actualizar(CredentialDelivery envio);
 }
