@@ -1,4 +1,4 @@
-export interface MemberRequest {
+export interface CreateMemberRequest {
   persona: {
     nombres: string;
     apellidos: string;

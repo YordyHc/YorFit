@@ -8,7 +8,7 @@ import { formatDate, formatDateTime } from '../../../../../shared/utils/date-for
 import { formatBoolean } from '../../../../../shared/utils/value-formatters';
 
 import type { AppColumnDef } from '../../../../../shared/components/table/table.types';
-import type { Member } from '../../models/member.interface';
+import type { MemberListItem } from '../../models/member.interface';
 
 @Component({
   selector: 'app-members-table',
@@ -17,13 +17,13 @@ import type { Member } from '../../models/member.interface';
   templateUrl: './members-table.html',
 })
 export class MembersTable {
-  members = input.required<Member[]>();
+  members = input.required<MemberListItem[]>();
   pagination = input.required<PaginationState>();
   total = input.required<number>();
 
   paginationChange = output<PaginationState>();
 
-  readonly columns: AppColumnDef<Member> = [
+  readonly columns: AppColumnDef<MemberListItem> = [
     {
       accessorKey: 'codigoSocio',
       header: 'Código',

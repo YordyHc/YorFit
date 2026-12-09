@@ -1,10 +1,17 @@
-<section class="px-4">
-  <h1>SECCION - Listado de socios</h1>
-  <app-table [data]="members()" [columns]="columns" />
+<section aria-label="Resultados del listado de socios">
+  @if (members().length > 0) {
+    <app-table [data]="members()" [columns]="columns" />
+  } @else if (total() === 0) {
+    <p role="status">No hay socios con membresía vigente.</p>
+  } @else {
+    <p role="status">No hay socios en esta página. Puedes volver a una página anterior.</p>
+  }
 
-  <app-pagination
-    [pagination]="pagination()"
-    [total]="total()"
-    (paginationChange)="onPaginationChange($event)"
-  />
+  @if (total() > 0) {
+    <app-pagination
+      [pagination]="pagination()"
+      [total]="total()"
+      (paginationChange)="onPaginationChange($event)"
+    />
+  }
 </section>

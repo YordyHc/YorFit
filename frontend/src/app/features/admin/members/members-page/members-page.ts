@@ -15,20 +15,20 @@ import { MembersTable } from '../components/members-table/members-table';
   templateUrl: './members-page.html',
 })
 export class MembersPage {
-  private membersService = inject(MembersService);
+  private readonly membersService = inject(MembersService);
 
-  pagination = signal<PaginationState>({
+  readonly pagination = signal<PaginationState>({
     pageIndex: 0,
     pageSize: 10,
   });
 
-  membersQuery = injectQuery(() => {
+  readonly membersQuery = injectQuery(() => {
     const { pageIndex, pageSize } = this.pagination();
     const page = pageIndex + 1;
 
     return {
       queryKey: memberQueryKeys.list(page, pageSize),
-      queryFn: () => this.membersService.getMembers(page, pageSize),
+      queryFn: () => this.membersService.listMembers(page, pageSize),
     };
   });
 

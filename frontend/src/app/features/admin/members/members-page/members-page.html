@@ -1,17 +1,24 @@
 <main class="px-4">
-  <h1>PAGINA - Listado de socios</h1>
+  <h1>Socios con membresía vigente</h1>
 
   @if (membersQuery.isPending()) {
-    <p>Implementar aquí el componente de carga.</p>
+    <p role="status" aria-live="polite">Cargando socios...</p>
   } @else if (membersQuery.isError()) {
-    <p>Implementar aquí el componente de error, con el mensaje y la opción de reintentar.</p>
+    <div role="alert">
+      <p>No se pudo cargar el listado de socios. Verifica tu conexión e inténtalo de nuevo.</p>
+      <button type="button" (click)="membersQuery.refetch()">Reintentar</button>
+    </div>
   } @else if (membersQuery.data(); as response) {
     @if (!response.success) {
-      <p>Implementar aquí el componente para una respuesta de listado no exitosa.</p>
+      <div role="alert">
+        <p>El servidor no pudo completar la solicitud del listado.</p>
+        <button type="button" (click)="membersQuery.refetch()">Reintentar</button>
+      </div>
     } @else if (!response.data || !response.pagination) {
-      <p>Implementar aquí el componente para una respuesta de listado incompleta o inválida.</p>
-    } @else if (response.data.length === 0) {
-      <p>Implementar aquí el componente de estado vacío: no hay socios para mostrar.</p>
+      <div role="alert">
+        <p>El servidor devolvió una respuesta incompleta para el listado de socios.</p>
+        <button type="button" (click)="membersQuery.refetch()">Reintentar</button>
+      </div>
     } @else {
       <app-members-table
         [members]="response.data"
@@ -21,6 +28,9 @@
       />
     }
   } @else {
-    <p>Implementar aquí el componente para el estado sin respuesta.</p>
+    <div role="alert">
+      <p>No hay una respuesta disponible para el listado de socios.</p>
+      <button type="button" (click)="membersQuery.refetch()">Reintentar</button>
+    </div>
   }
 </main>

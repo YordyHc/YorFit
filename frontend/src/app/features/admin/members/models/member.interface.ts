@@ -1,4 +1,4 @@
-export interface Member {
+export interface MemberListItem {
   id: string;
   codigoSocio: string;
   fechaIngreso: string;

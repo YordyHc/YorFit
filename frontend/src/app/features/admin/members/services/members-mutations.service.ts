@@ -3,19 +3,18 @@ import { Injectable, inject } from '@angular/core';
 import { injectMutation, QueryClient } from '@tanstack/angular-query';
 
 import { MembersService } from './members.service';
-import { MemberRequest } from '../models/member-request.model';
+import type { CreateMemberRequest } from '../models/create-member-request.model';
 import { memberQueryKeys } from '../models/member-query-keys';
 
 @Injectable({
   providedIn: 'root',
 })
 export class MembersMutationsService {
-  private membersService = inject(MembersService);
-  private queryClient = inject(QueryClient);
+  private readonly membersService = inject(MembersService);
+  private readonly queryClient = inject(QueryClient);
 
-  // POST: Registrar socio
-  createMember = injectMutation(() => ({
-    mutationFn: (data: MemberRequest) => this.membersService.createMember(data),
+  readonly createMember = injectMutation(() => ({
+    mutationFn: (data: CreateMemberRequest) => this.membersService.createMember(data),
 
     onSuccess: () => {
       return this.queryClient.invalidateQueries({
@@ -24,8 +23,7 @@ export class MembersMutationsService {
     },
   }));
 
-  // DELETE: Eliminar socio
-  deleteMember = injectMutation(() => ({
+  readonly deleteMember = injectMutation(() => ({
     mutationFn: (id: string) => this.membersService.deleteMember(id),
 
     onSuccess: () => {
