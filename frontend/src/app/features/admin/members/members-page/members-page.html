@@ -2,19 +2,25 @@
   <h1>PAGINA - Listado de socios</h1>
 
   @if (membersQuery.isPending()) {
-    <p>Cargando socios...</p>
-  }
-
-  @if (membersQuery.isError()) {
-    <p>Error al obtener los socios.</p>
-  }
-
-  @if (membersQuery.data()?.success) {
-    <app-members-table
-      [members]="membersQuery.data()?.data ?? []"
-      [pagination]="pagination()"
-      [total]="membersQuery.data()?.pagination.totalCount ?? 0"
-      (paginationChange)="onPaginationChange($event)"
-    />
+    <p>Implementar aquí el componente de carga.</p>
+  } @else if (membersQuery.isError()) {
+    <p>Implementar aquí el componente de error, con el mensaje y la opción de reintentar.</p>
+  } @else if (membersQuery.data(); as response) {
+    @if (!response.success) {
+      <p>Implementar aquí el componente para una respuesta de listado no exitosa.</p>
+    } @else if (!response.data || !response.pagination) {
+      <p>Implementar aquí el componente para una respuesta de listado incompleta o inválida.</p>
+    } @else if (response.data.length === 0) {
+      <p>Implementar aquí el componente de estado vacío: no hay socios para mostrar.</p>
+    } @else {
+      <app-members-table
+        [members]="response.data"
+        [pagination]="pagination()"
+        [total]="response.pagination.totalCount"
+        (paginationChange)="onPaginationChange($event)"
+      />
+    }
+  } @else {
+    <p>Implementar aquí el componente para el estado sin respuesta.</p>
   }
 </main>

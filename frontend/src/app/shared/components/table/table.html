@@ -22,7 +22,13 @@
         @for (cell of row.getAllCells(); track cell.id) {
           <td>
             <ng-container *flexRenderCell="cell; let renderCell">
-              {{ renderCell }}
+              @if (isBooleanValue(renderCell)) {
+                {{ formatBooleanValue(renderCell) }}
+              } @else if (isMissingValue(renderCell)) {
+                —
+              } @else {
+                {{ renderCell }}
+              }
             </ng-container>
           </td>
         }
