@@ -1,8 +1,11 @@
 import { Component, input } from '@angular/core';
 
-import { injectTable, stockFeatures, FlexRender } from '@tanstack/angular-table';
+import { FlexRender, injectTable } from '@tanstack/angular-table';
 
-import type { ColumnDef, RowData } from '@tanstack/angular-table';
+import type { RowData } from '@tanstack/angular-table';
+
+import { defaultTableFeatures } from './table.config';
+import type { AppColumnDef } from './table.types';
 
 @Component({
   selector: 'app-table',
@@ -13,13 +16,11 @@ import type { ColumnDef, RowData } from '@tanstack/angular-table';
 export class Table<TData extends RowData> {
   data = input.required<TData[]>();
 
-  columns = input.required<ColumnDef<typeof stockFeatures, TData>[]>();
+  columns = input.required<AppColumnDef<TData>>();
 
-  ariaLabel = input('Datos');
-
-  readonly table = injectTable(() => ({
-    features: stockFeatures,
-    data: this.data(),
+  readonly table = injectTable<typeof defaultTableFeatures, TData>(() => ({
+    features: defaultTableFeatures,
     columns: this.columns(),
+    data: this.data(),
   }));
 }

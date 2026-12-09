@@ -1,12 +1,12 @@
 import { Component, input, output } from '@angular/core';
 
-import { stockFeatures } from '@tanstack/angular-table';
+import type { PaginationState } from '@tanstack/angular-table';
 
-import type { ColumnDef, PaginationState } from '@tanstack/angular-table';
-
-import type { Member } from '../../models/member.interface';
 import { Table } from '../../../../../shared/components/table/table';
 import { Pagination } from '../../../../../shared/components/pagination/pagination';
+
+import type { AppColumnDef } from '../../../../../shared/components/table/table.types';
+import type { Member } from '../../models/member.interface';
 
 @Component({
   selector: 'app-members-table',
@@ -16,56 +16,57 @@ import { Pagination } from '../../../../../shared/components/pagination/paginati
 })
 export class MembersTable {
   members = input.required<Member[]>();
-
-  total = input.required<number>();
-
   pagination = input.required<PaginationState>();
+  total = input.required<number>();
 
   paginationChange = output<PaginationState>();
 
-  readonly columns: ColumnDef<typeof stockFeatures, Member>[] = [
+  readonly columns: AppColumnDef<Member> = [
     {
       accessorKey: 'codigoSocio',
-      header: 'Código socio',
+      header: 'Código',
     },
     {
-      accessorFn: (row) => `${row.persona.nombres} ${row.persona.apellidos}`,
-      id: 'nombreCompleto',
-      header: 'Socio',
+      accessorFn: (row) => row.persona.nombres,
+      id: 'nombres',
+      header: 'Nombres',
     },
     {
-      accessorFn: (row) => formatDate(row.persona.fechaNacimiento),
+      accessorFn: (row) => row.persona.apellidos,
+      id: 'apellidos',
+      header: 'Apellidos',
+    },
+    {
+      accessorFn: (row) => row.persona.fechaNacimiento,
       id: 'fechaNacimiento',
-      header: 'Nacimiento',
+      header: 'Fecha de nacimiento',
     },
     {
-      accessorFn: (row) => formatDate(row.fechaIngreso),
-      id: 'fechaIngreso',
-      header: 'Ingreso',
+      accessorKey: 'fechaIngreso',
+      header: 'Fecha de ingreso',
     },
     {
-      accessorFn: (row) => formatDate(row.membresia.fechaInicio),
-      id: 'inicioMembresia',
-      header: 'Membresía desde',
+      accessorKey: 'estado',
+      header: 'Estado del socio',
     },
     {
-      accessorFn: (row) => formatDate(row.membresia.fechaFin),
-      id: 'finMembresia',
-      header: 'Membresía hasta',
+      accessorFn: (row) => row.membresia.fechaInicio,
+      id: 'fechaInicio',
+      header: 'Inicio de membresía',
     },
     {
-      accessorKey: 'membresia.estado',
-      header: 'Estado membresía',
+      accessorFn: (row) => row.membresia.fechaFin,
+      id: 'fechaFin',
+      header: 'Fin de membresía',
     },
     {
-      accessorFn: (row) => (row.estado ? 'Activo' : 'Inactivo'),
-      id: 'estadoSocio',
-      header: 'Estado socio',
+      accessorFn: (row) => row.membresia.estado,
+      id: 'estadoMembresia',
+      header: 'Estado de membresía',
     },
   ];
-}
 
-function formatDate(value: string): string {
-  const date = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
-  return date ? `${date[3]}/${date[2]}/${date[1]}` : value;
+  onPaginationChange(value: PaginationState): void {
+    this.paginationChange.emit(value);
+  }
 }

@@ -1,59 +1,32 @@
-<div>
-  <table [attr.aria-label]="ariaLabel()">
-    <thead>
-      @for (headerGroup of table.getHeaderGroups(); track headerGroup.id) {
-        <tr>
-          @for (header of headerGroup.headers; track header.id) {
-            <th>
-              @if (!header.isPlaceholder) {
-                <div
-                  (click)="header.column.getToggleSortingHandler()?.($event)"
-                  [style.cursor]="header.column.getCanSort() ? 'pointer' : 'default'"
-                  [attr.aria-sort]="
-                    header.column.getIsSorted() === 'asc'
-                      ? 'ascending'
-                      : header.column.getIsSorted() === 'desc'
-                        ? 'descending'
-                        : 'none'
-                  "
-                >
-                  <ng-container *flexRenderHeader="header; let headerValue">
-                    {{ headerValue }}
-                  </ng-container>
-
-                  @if (header.column.getIsSorted() === 'asc') {
-                    ↑
-                  }
-
-                  @if (header.column.getIsSorted() === 'desc') {
-                    ↓
-                  }
-                </div>
-              }
-            </th>
-          }
-        </tr>
-      }
-    </thead>
-
-    <tbody>
-      @for (row of table.getRowModel().rows; track row.id) {
-        <tr>
-          @for (cell of row.getVisibleCells(); track cell.id) {
-            <td>
-              <ng-container *flexRenderCell="cell; let cellValue">
-                {{ cellValue }}
+<h1>TABLA - listado de socios</h1>
+<table>
+  <thead>
+    @for (headerGroup of table.getHeaderGroups(); track headerGroup.id) {
+      <tr>
+        @for (header of headerGroup.headers; track header.id) {
+          <th>
+            @if (!header.isPlaceholder) {
+              <ng-container *flexRenderHeader="header; let headerCell">
+                {{ headerCell }}
               </ng-container>
-            </td>
-          }
-        </tr>
-      }
+            }
+          </th>
+        }
+      </tr>
+    }
+  </thead>
 
-      @if (table.getRowModel().rows.length === 0) {
-        <tr>
-          <td [attr.colspan]="columns().length">No se encontraron registros.</td>
-        </tr>
-      }
-    </tbody>
-  </table>
-</div>
+  <tbody>
+    @for (row of table.getRowModel().rows; track row.id) {
+      <tr>
+        @for (cell of row.getAllCells(); track cell.id) {
+          <td>
+            <ng-container *flexRenderCell="cell; let renderCell">
+              {{ renderCell }}
+            </ng-container>
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

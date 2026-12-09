@@ -1,21 +1,26 @@
 import { Component, inject, signal } from '@angular/core';
+
 import type { PaginationState } from '@tanstack/angular-table';
 import { injectQuery } from '@tanstack/angular-query';
 
 import { MembersService } from '../services/members.service';
 import { memberQueryKeys } from '../models/member-query-keys';
-import { Pagination } from '../../../../shared/components/pagination/pagination';
+
+import { MembersTable } from '../components/members-table/members-table';
 
 @Component({
   selector: 'app-members-page',
   standalone: true,
-  imports: [Pagination],
+  imports: [MembersTable],
   templateUrl: './members-page.html',
 })
 export class MembersPage {
   private membersService = inject(MembersService);
 
-  pagination = signal<PaginationState>({ pageIndex: 0, pageSize: 10 });
+  pagination = signal<PaginationState>({
+    pageIndex: 0,
+    pageSize: 10,
+  });
 
   membersQuery = injectQuery(() => {
     const { pageIndex, pageSize } = this.pagination();
