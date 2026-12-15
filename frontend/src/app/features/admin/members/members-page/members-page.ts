@@ -1,38 +1,16 @@
-import { Component, inject, signal } from '@angular/core';
-
-import type { PaginationState } from '@tanstack/angular-table';
+import { Component, inject } from '@angular/core';
 import { injectQuery } from '@tanstack/angular-query';
-
-import { MembersService } from '../services/members.service';
-import { memberQueryKeys } from '../models/member-query-keys';
-
-import { MembersTable } from '../components/members-table/members-table';
+import { MemberQueries } from '../../../../shared/data-access/queries/member.queries';
+//import { MembersTable } from '../components/members-table/members-table';
 
 @Component({
   selector: 'app-members-page',
   standalone: true,
-  imports: [MembersTable],
+  imports: [],
   templateUrl: './members-page.html',
 })
 export class MembersPage {
-  private readonly membersService = inject(MembersService);
+  private memberQueries = inject(MemberQueries);
 
-  readonly pagination = signal<PaginationState>({
-    pageIndex: 0,
-    pageSize: 10,
-  });
-
-  readonly membersQuery = injectQuery(() => {
-    const { pageIndex, pageSize } = this.pagination();
-    const page = pageIndex + 1;
-
-    return {
-      queryKey: memberQueryKeys.list(page, pageSize),
-      queryFn: () => this.membersService.listMembers(page, pageSize),
-    };
-  });
-
-  onPaginationChange(pagination: PaginationState): void {
-    this.pagination.set(pagination);
-  }
+  membersQuery = injectQuery(() => this.memberQueries.queries.all());
 }

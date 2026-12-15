@@ -1,4 +1,5 @@
-import { Component, input, output } from '@angular/core';
+{
+  /*import { Component, input, output } from '@angular/core';
 
 import type { PaginationState } from '@tanstack/angular-table';
 
@@ -76,4 +77,6 @@ export class MembersTable {
   onPaginationChange(value: PaginationState): void {
     this.paginationChange.emit(value);
   }
+}
+*/
 }

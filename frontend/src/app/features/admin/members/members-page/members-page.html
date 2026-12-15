@@ -2,35 +2,16 @@
   <h1>Socios con membresía vigente</h1>
 
   @if (membersQuery.isPending()) {
-    <p role="status" aria-live="polite">Cargando socios...</p>
-  } @else if (membersQuery.isError()) {
-    <div role="alert">
-      <p>No se pudo cargar el listado de socios. Verifica tu conexión e inténtalo de nuevo.</p>
-      <button type="button" (click)="membersQuery.refetch()">Reintentar</button>
-    </div>
-  } @else if (membersQuery.data(); as response) {
-    @if (!response.success) {
-      <div role="alert">
-        <p>El servidor no pudo completar la solicitud del listado.</p>
-        <button type="button" (click)="membersQuery.refetch()">Reintentar</button>
-      </div>
-    } @else if (!response.data || !response.pagination) {
-      <div role="alert">
-        <p>El servidor devolvió una respuesta incompleta para el listado de socios.</p>
-        <button type="button" (click)="membersQuery.refetch()">Reintentar</button>
-      </div>
-    } @else {
-      <app-members-table
-        [members]="response.data"
-        [pagination]="pagination()"
-        [total]="response.pagination.totalCount"
-        (paginationChange)="onPaginationChange($event)"
-      />
+    <p>Cargando socios...</p>
+  }
+
+  @if (membersQuery.isError()) {
+    <p>Error al cargar socios</p>
+  }
+
+  @if (membersQuery.data(); as members) {
+    @for (member of members; track member.id) {
+      <p>{{ member.name }}</p>
     }
-  } @else {
-    <div role="alert">
-      <p>No hay una respuesta disponible para el listado de socios.</p>
-      <button type="button" (click)="membersQuery.refetch()">Reintentar</button>
-    </div>
   }
 </main>
