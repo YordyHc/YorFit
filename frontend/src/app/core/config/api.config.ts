@@ -1,6 +1,6 @@
-import { InjectionToken } from '@angular/core';
+import { environment } from '../../../environments/environment';
 
-export const API_URL = new InjectionToken<string>('API_URL');
+export const API_URL = environment.apiUrl;
 
 export const API_CONFIG = {
   baseUrl: '/mocks',
