@@ -22,6 +22,13 @@ export const routes: Routes = [
             (component) => component.MembersPage,
           ),
       },
+      {
+        path: 'employees',
+        loadComponent: () =>
+          import('./features/admin/employees/employees-page/employees-page').then(
+            (component) => component.EmployeesPage,
+          ),
+      },
     ],
   },
   {

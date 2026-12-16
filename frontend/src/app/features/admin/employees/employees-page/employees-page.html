@@ -1,0 +1,26 @@
+<main class="px-4">
+  <h1>Empleados con contrato vigente</h1>
+
+  @if (employeesQuery.isPending()) {
+    <p>Cargando empleados...</p>
+  }
+
+  @if (employeesQuery.isError()) {
+    <p>Error al cargar empleados</p>
+  }
+
+  @if (employeesQuery.data(); as employees) {
+    @for (employee of employees; track employee.id) {
+      <p>NOMBRE: {{ employee.name }}</p>
+      <p>USUARIO:{{ employee.username }}</p>
+      <p>COMPAÑIA:{{ employee.company.name }}</p>
+      <br />
+    }
+
+    @if (employee6Query.data(); as employee6) {
+      <p>Empleado con ID 6: {{ employee6.name }}</p>
+      <p>USUARIO: {{ employee6.username }}</p>
+      <p>COMPAÑIA: {{ employee6.company.name }}</p>
+    }
+  }
+</main>

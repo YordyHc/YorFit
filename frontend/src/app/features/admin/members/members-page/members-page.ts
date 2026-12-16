@@ -13,4 +13,6 @@ export class MembersPage {
   private memberQueries = inject(MemberQueries);
 
   membersQuery = injectQuery(() => this.memberQueries.queries.all());
+
+  member5Query = injectQuery(() => this.memberQueries.queries.detail('5'));
 }

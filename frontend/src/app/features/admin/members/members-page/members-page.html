@@ -11,7 +11,16 @@
 
   @if (membersQuery.data(); as members) {
     @for (member of members; track member.id) {
-      <p>{{ member.name }}</p>
+      <p>NOMBRE: {{ member.name }}</p>
+      <p>USUARIO:{{ member.username }}</p>
+      <p>COMPAÑIA:{{ member.company.name }}</p>
+      <br />
+    }
+
+    @if (member5Query.data(); as member5) {
+      <p>Socio con ID 5: {{ member5.name }}</p>
+      <p>USUARIO: {{ member5.username }}</p>
+      <p>COMPAÑIA: {{ member5.company.name }}</p>
     }
   }
 </main>
