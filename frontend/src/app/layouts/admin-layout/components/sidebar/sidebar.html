@@ -1,0 +1,19 @@
+<nav>
+  <div>
+    <p>Navegación Privada</p>
+  </div>
+
+  <ul>
+    @for (encabezado of encabezados; track encabezado.key) {
+      <li>
+        <a
+          [routerLink]="encabezado.key"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          {{ encabezado.label }}
+        </a>
+      </li>
+    }
+  </ul>
+</nav>

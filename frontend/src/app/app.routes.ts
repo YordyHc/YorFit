@@ -29,6 +29,34 @@ export const routes: Routes = [
             (component) => component.EmployeesPage,
           ),
       },
+      {
+        path: 'communications',
+        loadComponent: () =>
+          import('./features/admin/communications/communications-page/communications-page').then(
+            (component) => component.CommunicationsPage,
+          ),
+      },
+      {
+        path: 'promotions',
+        loadComponent: () =>
+          import('./features/admin/promotions/promotions-page/promotions-page').then(
+            (component) => component.PromotionsPage,
+          ),
+      },
+      {
+        path: 'plans',
+        loadComponent: () =>
+          import('./features/admin/plans/plans-page/plans-page').then(
+            (component) => component.PlansPage,
+          ),
+      },
+      {
+        path: 'audit',
+        loadComponent: () =>
+          import('./features/admin/audit/audit-page/audit-page').then(
+            (component) => component.AuditPage,
+          ),
+      },
     ],
   },
   {
